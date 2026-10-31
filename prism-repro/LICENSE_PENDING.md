@@ -1,7 +1,7 @@
 # Licence — to be chosen by the authors
 
-No licence file is included yet. [Administrative consent record removed]; the choice of licence, repository and archive
-is still open.
+No licence file is included yet. [Administrative consent record removed]; the choice of licence and archive
+is still open. Repository (chosen 31 Oct 2026, private during review): https://github.com/rajneeshshukla-stack/PRISM-Serverless-Pipelines. [Administrative consent record removed.]
 
 Until a `LICENSE` file is added, default copyright applies and others may not reuse the code.
 
