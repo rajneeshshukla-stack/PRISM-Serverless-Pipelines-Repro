@@ -1,3 +1,5 @@
+[Historical packaging note of 30 Oct 2026, superseded by README.md: the repository is now public; no license has been chosen.]
+
 PRISM code - release candidate 2.2.0rc1 for manuscript V2.8 (Stage 2.2), 30 Oct 2026
 NOT A PUBLIC RELEASE. Do not publish or redistribute. No licence has been chosen (LICENSE_PENDING.md).
 
