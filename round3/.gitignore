@@ -1,0 +1,7 @@
+# built from round3/native/des_engine.c by round3/native/build.py
+native/*.dll
+native/*.so
+native/*.pdb
+native/*.lib
+__pycache__/
+runs_local/
