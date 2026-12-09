@@ -21,7 +21,9 @@ from prism_r3 import REPO, driver, engine, runs  # noqa: E402
 TAG = "protocol-v3-frozen"
 PLANS = ["round3/plans/confirmatory_B.json", "round3/plans/confirmatory_A.json"]
 FROZEN = ["round3/protocol/PROTOCOL_v3.md", "round3/protocol/seeds_v3.json", "round3/protocol/environment_lock_windows.txt", "round3/plans/make_plans.py",
-          "round3/analysis/confirmatory.py", "round3/analysis/diagnostics.py", "round3/analysis/platform_check.py", "round3/native/build.py"] + PLANS
+          "round3/analysis/confirmatory.py", "round3/analysis/diagnostics.py", "round3/analysis/platform_check.py", "round3/analysis/configuration_contrast.py",
+          "round3/analysis/precision.py", "round3/protocol/precision_from_development_traces.csv", "round3/protocol/freeze.py", "round3/tests/test_tuning.py",
+          "round3/native/build.py"] + PLANS
 MASTER = 20261209
 USED = {7} | set(range(101, 166)) | set(range(201, 206)) | set(range(301, 311))     # every seed used in Rounds 1 and 2
 

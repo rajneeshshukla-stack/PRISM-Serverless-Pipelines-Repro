@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prespecified diagnostics of PRISM's selected runs (PROTOCOL_v3, section 8).
 
-  python round3/analysis/diagnostics.py <run dir> <out dir> [--prefix=R3-D] [--forecasts=<dir>]
+  python round3/analysis/diagnostics.py <run dir> <out dir> [--prefix=R3-D] [--forecasts=<dir>] [--incomplete=yes]
 R2-Maj-06 predicted against observed deadline risk; R2-Maj-07 causes of violating windows; R2-Maj-12 and R2-Min-11 fallback
 causes; R2-Maj-21 Erlang-B by demand phase; R2-Min-10 what smoothing does to the optimiser's estimate.
 Uses only the driver's outputs. Intervals resample whole traces (2,000 draws, fixed seed): epochs, windows and records of one
@@ -28,6 +28,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import confirmatory as C  # noqa: E402
 from prism_r3 import driver, runs  # noqa: E402
 from prism_repro.forecast import quantile_function  # noqa: E402
 from prism_repro.latency import miss_table, poisson_binomial, stage_means  # noqa: E402
@@ -68,11 +70,11 @@ def terciles(x):
     return np.select([x <= q[0], x <= q[1]], ["low", "middle"], "high")
 
 
-def collect(run, fdir):
+def collect(run, fdir, excluded=frozenset()):
     plan = json.load(open(os.path.join(run, "plan.json"), encoding="utf-8"))
     base = driver.plan_cfg(plan)
     E, W, M = [], [], []
-    for sd in sorted((d for d in os.listdir(run) if d.isdigit()), key=int):
+    for sd in sorted((d for d in os.listdir(run) if d.isdigit() and int(d) not in excluded), key=int):
         tr = np.load(os.path.join(fdir, f"trace_{sd}.npz"))
         sel = json.load(open(os.path.join(run, sd, "selection.json"), encoding="utf-8"))["selections"]
         for sc in plan["scenarios"]:
@@ -195,9 +197,14 @@ def erlang(E):
     return pd.DataFrame(rows)
 
 
-def main(run, out, prefix, fdir):
+def main(run, out, prefix, fdir, incomplete=False):
+    p0, S0, T0 = C.load(run)
+    ex = C.exclusions(run)
+    comp = C.completeness(p0, {k: v for k, v in S0.items() if k not in ex}, {k: v for k, v in T0.items() if k[0] not in ex}, excluded=ex)
+    if not incomplete and (comp["missing_traces"] or comp["test_weeks_found"] != comp["expected_test_weeks"] or not comp["one_plan_and_code"]):
+        raise SystemExit("not analysed, the run is incomplete: " + json.dumps({k: v for k, v in comp.items() if k != "stamps"}))
     os.makedirs(out, exist_ok=True)
-    plan, E, W, M = collect(run, fdir)
+    plan, E, W, M = collect(run, fdir, set(ex))
     T = dict(reliability=reliability(E), cold_start_strata=strata(E), erlang_b_by_phase=erlang(E))
     T["fallback_causes"] = E.groupby(["deadline", "scenario", "cause"]).size().rename("epochs").reset_index().assign(
         share_pct=lambda d: 100 * d.epochs / d.groupby(["deadline", "scenario"]).epochs.transform("sum"))
@@ -207,6 +214,20 @@ def main(run, out, prefix, fdir):
     T["smoothing"] = E.groupby("deadline").agg(epochs=("raised", "size"), raised_pct=("raised", lambda r: 100 * float(r.mean())),
                                                 estimated_cost_optimiser=("cost_opt", "sum"), estimated_cost_applied=("cost_applied", "sum")).reset_index().assign(
         increase_pct=lambda d: 100 * (d.estimated_cost_applied / d.estimated_cost_optimiser - 1))
+    rows = []                                                       # intervals that resample whole traces (PROTOCOL_v3, section 8)
+    for D, g in E.groupby("deadline"):
+        one = np.ones(len(g))
+        for what, num, den in (("fallback epochs, share", (g.cause != "none").to_numpy(float), one), ("smoothing raised the optimiser's capacity, share of epochs", g.raised.to_numpy(float), one),
+                               ("estimated cost after smoothing, relative to the optimiser's", g.cost_applied.to_numpy(float), g.cost_opt.to_numpy(float))):
+            r, lo, hi = cluster_ci(num, den, g.seed.to_numpy())
+            off = 1.0 if what.startswith("estimated") else 0.0
+            rows.append(dict(deadline_s=D, quantity=what, estimate_pct=100 * (r - off), lo_pct=100 * (lo - off), hi_pct=100 * (hi - off)))
+    for D, g in W.groupby("deadline"):
+        v = g[g.violating]
+        for why in sorted(v.why.unique()):
+            r, lo, hi = cluster_ci((v.why == why).to_numpy(float), np.ones(len(v)), v.seed.to_numpy())
+            rows.append(dict(deadline_s=D, quantity=f"violating windows caused by: {why}", estimate_pct=100 * r, lo_pct=100 * lo, hi_pct=100 * hi))
+    T["intervals"] = pd.DataFrame(rows)
     # arrivals are the same for every policy and deadline: one deadline suffices for the volume of windows (R2-Min-12)
     w1 = W[W.deadline == W.deadline.max()]
     T["window_volume"] = w1.groupby("scenario").agg(windows=("records", "size"), empty=("records", lambda r: int((r == 0).sum())), below_100_records=("records", lambda r: int((r < 100).sum())),
@@ -229,5 +250,5 @@ def main(run, out, prefix, fdir):
 if __name__ == "__main__":
     o = dict(a[2:].split("=", 1) for a in sys.argv[3:] if a.startswith("--"))
     pd.set_option("display.width", 250, "display.max_columns", 40)
-    for n, df in main(sys.argv[1], sys.argv[2], o.get("prefix", "R3-D"), o.get("forecasts", os.path.join(sys.argv[1], "forecasts"))).items():
+    for n, df in main(sys.argv[1], sys.argv[2], o.get("prefix", "R3-D"), o.get("forecasts", os.path.join(sys.argv[1], "forecasts")), o.get("incomplete") == "yes").items():
         print(f"\n## {n}\n{df.to_string(index=False)}")

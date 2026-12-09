@@ -50,14 +50,28 @@ class TestEndToEnd(unittest.TestCase):
             self.assertEqual(len(sel), 12)
             q = next(s for s in sel if s["family"] == "QuantProv-q90" and s["deadline"] == 14.5)
             self.assertIn("1024", q["skipped_sizes"])
+            lock = os.path.join(out, "selection_lock.json")
+            self.assertEqual(len(json.load(open(lock))["selections"]), 4)            # written after validation
             r = drive(p, out, "--confirm=" + h, "--stages=test")
+            self.assertNotEqual(r.returncode, 0)                                  # reserved seeds: the test stage needs --lock
+            self.assertIn("--lock", r.stderr)
+            self.assertEqual(glob.glob(os.path.join(out, "*", "test_*")), [])
+            other = dict(driver.load_plan(p), split=dict(PLAN["split"], forecast_train_days=12))
+            with self.assertRaises(RuntimeError):                                 # a forecast made for another split is refused
+                driver.check_forecast(other, 7, os.path.join(out, "forecasts", "trace_7.npz"))
+            from prism_r3 import runs
+            r = drive(p, out, "--confirm=" + h, "--stages=test", "--lock=" + runs.file_sha(lock))
             self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
             self.assertEqual(len(glob.glob(os.path.join(out, "*", "test_*.json"))), 8)
             self.assertEqual(glob.glob(os.path.join(out, "*", "partial_*")), [])
-            log = open(os.path.join(out, "run.log")).read()
+            with open(os.path.join(out, "run.log")) as f:
+                log = f.read()
             self.assertNotIn("cost", log)                                    # the log shows no outcome of a test week
             before = {f: os.path.getmtime(f) for f in glob.glob(os.path.join(out, "*", "*.json"))}
-            self.assertEqual(drive(p, out, "--confirm=" + h).returncode, 0)    # everything is reused
+            lsha = runs.file_sha(lock)
+            r = drive(p, out, "--confirm=" + h, "--lock=" + lsha)                  # everything is reused, the lock unchanged
+            self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+            self.assertEqual(runs.file_sha(lock), lsha)
             self.assertEqual(before, {f: os.path.getmtime(f) for f in before})
             import confirmatory
             import diagnostics
@@ -69,6 +83,17 @@ class TestEndToEnd(unittest.TestCase):
             self.assertEqual(len(T["paired_holm"]), 6)
             for k in ("matched_fixed_targets", "matched_at_prism_rate", "paired_secondary", "validation_frontiers", "family_means"):
                 self.assertGreater(len(T[k]), 0, k)
+            t = json.load(open(os.path.join(out, "7", "test_stationary.json")))["stamp"]
+            self.assertEqual(t["selection_lock_sha256"], runs.file_sha(lock))
+            self.assertEqual(t["forecast_sha256"], runs.file_sha(os.path.join(out, "forecasts", "trace_7.npz")))
+            ex = os.path.join(out, "excluded_traces.json")
+            json.dump([dict(seed=9, reason="test", failed_attempts=["a"])], open(ex, "w"))
+            with self.assertRaises(SystemExit):                                   # one failure is not enough to remove a trace
+                confirmatory.main(out, os.path.join(d, "t2"), "Z")
+            json.dump([dict(seed=9, reason="test", failed_attempts=["a", "b"])], open(ex, "w"))
+            c2, T2 = confirmatory.main(out, os.path.join(d, "t2"), "Z")
+            self.assertEqual((c2["excluded_traces"], int(T2["paired_primary"].traces.iloc[0])), ([9], 3))
+            os.remove(ex)
             G = diagnostics.main(out, os.path.join(d, "tables"), "Y", os.path.join(out, "forecasts"))
             e = G["erlang_b_by_phase"]
             self.assertEqual(int(e[e.phase == "all"].epochs.iloc[0]), 4 * 2 * 2016)

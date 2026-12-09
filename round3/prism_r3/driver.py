@@ -13,6 +13,7 @@ match. Stages:
   test      the selected settings, the plan's reference settings and its frontier grid on each test week
 The test stage reads selection.json and nothing else from earlier stages; the val stage never reads a test week.
 If the plan names reserved seeds, the driver refuses to touch them without --confirm=<plan sha256>."""
+import glob
 import hashlib
 import json
 import os
@@ -33,7 +34,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(
 from prism_r3 import REPO, engine, jobs, runs, workloads  # noqa: E402
 from prism_r3.tuning import tune  # noqa: E402
 
-CODE_FILES = ["round3/prism_r3/" + f for f in ("engine.py", "policies.py", "billing.py", "runs.py", "tuning.py", "workloads.py", "jobs.py", "driver.py")] \
+CODE_FILES = ["round3/prism_r3/" + f for f in ("__init__.py", "engine.py", "policies.py", "billing.py", "runs.py", "tuning.py", "workloads.py", "jobs.py", "driver.py")] \
     + ["round3/native/des_engine.c", runs.FACTOR_FILE] \
     + ["prism-repro/src/prism_repro/" + f for f in ("closed_loop.py", "config.py", "des.py", "experiment.py", "features.py",
                                                     "forecast.py", "latency.py", "metrics.py", "optimizer.py", "policies.py",
@@ -41,7 +42,8 @@ CODE_FILES = ["round3/prism_r3/" + f for f in ("engine.py", "policies.py", "bill
 
 
 def lf_sha(path):
-    return hashlib.sha256(open(os.path.join(REPO, path), "rb").read().replace(b"\r\n", b"\n")).hexdigest()
+    with open(os.path.join(REPO, path), "rb") as f:
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def code_identity():
@@ -50,8 +52,17 @@ def code_identity():
                 engine_binary_sha256=runs.file_sha(engine.lib_path()))
 
 
+# files that decide what the forecasts are; a forecast file made with others is not reused
+FORECAST_CODE = ["round3/prism_r3/runs.py", "round3/prism_r3/workloads.py"] + ["prism-repro/src/prism_repro/" + f for f in (
+    "config.py", "experiment.py", "features.py", "forecast.py", "workload.py")]
+ENGINE_SHA = runs.file_sha(engine.lib_path())
+
+
 def git(*a):
-    return subprocess.run(["git", "-C", REPO, *a], capture_output=True, text=True).stdout.strip()
+    r = subprocess.run(["git", "-C", REPO, *a], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"git {' '.join(a)} failed: {r.stderr.strip()[:300]}")
+    return r.stdout.strip()
 
 
 def environment():
@@ -96,31 +107,60 @@ def trace_file(plan, out, seed):
     return os.path.join(d if d else os.path.join(out, "forecasts"), f"trace_{seed}.npz")
 
 
-def stamp(plan, code):
-    return dict(plan=plan["name"], plan_sha256=plan["sha256"], code_sha256=code, finished_utc=time.strftime(
-        "%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+def stamp(plan, code, **extra):
+    """Plan, code, engine binary and the inputs a result was made from (forecast file, selection, selection lock)."""
+    return dict(plan=plan["name"], plan_sha256=plan["sha256"], code_sha256=code, engine_binary_sha256=ENGINE_SHA, **extra,
+                finished_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 
 
-def valid(path, plan, code):
+def valid(path, plan, code, **inputs):
+    """A stored result is reused only if plan, code, engine binary and every given input are the ones it was made from."""
     if not os.path.exists(path):
         return False
     try:
         s = json.load(open(path, encoding="utf-8"))["stamp"]
     except Exception:
         return False
-    return s["plan_sha256"] == plan["sha256"] and s["code_sha256"] == code
+    return (s["plan_sha256"] == plan["sha256"] and s["code_sha256"] == code and s.get("engine_binary_sha256", ENGINE_SHA) == ENGINE_SHA
+            and all(s.get(k) == v for k, v in inputs.items()))
+
+
+def forecast_spec(plan, seed):
+    """Everything a forecast file depends on: trace, workload, split, lag, scenarios, and the code that makes it."""
+    return dict(seed=int(seed), split=plan["split"], lag_min=plan.get("overrides", {}).get("lag_min", 2), workload=plan.get("workload"),
+                source=plan.get("source"), scenarios=list(plan["scenarios"]), code_sha256=runs.sha({f: lf_sha(f) for f in FORECAST_CODE}))
+
+
+def check_forecast(plan, seed, p):
+    """Refuse a forecast file made for another trace, split, lag, workload or forecasting code."""
+    want, side = forecast_spec(plan, seed), p[:-4] + ".json"
+    if os.path.exists(side):
+        with open(side, encoding="utf-8") as f:
+            got = json.load(f)
+    else:                                                         # older file without a record: compare what it stores
+        m = runs.TraceData.load(p).meta
+        split = runs.COLD_SPLIT.with_(**plan["split"])
+        got = dict(want, seed=m["seed"], scenarios=list(m["scenarios"]), lag_min=m["lag_min"])
+        if m["split"] != str(split) or plan.get("workload") or plan.get("source"):
+            got["split"] = m["split"]
+    bad = sorted(k for k in want if got.get(k) != want[k])
+    if bad:
+        raise RuntimeError(f"forecast file {p} was made with other {', '.join(bad)}; use a new folder")
 
 
 # ---- stages ---------------------------------------------------------------------------------------------------------
 def do_forecast(plan, out, seed, code):
     p = trace_file(plan, out, seed)
-    if not os.path.exists(p):
+    if os.path.exists(p):
+        check_forecast(plan, seed, p)
+    else:
         split = runs.COLD_SPLIT.with_(**plan["split"])
         wp = runs.WorkloadParams(**{k: (tuple(map(tuple, v)) if isinstance(v, list) else v)
                                     for k, v in plan["workload"].items()}) if plan.get("workload") else None
         lag, scs = plan.get("overrides", {}).get("lag_min", 2), tuple(plan["scenarios"])
         b = workloads.bundle(plan["source"], seed, scs, split, runs.make_cfg(dict(lag_min=lag))) if plan.get("source") else None
         runs.TraceData.build(seed, split, scs, wp, lag, bundle=b).save(p)
+        write_json(p[:-4] + ".json", forecast_spec(plan, seed))
     return dict(seed=seed, file=p, sha256=runs.file_sha(p))
 
 
@@ -180,7 +220,10 @@ class Runner:
 
 def do_val(plan, out, seed, code):
     sel_p = os.path.join(out, str(seed), "selection.json")
-    if valid(sel_p, plan, code):
+    fc = trace_file(plan, out, seed)
+    check_forecast(plan, seed, fc)
+    fsha = runs.file_sha(fc)
+    if valid(sel_p, plan, code, forecast_sha256=fsha):
         return "reused"
     R = Runner(plan, out, seed, "val", None, code)
     bound, selections = {}, []
@@ -204,7 +247,7 @@ def do_val(plan, out, seed, code):
                             viol=r["outcome"][f"{D:g}"]["violating_window_rate"], run=r["run"])
             b = None if prism or name == "MemAdapt-q90" else (lambda mem, D=D: bounds(mem, D))
             selections.append(dict(tune(name, fam, mems, plan["target"], ev, b), deadline=D, runs_as=base))
-    st = stamp(plan, code)
+    st = stamp(plan, code, forecast_sha256=fsha)
     write_npz(os.path.join(out, str(seed), "val.npz"), {f"{rid}|{k}": v for rid, (_, arr) in R.done.items() for k, v in arr.items() if k in ("P", "mem")})
     write_json(os.path.join(out, str(seed), "val.json"), dict(stamp=st, seed=seed, week="val", records=int(R.world.dr.n),
                                                               runs=[r for r, _ in R.done.values()]))
@@ -239,13 +282,56 @@ def test_specs(plan, sel, cfg):
     return list(out.values())
 
 
+def selection_sha(out, seed):
+    with open(os.path.join(out, str(seed), "selection.json"), "rb") as f:
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def write_lock(out, plan, code, seeds):
+    """After validation: the hash of every selection, before any test week exists. Entries never change, and the file is rewritten only
+    when an entry is added, so its hash stays what was committed."""
+    p = os.path.join(out, "selection_lock.json")
+    new = not os.path.exists(p)
+    if new:
+        lock = dict(plan_sha256=plan["sha256"], code_sha256=code, selections={})
+    else:
+        with open(p, encoding="utf-8") as f:
+            lock = json.load(f)
+    if lock["plan_sha256"] != plan["sha256"]:
+        raise SystemExit("selection_lock.json belongs to another plan")
+    for s in map(str, seeds):
+        h = selection_sha(out, s)
+        if s in lock["selections"]:
+            if lock["selections"][s] != h:
+                raise SystemExit(f"seed {s}: selection.json changed after it was locked")
+        elif glob.glob(os.path.join(out, s, "test_*.json")):
+            raise SystemExit(f"seed {s}: a test week exists, so its selection cannot be locked now")
+        else:
+            lock["selections"][s] = h
+            new = True
+    if new:
+        lock["updated_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        write_json(p, lock)
+    return runs.file_sha(p)
+
+
 def do_test(plan, out, seed, sc, code):
     p = os.path.join(out, str(seed), f"test_{sc}.json")
-    if valid(p, plan, code):
-        return "reused"
-    sel_p = os.path.join(out, str(seed), "selection.json")
-    if not valid(sel_p, plan, code):
+    fc = trace_file(plan, out, seed)
+    check_forecast(plan, seed, fc)
+    fsha = runs.file_sha(fc)
+    sel_p, lock_p = os.path.join(out, str(seed), "selection.json"), os.path.join(out, "selection_lock.json")
+    if not valid(sel_p, plan, code, forecast_sha256=fsha):
         raise RuntimeError(f"seed {seed}: no valid selection; run the val stage first")
+    locked = None
+    if os.path.exists(lock_p):
+        with open(lock_p, encoding="utf-8") as f:
+            locked = json.load(f)["selections"].get(str(seed))
+    if locked is None or locked != selection_sha(out, seed):
+        raise RuntimeError(f"seed {seed}: selection.json is not the locked one")
+    ssha = selection_sha(out, seed)
+    if valid(p, plan, code, forecast_sha256=fsha, selection_sha256=ssha):
+        return "reused"
     sel = json.load(open(sel_p, encoding="utf-8"))
     R = Runner(plan, out, seed, "test", sc, code)
     specs = sorted(test_specs(plan, sel, R.cfg), key=lambda x: x[0]["family"] == "PRISM+screen")   # published PRISM first
@@ -259,7 +345,7 @@ def do_test(plan, out, seed, sc, code):
     vol = w.dr.counts.reshape(-1, win).sum(1)
     bounds = {str(m): w.bounds(m, plan["deadlines"]) for m in R.cfg.mem_options}
     write_npz(p[:-5] + ".npz", arrays)
-    write_json(p, dict(stamp=stamp(plan, code), seed=seed, week="test", scenario=sc, records=int(w.dr.n), smallest_window=int(vol.min()),
+    write_json(p, dict(stamp=stamp(plan, code, forecast_sha256=fsha, selection_sha256=ssha, selection_lock_sha256=runs.file_sha(lock_p)), seed=seed, week="test", scenario=sc, records=int(w.dr.n), smallest_window=int(vol.min()),
                        empty_windows=int(np.sum(vol == 0)), windows_below_100_records=int(np.sum(vol < 100)),
                        size_bounds={m: dict(cost=b["cost"], viol={f"{d:g}": v for d, v in b["viol"].items()}) for m, b in bounds.items()}, runs=rows))
     R.finish()
@@ -317,6 +403,13 @@ def run(plan_path, out, opts):
     keep_awake(True)
     failed, man = [], {}
     for stage in stages:
+        if stage == "test":
+            lp = os.path.join(out, "selection_lock.json")
+            if not os.path.exists(lp):
+                raise SystemExit("no selection_lock.json: run the val stage first")
+            if plan.get("reserved") and opts.get("lock") != runs.file_sha(lp):
+                raise SystemExit("reserved seeds: pass --lock=<sha256 of selection_lock.json>, as committed after validation")
+            log(f"selection lock {runs.file_sha(lp)[:16]}")
         todo = [(stage, plan, out, s, None, code) for s in seeds] if stage != "test" else [(stage, plan, out, s, sc, code) for s in seeds for sc in plan["scenarios"]]
         for (k, _, _, s, sc, _), ok, res in jobs.run(_job, todo, workers):
             if ok:
@@ -337,6 +430,8 @@ def run(plan_path, out, opts):
             write_json(p, dict(old, **man))
         if failed:
             break
+        if stage == "val":
+            log(f"selection lock {write_lock(out, plan, code, seeds)[:16]}")
     keep_awake(False)
     write_json(os.path.join(out, "failures.json"), failed)
     log(f"end: {len(failed)} failures")

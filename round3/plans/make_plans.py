@@ -32,13 +32,17 @@ BASE = dict(configuration="B", split=WARM, deadlines=[14.5, 12.0], scenarios=MAI
 REFS = [dict(name="QuantProv-q90, 1024 MB, a = 1", family="QuantProv-q90", mem=1024, param=1.0),
         dict(name="Reactive, 1024 MB, u = 0.6", family="Reactive", mem=1024, param=0.6),
         dict(name="On demand, 1024 MB", family="OnDemand", mem=1024), dict(name="On demand, 2048 MB", family="OnDemand", mem=2048)]
-FRONT = [dict(family="PRISM", params=EPS["grid"]), dict(family="QuantProv-q90", mem=2048, params=steps(0.0, 1.5, 0.1, 1)),
-         dict(family="Reactive", mem=2048, params=steps(0.5, 1.5, 0.1, 1)), dict(family="PredHead+S", mem=2048, params=steps(0.2, 2.0, 0.2, 1))]
+FRONT_PILOT = [dict(family="PRISM", params=EPS["grid"]), dict(family="QuantProv-q90", mem=2048, params=steps(0.0, 1.5, 0.1, 1)),
+               dict(family="Reactive", mem=2048, params=steps(0.5, 1.5, 0.1, 1)), dict(family="PredHead+S", mem=2048, params=steps(0.2, 2.0, 0.2, 1))]
+# held-out frontier: the pilot's grids reached neither the lowest rates (PRISM, PredHead+S at 12 s) nor the cheap end of Reactive, so each now runs out
+# towards the ends of its tuning ladder
+FRONT = [dict(family="PRISM", params=[0.001, 0.002, 0.003] + EPS["grid"]), dict(family="QuantProv-q90", mem=2048, params=steps(0.0, 1.5, 0.1, 1) + [1.75, 2.0]),
+         dict(family="Reactive", mem=2048, params=steps(0.5, 1.5, 0.1, 1) + [1.75, 2.0]), dict(family="PredHead+S", mem=2048, params=steps(0.2, 2.0, 0.2, 1) + [2.5, 3.0, 4.0])]
 
 PLANS = {
     # development pilot of the whole pipeline: run time, logging, grid coverage (development traces only; run before clock_decimals existed)
     "dev_B_pilot": dict(BASE, split=dict(forecast_train_days=11, conformal_warmup_days=3), status="development", seeds=[101, 102, 103, 104, 105],
-                        references=REFS, frontier=FRONT, detail=["PRISM", "MemAdapt-q90"]),
+                        references=REFS, frontier=FRONT_PILOT, detail=["PRISM", "MemAdapt-q90"]),
 }
 
 # ---- development sweeps (exploratory; traces 101-105 unless stated). Each study changes what its name says and nothing else. ----

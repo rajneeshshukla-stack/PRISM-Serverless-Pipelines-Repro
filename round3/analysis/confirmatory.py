@@ -3,6 +3,8 @@
 
   python round3/analysis/confirmatory.py <run dir> <out dir> [--prefix=R3-A] [--incomplete=yes]
 It stops if a trace, a test week or the single code and plan version is missing (--incomplete=yes: development checks only).
+A trace is left out only if <run dir>/excluded_traces.json lists it with the two failed attempts that PROTOCOL_v3, section 11 requires; it is then left
+out for every method and named in the summary.
 Reads the driver's outputs (selection.json, val.json, test_<scenario>.json of every trace) and writes CSV tables and one
 JSON. Unit of analysis: the trace. A trace's value is the mean of its test weeks. Every interval is a two-sided 95% t
 interval over traces unless the name says otherwise; a trace-level bootstrap is reported beside the primary intervals.
@@ -33,11 +35,23 @@ def load(run):
     return plan, S, T
 
 
-def completeness(plan, S, T, expected=None):
+def exclusions(run):
+    """Traces removed after two technical failures (PROTOCOL_v3, section 11): {seed: reason}."""
+    p = os.path.join(run, "excluded_traces.json")
+    if not os.path.exists(p):
+        return {}
+    X = json.load(open(p, encoding="utf-8"))
+    for x in X:
+        if len(x.get("failed_attempts", [])) < 2 or not x.get("reason"):
+            raise SystemExit(f"exclusion of trace {x.get('seed')} does not document two failed attempts and a reason")
+    return {int(x["seed"]): x["reason"] for x in X}
+
+
+def completeness(plan, S, T, expected=None, excluded=()):
     seeds = sorted(S)
-    want = expected or plan.get("seeds") or seeds
+    want = [s for s in (expected or plan.get("seeds") or seeds) if s not in excluded]
     stamps = {(x["stamp"]["plan_sha256"], x["stamp"]["code_sha256"]) for x in list(S.values()) + list(T.values())}
-    return dict(expected_traces=len(want), traces_found=len(seeds), missing_traces=sorted(set(want) - set(seeds)),
+    return dict(expected_traces=len(want), traces_found=len(seeds), missing_traces=sorted(set(want) - set(seeds)), excluded_traces=sorted(excluded),
                 expected_test_weeks=len(want) * len(plan["scenarios"]), test_weeks_found=len(T),
                 one_plan_and_code=len(stamps) == 1, stamps=sorted(map(list, stamps)))
 
@@ -57,8 +71,8 @@ def long_table(plan, S, T):
                     fam, ds = rest[0], [rest[1]]
                 elif kind == "reference":
                     fam, ds = rest[0], ([rest[1]] if len(rest) > 1 else list(r["outcome"]))
-                else:
-                    fam, ds = r["family"], list(r["outcome"])
+                else:                                  # a policy that reads the deadline counts only at the deadline it was run for
+                    fam, ds = r["family"], ([f"{float(r['deadline']):g}"] if r.get("deadline") is not None else list(r["outcome"]))
                 for d in ds:
                     o = r["outcome"][d]
                     rows.append(dict(kind=kind, name=fam, seed=seed, scenario=sc, deadline=float(d), family=r["family"], mem=r["mem"],
@@ -168,12 +182,20 @@ def billing_table(Q):
 
 
 def holm_table(Q):
-    """Family: the six primary comparisons (C1'-C3' at two deadlines), per endpoint; and both endpoints together."""
+    """Family: the six primary comparisons (C1'-C3' at two deadlines), per endpoint; and both endpoints together.
+    A difference is shown if p < 0.05; an equivalence (or similar compliance) if the larger one-sided p < 0.025, adjusted or not.
+    The *_changes columns name every decision that the adjustment reverses."""
     H = Q[["comparison", "deadline_s", "cost_p", "viol_p", "cost_equivalence_p", "viol_equivalence_p"]].copy()
     for c in ("cost_p", "viol_p", "cost_equivalence_p", "viol_equivalence_p"):
         H[c + "_holm"] = holm(H[c])
     both = holm(np.concatenate([H.cost_p, H.viol_p]))
     H["cost_p_holm_both_endpoints"], H["viol_p_holm_both_endpoints"] = both[:len(H)], both[len(H):]
+    for e in ("cost", "viol"):
+        H[f"{e}_difference_shown"], H[f"{e}_difference_shown_holm"] = H[f"{e}_p"] < ALPHA, H[f"{e}_p_holm"] < ALPHA
+        H[f"{e}_difference_shown_holm_both_endpoints"] = H[f"{e}_p_holm_both_endpoints"] < ALPHA
+        H[f"{e}_equivalence_shown"], H[f"{e}_equivalence_shown_holm"] = H[f"{e}_equivalence_p"] < ALPHA / 2, H[f"{e}_equivalence_p_holm"] < ALPHA / 2
+        H[f"{e}_decision_changes_with_holm"] = ((H[f"{e}_difference_shown"] != H[f"{e}_difference_shown_holm"]) | (H[f"{e}_equivalence_shown"] != H[f"{e}_equivalence_shown_holm"])
+                                                | (H[f"{e}_difference_shown"] != H[f"{e}_difference_shown_holm_both_endpoints"]))
     return H
 
 
@@ -259,14 +281,17 @@ def selections(S):
 
 def main(run, out, prefix, incomplete=False):
     plan, S, T = load(run)
-    comp = completeness(plan, S, T)
+    ex = exclusions(run)
+    S, T = {k: v for k, v in S.items() if k not in ex}, {k: v for k, v in T.items() if k[0] not in ex}
+    comp = completeness(plan, S, T, excluded=ex)
     if not incomplete and (comp["missing_traces"] or comp["test_weeks_found"] != comp["expected_test_weeks"] or not comp["one_plan_and_code"]):
         raise SystemExit("not analysed, the run is incomplete: " + json.dumps({k: v for k, v in comp.items() if k != "stamps"}))
     os.makedirs(out, exist_ok=True)
     L = long_table(plan, S, T)
     P = per_trace(L)
     ds = [float(d) for d in plan["deadlines"]]
-    tabs, js = {}, dict(run=os.path.basename(os.path.normpath(run)), completeness=comp, margins=dict(cost_pct=COST_MARGIN, viol_points=VIOL_MARGIN))
+    tabs, js = {}, dict(run=os.path.basename(os.path.normpath(run)), completeness=comp, excluded={str(k): v for k, v in ex.items()},
+                        margins=dict(cost_pct=COST_MARGIN, viol_points=VIOL_MARGIN))
     Q = []
     for lv in LEVELS:
         q, raw = paired(P, ds, PRIMARY, lv)
@@ -289,8 +314,11 @@ def main(run, out, prefix, incomplete=False):
                                  orchestration_requests=("orch_req", "mean")).reset_index()
     tabs["per_trace"] = P[P.kind != "frontier"]
     tabs["selections"], tabs["validation_frontiers"] = selections(S)
-    if (L.kind == "frontier").any():
-        F, M, fixed, own = frontier_tables(L, P, ds)
+    if (L.kind == "frontier").any():                       # every billing level, central first (PROTOCOL_v3, sections 5 and 7)
+        parts = [(lv,) + frontier_tables(L, P, ds, lv) for lv in LEVELS]
+        F, M = parts[0][1], parts[0][2]
+        fixed = pd.concat([x[3].assign(cost_level=x[0]) for x in parts], ignore_index=True)
+        own = pd.concat([x[4].assign(cost_level=x[0]) for x in parts], ignore_index=True)
         tabs.update(test_frontier_per_trace=F, test_frontier_means=M, matched_fixed_targets=fixed, matched_at_prism_rate=own)
     for n, df in tabs.items():
         df.to_csv(os.path.join(out, f"{prefix}_{n}.csv"), index=False, lineterminator="\n", float_format="%.6g")
