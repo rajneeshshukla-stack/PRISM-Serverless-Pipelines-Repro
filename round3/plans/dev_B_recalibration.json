@@ -1,0 +1,121 @@
+{
+ "name": "dev_B_recalibration",
+ "configuration": "B",
+ "split": {
+  "forecast_train_days": 11,
+  "conformal_warmup_days": 3
+ },
+ "deadlines": [
+  14.5,
+  12.0
+ ],
+ "scenarios": [
+  "stationary",
+  "growth",
+  "bursty",
+  "new_spike"
+ ],
+ "memories": [
+  1024,
+  2048,
+  3008
+ ],
+ "cost_level": "central",
+ "target": 0.02,
+ "families": {
+  "PRISM": {
+   "grid": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08
+   ],
+   "down": [
+    0.003,
+    0.002,
+    0.001
+   ],
+   "up": [
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5
+   ],
+   "conservative": "low"
+  },
+  "PRISM, no recalibration": {
+   "grid": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08
+   ],
+   "down": [
+    0.003,
+    0.002,
+    0.001
+   ],
+   "up": [
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5
+   ],
+   "conservative": "low",
+   "runs_as": "PRISM",
+   "prism": {
+    "use_conformal": false
+   },
+   "tag": "norecal"
+  }
+ },
+ "status": "development",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "references": [],
+ "frontier": [
+  {
+   "family": "PRISM",
+   "params": [
+    0.001,
+    0.002,
+    0.003,
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08
+   ]
+  },
+  {
+   "family": "PRISM",
+   "params": [
+    0.001,
+    0.002,
+    0.003,
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08
+   ],
+   "prism": {
+    "use_conformal": false
+   },
+   "tag": "norecal"
+  }
+ ]
+}

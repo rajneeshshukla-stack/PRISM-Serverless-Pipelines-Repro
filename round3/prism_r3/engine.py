@@ -90,6 +90,13 @@ class World:
                 np.stack([init_seconds(cfg, self.dr.init[s], self.mems[mi]) for s in range(cfg.n_stages)]), np.float64)
         return self._z[key]
 
+    def drop_init(self):
+        """Free the raw start-up draws once the truncated times of every size exist (they are one array if the start-up does not
+        depend on memory). About 100 MB per trace-week; the engine does not read the raw draws then."""
+        if self.cfg.init_max_s is not None and len({float(_init_untruncated_mean(self.cfg, m)) for m in self.mems}) == 1:
+            self.z(0)
+            self.dr.init = np.zeros((1, 1), np.float32)
+
     def bounds(self, mem: int, deadlines) -> dict:
         """What no capacity can beat at one fixed memory size.
         viol[D]: the violating-window rate if every record were fully warm. Overflow goes to on-demand environments, never to

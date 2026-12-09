@@ -103,7 +103,9 @@ class TraceData:
     def world(self, cfg, week, sc) -> engine.World:
         sc = self.scenarios[0] if week == "val" else sc
         ws = WEEK_START[week]
-        return engine.World(cfg, self.counts[sc][ws:ws + WEEK], self.seed, WEEK_INDEX[week])
+        w = engine.World(cfg, self.counts[sc][ws:ws + WEEK], self.seed, WEEK_INDEX[week])
+        w.drop_init()
+        return w
 
     def context(self, cfg, week, sc, mem=None, forecast=True, history=False) -> engine.Context:
         """What a policy may know: past concurrency (only when it uses it) and this week's forecasts, revealed in turn."""
@@ -118,7 +120,7 @@ class TraceData:
 # ---- policies -------------------------------------------------------------------------------------------------------
 # family -> (reads forecasts, reads past concurrency, reads the deadline)
 FAMILIES = {"PRISM": (True, False, True), "PRISM+screen": (True, False, True), "QuantProv-q90": (True, False, False),
-            "QuantProv-q99": (True, False, False), "MemAdapt-q90": (True, False, True), "PredHead+S": (True, False, False),
+            "QuantProv-q90, no smoothing": (True, False, False), "QuantProv-q99": (True, False, False), "MemAdapt-q90": (True, False, True), "PredHead+S": (True, False, False),
             "PredHead": (True, False, False), "Reactive": (False, True, False), "Static": (False, True, False),
             "Scheduled": (False, True, False), "OnDemand": (False, False, False)}
 
@@ -128,6 +130,10 @@ def build_policy(spec: dict):
     if f.startswith("PRISM"):
         return PrismR3(PrismConfig().with_(eps=p, **spec.get("prism", {})), screen=f == "PRISM+screen",
                        record=spec.get("record", False))
+    if f == "QuantProv-q90, no smoothing":
+        q = make_policy(dict(family="QuantProv", tau_idx=2, param=p))
+        q.hyst = None
+        return q
     return make_policy({"QuantProv-q90": dict(family="QuantProv", tau_idx=2, param=p),
                         "QuantProv-q99": dict(family="QuantProv", tau_idx=3, param=p),
                         "MemAdapt-q90": dict(family="MemAdapt", tau_idx=2, param=p),

@@ -89,6 +89,20 @@ class TestOnRuns(unittest.TestCase):
             for k in x:
                 np.testing.assert_array_equal(x[k], y[k], k)
 
+    def test_dropping_the_raw_startup_draws_changes_nothing(self):
+        ws = WEEK_START["test"]
+        w = engine.World(self.B, self.t.counts["new_spike"][ws:ws + self.H], 101, 3)
+        w.drop_init()
+        self.assertEqual(w.dr.init.size, 1)
+        for spec in (dict(family="QuantProv-q90", param=0.2, mem=1024), dict(family="OnDemand", mem=2048), dict(family="PRISM", param=0.05, deadline=14.5)):
+            a, b = self.ex(spec)[0], runs.execute(self.t, self.B, w, "test", "new_spike", spec)[0]
+            self.assertEqual({k: a[k] for k in ("cost", "outcome", "components")}, {k: b[k] for k in ("cost", "outcome", "components")})
+
+    def test_unsmoothed_quantile_rule(self):
+        a, x = self.ex(dict(family="QuantProv-q90, no smoothing", param=0.6, mem=2048))
+        b, y = self.ex(dict(family="QuantProv-q90", param=0.6, mem=2048))
+        self.assertTrue(np.all(x["P"] <= y["P"]) and np.any(x["P"] < y["P"]))
+
     def test_screen_shortcut_equals_the_simulated_variant(self):
         with tempfile.TemporaryDirectory() as d:
             self.t.save(os.path.join(d, "forecasts", "trace_101.npz"))

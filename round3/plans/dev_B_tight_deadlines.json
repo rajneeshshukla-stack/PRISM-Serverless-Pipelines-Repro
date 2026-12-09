@@ -1,0 +1,135 @@
+{
+ "name": "dev_B_tight_deadlines",
+ "configuration": "B",
+ "split": {
+  "forecast_train_days": 11,
+  "conformal_warmup_days": 3
+ },
+ "deadlines": [
+  10.0,
+  9.0,
+  8.0
+ ],
+ "scenarios": [
+  "stationary",
+  "growth",
+  "bursty",
+  "new_spike"
+ ],
+ "memories": [
+  1024,
+  2048,
+  3008
+ ],
+ "cost_level": "central",
+ "target": 0.02,
+ "families": {
+  "PRISM": {
+   "grid": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08
+   ],
+   "down": [
+    0.003,
+    0.002,
+    0.001
+   ],
+   "up": [
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5
+   ],
+   "conservative": "low"
+  },
+  "PRISM+screen": {
+   "grid": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08
+   ],
+   "down": [
+    0.003,
+    0.002,
+    0.001
+   ],
+   "up": [
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5
+   ],
+   "conservative": "low"
+  },
+  "MemAdapt-q90": {
+   "grid": [
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5
+   ],
+   "down": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "up": [
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0
+   ],
+   "conservative": "high",
+   "runs_as": "QuantProv-q90"
+  }
+ },
+ "status": "development",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "references": [
+  {
+   "name": "On demand, 1024 MB",
+   "family": "OnDemand",
+   "mem": 1024
+  },
+  {
+   "name": "On demand, 2048 MB",
+   "family": "OnDemand",
+   "mem": 2048
+  }
+ ]
+}

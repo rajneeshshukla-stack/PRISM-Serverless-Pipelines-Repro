@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run a Round-3 plan: forecasts, validation tuning, test weeks. Resumable, one file per trace-week.
 
-  python round3/prism_r3/driver.py run <plan.json> <out> --seeds=101-105 [--workers=4] [--stages=forecast,val,test]
+  python round3/prism_r3/driver.py run <plan.json> <out> [--seeds=101-105] [--workers=4] [--stages=forecast,val,test]
+                                     [--forecasts=<forecast folder of another run with the same traces and split>]
 
 A plan (JSON) fixes the execution configuration, split, deadlines, families, grids, ladders and the settings run on the
 test weeks; its SHA-256 and the code identity are written into every output, and a stored world is reused only if both
@@ -292,12 +293,14 @@ def run(plan_path, out, opts):
     if plan.get("reserved") and set(seeds) & set(plan["reserved"]) and opts.get("confirm") != plan["sha256"]:
         raise SystemExit("these seeds are reserved for the frozen protocol; pass --confirm=<plan sha256>")
     os.makedirs(out, exist_ok=True)
+    if "forecasts" in opts:                                       # where, not what: the plan's hash does not change
+        plan["forecast_dir"] = opts["forecasts"]
     env = dict(environment(), plan=plan["name"], plan_sha256=plan["sha256"], seeds=seeds, argv=sys.argv[1:],
                started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     if env["dirty"] and opts.get("allow_dirty") != "yes":
         raise SystemExit("code files differ from the commit:\n" + env["dirty"])
     write_json(os.path.join(out, f"environment_{int(time.time())}.json"), env)
-    write_json(os.path.join(out, "plan.json"), {k: v for k, v in plan.items() if k != "sha256"})
+    write_json(os.path.join(out, "plan.json"), {k: v for k, v in plan.items() if k not in ("sha256", "forecast_dir")})
     code = env["code"]["sha256"]
     workers = int(opts.get("workers", 4))
     stages = opts.get("stages", "forecast,val,test").split(",")
