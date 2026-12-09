@@ -58,9 +58,17 @@ S34 = [("All families retuned in closed loop", ELC, "A", "gets its own section: 
        ("Operator margin, leave one trace out", ELO, "A*", "row kept"), ("Initialisation trend on AWS", AWS, "measurement", "row kept"), ("Instantaneous initialisation", ELO, "A*", "row kept"), ("Billing rounding", OFF, "A", "superseded by the extended billing model")]
 for n, ev, c, d in S34:
     add("Table S34", n, ev, "measurements" if ev == AWS else SYN, c, "see the row", "see the row", "platform measurement" if ev == AWS else "exploratory", d)
-add("new primary section [R3-A]", "C1′, C2′, C3′ at 14.5 s and 12 s; PRISM+screen; frontiers; diagnostics", ELC, SYN + ", 4 scenarios", "B", VALX + "; memory tuned; offset warmed before validation", "new held-out traces (PROTOCOL_v3)", "prespecified", "primary evidence")
-add("new [R3-A, contrast]", "The same traces and protocol under Configuration A", ELC, SYN + ", 4 scenarios", "A", "as above", "new held-out traces (PROTOCOL_v3)", "prespecified (secondary)", "what depends on the configuration")
-add("new [R3-T08, R3-T15]", "Stage correlation from 0 to 0.998", ELC + "; bounds offline", SYN + ", 4 scenarios", "B, correlation varied", "as above", DEV5, "development", "1024 MB fails from moderate correlation")
+add("new VI-A; [R3-A]", "C1′, C2′, C3′ at 14.5 s and 12 s; PRISM+screen; frontiers; diagnostics", ELC, SYN + ", 4 scenarios", "B", VALX + "; memory tuned; offset warmed before validation", "40 new held-out traces (PROTOCOL_v3)", "prespecified", "primary evidence")
+add("new VI-A; [R3-A0]", "The same traces and protocol under Configuration A", ELC, SYN + ", 4 scenarios", "A", "as above", "first 25 of the 40 held-out traces (PROTOCOL_v3)", "prespecified (secondary)", "what depends on the configuration")
+add("new VI-B; [R3-D]", "Risk model against observed risk; fallback; Erlang-B by demand phase; violating windows; smoothing", ELC, SYN + ", 4 scenarios", "B", "PRISM's selected runs",
+    "40 new held-out traces (PROTOCOL_v3)", "prespecified (secondary)", "accuracy of the chance constraint and of Erlang-B")
+add("new VI-B; [R3-D2]", "PRISM's frontier runs: 1024 MB share and infeasible epochs by cause at every risk budget", ELC, SYN + ", 4 scenarios", "B", "fixed grid",
+    "40 new held-out traces (PROTOCOL_v3)", "post hoc (prespecified runs)", "what the risk budget does outside the selected range")
+add("S16; [R3-T26]", "Linux check of the held-out evaluation", ELC, SYN + ", 4 scenarios", "B", VALX + "; memory tuned; offset warmed before validation",
+    "first 3 of the 40 held-out traces, from the seed", "prespecified", "platform independence of the held-out results")
+add("new [R3-T17b]", "Tight deadlines; PRISM+screen where it differs from PRISM", ELC, SYN + ", 4 scenarios", "B", VALX, DEV5, "development", "what the feasibility screen changes")
+add("new [R3-T17c]", "Cold-started offset as a separate scenario", ELC, SYN + ", 4 scenarios", "B", VALX + "; offset cold-started", DEV5, "development", "the effect of the cold start under Configuration B")
+add("new [R3-T08, R3-T15]", "Stage correlation from 0 to 0.998", ELC + "; bounds offline", SYN + ", 4 scenarios", "B, correlation varied", "as above", DEV5, "development", "whether 1024 MB stays feasible as the correlation rises")
 add("new [R3-T16]", "Start-up time from 0.5 to 8 s", ELC, SYN + ", 4 scenarios", "B and A, start-up varied", "as above", DEV5, "development", "operating region of provisioned capacity")
 add("new [R3-T17]", "One ingredient of B at a time", ELC, SYN + ", 4 scenarios", "between A and B", "as above", DEV5, "development", "attribution of the differences between A and B")
 add("new [R3-T18]", "Recalibration on and off: frontiers", ELC, SYN + ", 4 scenarios", "A and B", "each variant tuned", DEV5, "development", "what recalibration contributes")
@@ -68,7 +76,7 @@ add("new [R3-T19]", "Unseen bursts by distance; other days; irregular bursts", E
 add("new [R3-T21]", "Huawei Private 2023 arrivals in closed loop", ELC, "real arrivals (5 functions), simulated execution", "A and B", "as above", "5 traces", "exploratory", "arrival-pattern handling")
 add("new [R3-T09]", "One-parameter capacity family against the exact per-stage optimum", OFF, "sampled decision epochs", "B", "none", "about 240 epochs", "exploratory", "cost of the restricted search")
 add("new [R3-T13]", "Static memory per stage against one shared size", ELC, SYN + ", 4 scenarios", "B", "scale tuned", DEV5, "exploratory", "cost of sharing one size")
-add("new [R3-T14]", "Memory-switching overhead of 0 to 10 minutes", ELC, SYN + ", 4 scenarios", "A", "ε as selected and fixed", DEV5, "exploratory", "when dynamic memory stops paying")
+add("new [R3-T14]", "Memory-switching overhead of 0 to 10 minutes", ELC, SYN + ", 4 scenarios", "A", "ε as selected and fixed", DEV5, "exploratory", "cost of memory switching for dynamic memory")
 add("new [R3-T10]", "C1-C3 under the extended billing model", "post-processing of regenerated schedules", SYN, "A", "as Table III", "25 held-out traces (106-130)", "prespecified comparisons, historical reanalysis", "one cost model for A and B")
 
 if __name__ == "__main__":
