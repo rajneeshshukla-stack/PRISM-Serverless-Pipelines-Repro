@@ -59,7 +59,7 @@ def f1(T, out, p, label, note):
             for _, r in s.iterrows():
                 ax.errorbar(r.viol, r.central, xerr=[[r.viol - r.viol_lo], [r.viol_hi - r.viol]], yerr=[[r.central - r.central_lo], [r.central_hi - r.central]],
                             color=c, linewidth=1, capsize=0, zorder=4)
-                ax.plot(r.viol, r.central, marker=m, markersize=9, color=c, markeredgecolor="white", markeredgewidth=1.5, zorder=5)
+                ax.plot(r.viol, r.central, marker=m, markersize=9, linestyle="none", markerfacecolor="none", markeredgecolor=c, markeredgewidth=2, zorder=5)  # hollow: coinciding settings stay visible
                 rows.append(dict(deadline_s=d, family=f, kind="selected", cost=r.central, cost_lo=r.central_lo, cost_hi=r.central_hi, viol=r.viol, viol_lo=r.viol_lo, viol_hi=r.viol_hi))
         ax.set_title(f"Deadline {d:g} s")
         ax.set_xlabel("Violating windows (%)")
@@ -68,10 +68,15 @@ def f1(T, out, p, label, note):
         inside = M[(M.deadline == d) & (M.viol <= xmax) & M.family.isin(list(FAM))]
         ax.set_ylim(0.95 * min(inside.cost.min(), sel.central_lo.min()), 1.03 * max(inside.cost.max(), sel.central_hi.max()))
     handles = [plt.Line2D([], [], color=c, marker=m, linewidth=2, markeredgecolor="white", label=f) for f, (c, m) in FAM.items()]
-    handles.append(plt.Line2D([], [], color=INK2, marker="o", markersize=9, linestyle="none", label="validation-selected setting, 95% intervals"))
+    handles.append(plt.Line2D([], [], color=INK2, marker="o", markersize=9, linestyle="none", markerfacecolor="white", markeredgewidth=2, label="validation-selected setting, 95% intervals"))
     fig.legend(handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.08))
+    a = Q[(Q.kind == "selected") & (Q.name == "MemAdapt-q90")].set_index("deadline")[["central", "viol"]]
+    b = Q[(Q.kind == "selected") & (Q.name == "QuantProv-q90")].set_index("deadline")[["central", "viol"]]
+    if len(a) and a.sort_index().equals(b.sort_index()):
+        offs.append("MemAdapt-q90 selected the same settings as QuantProv-q90 at both deadlines and is not drawn separately")
     if offs:
-        fig.text(0.0, -0.13, "Beyond the axes (in the CSV): " + "; ".join(offs) + ".", color=INK2, fontsize=6.5, wrap=True)
+        fig.text(0.0, -0.13, "Beyond the axes (in the CSV): " + "; ".join(o for o in offs if not o.startswith("MemAdapt")) + "." * any(not o.startswith("MemAdapt") for o in offs)
+                 + (" " + next(o for o in offs if o.startswith("MemAdapt")) + "." if any(o.startswith("MemAdapt") for o in offs) else ""), color=INK2, fontsize=6.5, wrap=True)
     if note:
         fig.text(0.0, 1.02, note, color=INK2, fontsize=7)
     save(fig, out, f"{label}1_cost_compliance_frontiers", pd.DataFrame(rows))
