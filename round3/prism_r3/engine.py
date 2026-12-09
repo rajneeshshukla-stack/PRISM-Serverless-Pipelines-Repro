@@ -24,7 +24,7 @@ from prism_repro.features import min_feedback_delay
 from prism_repro.latency import _init_untruncated_mean, init_mean, init_seconds, stage_demand, stage_means
 from prism_repro.metrics import severity, weighted_quantile_hist, window_attainment
 
-ABI = 3
+ABI = 4
 _LIB = None
 
 
@@ -43,6 +43,7 @@ def _lib():
             raise RuntimeError("native engine has another interface version: rebuild it (round3/native/build.py)")
         L.r3_new.restype, L.r3_new.argtypes = p, [i, i, i, d, p, p, p, p, i, p, p, p, d, d, p, p, p, p, p, p]
         L.r3_set_z.restype, L.r3_set_z.argtypes = None, [p, i, p]
+        L.r3_want_k.restype, L.r3_want_k.argtypes = None, [p, i]
         L.r3_advance.restype, L.r3_advance.argtypes = i, [p, i, i, p, p, p]
         L.r3_drain.restype, L.r3_drain.argtypes = i, [p, p, i, i]
         L.r3_results.restype, L.r3_results.argtypes = None, [p, p]
@@ -87,6 +88,22 @@ class World:
             self._z[key] = np.ascontiguousarray(
                 np.stack([init_seconds(cfg, self.dr.init[s], self.mems[mi]) for s in range(cfg.n_stages)]), np.float64)
         return self._z[key]
+
+    def bounds(self, mem: int, deadlines) -> dict:
+        """What no capacity can beat at one fixed memory size.
+        viol[D]: the violating-window rate if every record were fully warm. Overflow goes to on-demand environments, never to
+        a queue, so a record's latency is its warm latency plus its cold starts, and the real rate is at least this.
+        cost: requests plus every execution at the cheapest possible rate per GB-s, provisioned duration plus the capacity it
+        occupies (or on demand, if cheaper). Idle capacity, cold starts and the extended charges only add to it."""
+        cfg, dr, pr, i = self.cfg, self.dr, self.cfg.prices, self.mems.index(mem)
+        warm, gbs = np.zeros(dr.n), 0.0
+        for s in range(cfg.n_stages):
+            x = dr.ex[s] * self.d[s, i]
+            gbs += float(x.sum()) * self.g[i]
+            warm += x
+            warm += dr.ov[s]
+        return dict(viol={float(D): score(cfg, dr, warm, float(D))[0]["violating_window_rate"] for D in deadlines},
+                    cost=dr.n * cfg.n_stages * pr.req + gbs * min(pr.od, pr.pc + pr.pcd))
 
 
 class MemoForecast:
@@ -140,7 +157,9 @@ def score(cfg, dr, lat, deadline: float) -> dict:
                 slo_met=bool(sev["violating_window_rate"] <= cfg.slo_violating_window_target + 1e-12), **sev), att, ok
 
 
-def simulate(world: World, policy, ctx: Context, deadlines=None, actuation=None, want_records: bool = False) -> dict:
+def simulate(world: World, policy, ctx: Context, deadlines=None, actuation=None, want_records: bool = False,
+             want_k: bool = True) -> dict:
+    """want_k=False skips the per-minute peak concurrency, for policies that do not read it; nothing else changes."""
     cfg, dr, L = world.cfg, world.dr, _lib()
     S, E, lag, n, n_min = cfg.n_stages, cfg.epoch_min, cfg.lag_min, dr.n, dr.n_min
     n_ep = -(-n_min // E)
@@ -152,6 +171,7 @@ def simulate(world: World, policy, ctx: Context, deadlines=None, actuation=None,
                  _ptr(tel["n_od"]), _ptr(tel["cold"]), _ptr(tel["K"]), _ptr(done), _ptr(ncold))
     if not h:
         raise MemoryError("native engine allocation failed")
+    L.r3_want_k(h, int(want_k))
     t0, dec_s = time.perf_counter(), 0.0
     try:
         nan = lambda *shape: np.full(shape, np.nan)  # noqa: E731
@@ -227,8 +247,9 @@ def simulate(world: World, policy, ctx: Context, deadlines=None, actuation=None,
                mem_min=mem_min, telemetry=tel, overflow_share_stage=np.array(od_share), view=view,
                seconds=dict(total=time.perf_counter() - t0, decide=dec_s))
     if deadlines:
-        res["by_deadline"] = {float(D): score(cfg, dr, lat, float(D))[0] for D in deadlines}
-        res["window_attainment_by_deadline"] = {float(D): score(cfg, dr, lat, float(D))[1] for D in deadlines}
+        sc = {float(D): (main, att) if float(D) == cfg.deadline else score(cfg, dr, lat, float(D))[:2] for D in deadlines}
+        res["by_deadline"] = {D: v[0] for D, v in sc.items()}
+        res["window_attainment_by_deadline"] = {D: v[1] for D, v in sc.items()}
     if want_records:
         res["latency"], res["ncold"] = lat, ncold
     return res

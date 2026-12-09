@@ -158,7 +158,7 @@ typedef struct {
 } Stage;
 
 typedef struct {
-    i64 S, n, n_min, next0;
+    i64 S, n, n_min, next0, want_k;
     double KA, T;
     const double *arrival;
     const float *ex, *ov, *init;      /* (S, n) */
@@ -171,7 +171,7 @@ typedef struct {
     Stage *st;
 } Eng;
 
-API i64 r3_abi(void) { return 3; }
+API i64 r3_abi(void) { return 4; }
 
 API void *r3_new(i64 S, i64 n, i64 n_min, double KA, const double *arrival, const float *ex, const float *ov,
                  const float *init, i64 nmem, const double *d, const double *ini, const double *g, double p_od,
@@ -187,13 +187,16 @@ API void *r3_new(i64 S, i64 n, i64 n_min, double KA, const double *arrival, cons
     if (!e->d || !e->ini || !e->g || !e->zpre || !e->st) return NULL;
     memcpy(e->d, d, sizeof(double) * (size_t)(S * nmem)); memcpy(e->ini, ini, sizeof(double) * (size_t)nmem);
     memcpy(e->g, g, sizeof(double) * (size_t)nmem);
-    e->p_od = p_od; e->p_pcd = p_pcd;
+    e->p_od = p_od; e->p_pcd = p_pcd; e->want_k = 1;
     e->arrv = arrv; e->nod = nod; e->cold = cold; e->K = K; e->done = done; e->ncold = ncold;
     for (i64 s = 0; s < S; s++) { pw_init(&e->st[s].sex, n); pw_init(&e->st[s].sini, n); }
     return oom ? NULL : e;
 }
 
 API void r3_set_z(void *h, i64 mi, const double *z) { ((Eng *)h)->zpre[mi] = z; }
+
+/* Peak concurrency per minute is read by concurrency-tracking policies only; without it K stays zero. */
+API void r3_want_k(void *h, i64 on) { ((Eng *)h)->want_k = on; }
 
 static inline void route(Eng *e, i64 s, Stage *q, double t, i64 r, double P, i64 mi, i64 gen) {
     const i64 n = e->n;
@@ -234,7 +237,7 @@ static inline void route(Eng *e, i64 s, Stage *q, double t, i64 r, double P, i64
     if (s + 1 < e->S) { Pnd v = {nxt, q->seq, r}; ppush(&e->st[s + 1].pend, v); }
     else e->done[r] = nxt;
     q->seq++;
-    dpush(&q->fin, f);
+    if (e->want_k) dpush(&q->fin, f);
 }
 
 /* Route every stage's arrivals in week minutes [m0, m1). Pm: (m1-m0, S) provisioned level per minute; mi, gen: memory

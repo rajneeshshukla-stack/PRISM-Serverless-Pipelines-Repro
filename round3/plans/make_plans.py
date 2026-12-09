@@ -27,17 +27,16 @@ FAMILIES = {"PRISM": EPS, "PRISM+screen": EPS, "QuantProv-q90": SCALE, "MemAdapt
 BASE = dict(configuration="B", split=WARM, deadlines=[14.5, 12.0], scenarios=MAIN, memories=[1024, 2048, 3008],
             cost_level="central", target=0.02, families=FAMILIES)
 
+# settings run on every test week besides the selected ones
+REFS = [dict(name="QuantProv-q90, 1024 MB, a = 1", family="QuantProv-q90", mem=1024, param=1.0),
+        dict(name="Reactive, 1024 MB, u = 0.6", family="Reactive", mem=1024, param=0.6),
+        dict(name="On demand, 1024 MB", family="OnDemand", mem=1024), dict(name="On demand, 2048 MB", family="OnDemand", mem=2048)]
+FRONT = [dict(family="PRISM", params=EPS["grid"]), dict(family="QuantProv-q90", mem=2048, params=steps(0.0, 1.5, 0.1, 1)),
+         dict(family="Reactive", mem=2048, params=steps(0.5, 1.5, 0.1, 1)), dict(family="PredHead+S", mem=2048, params=steps(0.2, 2.0, 0.2, 1))]
+
 PLANS = {
-    # development pilot: run time, logging, grid coverage (traces 101-102)
-    "dev_B_pilot": dict(BASE, status="development", seeds=[101, 102],
-                        references=[dict(name="QuantProv-q90 at 1024 MB", family="QuantProv-q90", mem=1024, from_validation=True),
-                                    dict(name="Reactive at 1024 MB", family="Reactive", mem=1024, from_validation=True),
-                                    dict(name="On demand, 1024 MB", family="OnDemand", mem=1024),
-                                    dict(name="On demand, 2048 MB", family="OnDemand", mem=2048)],
-                        frontier=[dict(family="PRISM", params=EPS["grid"]),
-                                  dict(family="QuantProv-q90", mem=2048, params=steps(0.0, 1.5, 0.1, 1)),
-                                  dict(family="Reactive", mem=2048, params=steps(0.5, 1.5, 0.1, 1)),
-                                  dict(family="PredHead+S", mem=2048, params=steps(0.2, 2.0, 0.2, 1))],
+    # development pilot of the whole pipeline: run time, logging, grid coverage (development traces only)
+    "dev_B_pilot": dict(BASE, status="development", seeds=[101, 102, 103, 104, 105], references=REFS, frontier=FRONT,
                         detail=["PRISM", "MemAdapt-q90"]),
 }
 

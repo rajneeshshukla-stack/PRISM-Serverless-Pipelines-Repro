@@ -81,8 +81,11 @@ class PrismR3(PRISM):
         self.rec["feasible"][k] = cause == FEASIBLE
         self.rec["excess"][k] = max(float(ev["v_q"][i, j] - pc.eps), 0.0) if cause != FEASIBLE else 0.0
         self.rec["kappa"][k], self.rec["level"][k] = self.kappa, float(ev["ys"][j])
+        row = ev["cost"][i]
+        self.log["cause"][k], self.log["P_opt"][k] = cause, P_opt
+        self.log["free"][k] = bool(j == int(np.argmin(row)))   # the level is the unconstrained cost minimum at this size
         if self.record:
-            self._record(k, scen, ev, i, j, cause, mem, P_opt, P)
+            self._record(k, scen, ev, i, j, mem, P_opt, P)
         return P, mem
 
     # ---- records only: nothing below feeds back into a decision ---------------------------------------------------
@@ -97,15 +100,12 @@ class PrismR3(PRISM):
              + self.kappa * n * f * o.init[mem] * g * pr.od).sum(-1) + cfg.n_stages * n[:, 0] * pr.req
         return (1.0 - p_c) * vw + p_c * rho, float(c.mean()), f.mean(0)
 
-    def _record(self, k, scen, ev, i, j, cause, mem, P_opt, P):
+    def _record(self, k, scen, ev, i, j, mem, P_opt, P):
         L = self.log
         iq = min(len(scen) - 1, max(0, int(np.ceil((1 - self.pcfg.delta) * len(scen))) - 1))
         v, c_opt, _ = self._risk_and_cost(scen, mem, P_opt.astype(float))
         va, c_app, fa = self._risk_and_cost(scen, mem, P)
         L["v_q"][k], L["v_mean"][k], L["v_q_applied"][k], L["v_mean_applied"][k] = v[iq], v.mean(), va[iq], va.mean()
         L["cost_opt"][k], L["cost_applied"][k], L["f_mean_applied"][k] = c_opt, c_app, fa
-        L["cause"][k], L["P_opt"][k], L["vw_mem"][k] = cause, P_opt, self.vw[mem]
-        row = ev["cost"][i]                                 # the chosen size: is the budget what sets the capacity?
-        L["cost_free"][k] = float(row.min())
-        L["free"][k] = bool(j == int(np.argmin(row)))       # True: the level is the unconstrained cost minimum
+        L["vw_mem"][k], L["cost_free"][k] = self.vw[mem], float(ev["cost"][i].min())
         L["n_feasible"][k] = int(np.sum(ev["feas"][i] >= 1 - self.pcfg.delta - 1e-12))

@@ -8,13 +8,16 @@ test weeks; its SHA-256 and the code identity are written into every output, and
 match. Stages:
   forecast  train the forecasters of each trace and store arrivals and forecasts (forecasts/trace_<seed>.npz)
   val       every family's grid on the validation week, with expansion; writes <seed>/val.json and <seed>/selection.json
+            (each run is saved as it completes, under <seed>/partial_*, and removed when the week is done)
   test      the selected settings, the plan's reference settings and its frontier grid on each test week
 The test stage reads selection.json and nothing else from earlier stages; the val stage never reads a test week.
 If the plan names reserved seeds, the driver refuses to touch them without --confirm=<plan sha256>."""
 import hashlib
 import json
 import os
+import pickle
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -81,6 +84,7 @@ def write_json(path, obj):
 
 
 def write_npz(path, arrays):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + f".tmp{os.getpid()}.npz"
     np.savez_compressed(tmp, **arrays)
     os.replace(tmp, path)
@@ -117,44 +121,91 @@ def do_forecast(plan, out, seed, code):
     return dict(seed=seed, file=p, sha256=runs.file_sha(p))
 
 
+class Runner:
+    """Executes the runs of one trace-week, saving each as it completes, so an interrupted week resumes where it stopped.
+    PRISM+screen is not simulated where it provably repeats PRISM: if no epoch of the published run used the fallback and
+    every size it used passes the screen, the screened search picks the same candidate in every epoch."""
+
+    def __init__(self, plan, out, seed, week, sc, code):
+        self.plan, self.week, self.sc = plan, week, sc
+        self.key = f"{plan['sha256'][:16]}_{code[:16]}"
+        self.dir = os.path.join(out, str(seed), f"partial_{week}_{sc or 'validation'}")
+        os.makedirs(self.dir, exist_ok=True)
+        self.trace = runs.TraceData.load(trace_file(plan, out, seed))
+        self.cfg = plan_cfg(plan)
+        self._world, self.done = None, {}
+
+    @property
+    def world(self):
+        if self._world is None:
+            self._world = self.trace.world(self.cfg, self.week, self.sc)
+        return self._world
+
+    def _same_as_published(self, spec, detail):
+        twin = runs.run_id(dict(spec, family="PRISM"))
+        if spec["family"] != "PRISM+screen" or spec.get("prism") or twin not in self.done or detail:
+            return None
+        row, arr = self.done[twin]
+        c = self.cfg.with_(deadline=float(spec["deadline"]))
+        lim = min(c.sla_eps, spec["param"])
+        ok = row["prism"]["infeasible_share"] == 0.0 and all(runs.miss_table(c)[int(m)][0] < lim for m in row["mem_share"])
+        return (dict(row, run=runs.run_id(spec), family="PRISM+screen", identical_to=twin), arr) if ok else None
+
+    def run(self, spec, detail=False):
+        rid = runs.run_id(spec)
+        if rid in self.done:
+            return self.done[rid]
+        p = os.path.join(self.dir, hashlib.sha256(f"{rid}|{detail}|{self.key}".encode()).hexdigest()[:24] + ".pkl")
+        r = None
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                r = pickle.load(f)
+        if r is None:
+            r = self._same_as_published(spec, detail) or runs.execute(self.trace, self.cfg, self.world, self.week, self.sc, spec,
+                                                                       self.plan["deadlines"], detail=detail)
+            with open(p + f".tmp{os.getpid()}", "wb") as f:
+                pickle.dump(r, f, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(p + f".tmp{os.getpid()}", p)
+        self.done[rid] = r
+        return r
+
+    def finish(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+
 def do_val(plan, out, seed, code):
     sel_p = os.path.join(out, str(seed), "selection.json")
     if valid(sel_p, plan, code):
         return "reused"
-    trace = runs.TraceData.load(trace_file(plan, out, seed))
-    cfg = plan_cfg(plan)
-    world = trace.world(cfg, "val", None)
-    done, arrays = {}, {}
+    R = Runner(plan, out, seed, "val", None, code)
+    bound, selections = {}, []
 
-    def run(spec):
-        rid = runs.run_id(spec)
-        if rid not in done:
-            row, arr = runs.execute(trace, cfg, world, "val", None, spec, plan["deadlines"])
-            done[rid] = row
-            arrays.update({f"{rid}|{k}": v for k, v in arr.items() if k in ("P", "mem")})
-        return done[rid]
+    def bounds(mem, D):
+        if mem not in bound:
+            bound[mem] = R.world.bounds(mem, plan["deadlines"])
+        return dict(cost=bound[mem]["cost"], viol=bound[mem]["viol"][float(D)])
 
-    selections = []
     for D in plan["deadlines"]:
-        cD = cfg.with_(deadline=float(D))
+        cD = R.cfg.with_(deadline=float(D))
         for name, fam in plan["families"].items():
-            reads = runs.FAMILIES[name][2]
             base = fam.get("runs_as", name)                      # MemAdapt-q90 runs as QuantProv-q90 at its own size
-            mems = [None] if base.startswith("PRISM") else \
-                [runs.memadapt_size(cD)] if name == "MemAdapt-q90" else fam.get("memories", plan["memories"])
+            prism = base.startswith("PRISM")
+            mems = [None] if prism else [runs.memadapt_size(cD)] if name == "MemAdapt-q90" else fam.get("memories", plan["memories"])
 
-            def ev(mem, p, base=base, D=D, reads=reads):
-                r = run(dict(family=base, param=p, mem=mem, deadline=D if runs.FAMILIES[base][2] else None,
-                             prism=fam.get("prism", {}), tag=fam.get("tag")))
+            def ev(mem, p, base=base, D=D, fam=fam):
+                r, _ = R.run(dict(family=base, param=p, mem=mem, deadline=D if runs.FAMILIES[base][2] else None,
+                                  prism=fam.get("prism", {}), tag=fam.get("tag")))
                 return dict(cost=r["cost_ext"][plan["cost_level"]] if plan["cost_level"] else r["cost"],
                             viol=r["outcome"][f"{D:g}"]["violating_window_rate"], run=r["run"])
-            selections.append(dict(tune(name, fam, mems, plan["target"], ev), deadline=D, runs_as=base))
+            b = None if prism or name == "MemAdapt-q90" else (lambda mem, D=D: bounds(mem, D))
+            selections.append(dict(tune(name, fam, mems, plan["target"], ev, b), deadline=D, runs_as=base))
     st = stamp(plan, code)
-    write_npz(os.path.join(out, str(seed), "val.npz"), arrays)
-    write_json(os.path.join(out, str(seed), "val.json"), dict(stamp=st, seed=seed, week="val", records=int(world.dr.n),
-                                                              runs=list(done.values())))
+    write_npz(os.path.join(out, str(seed), "val.npz"), {f"{rid}|{k}": v for rid, (_, arr) in R.done.items() for k, v in arr.items() if k in ("P", "mem")})
+    write_json(os.path.join(out, str(seed), "val.json"), dict(stamp=st, seed=seed, week="val", records=int(R.world.dr.n),
+                                                              runs=[r for r, _ in R.done.values()]))
     write_json(sel_p, dict(stamp=st, seed=seed, selections=selections))
-    return f"{len(done)} runs"
+    R.finish()
+    return f"{len(R.done)} runs"
 
 
 def test_specs(plan, sel, cfg):
@@ -199,19 +250,22 @@ def do_test(plan, out, seed, sc, code):
     if not valid(sel_p, plan, code):
         raise RuntimeError(f"seed {seed}: no valid selection; run the val stage first")
     sel = json.load(open(sel_p, encoding="utf-8"))
-    trace = runs.TraceData.load(trace_file(plan, out, seed))
-    cfg = plan_cfg(plan)
-    world = trace.world(cfg, "test", sc)
+    R = Runner(plan, out, seed, "test", sc, code)
+    specs = sorted(test_specs(plan, sel, R.cfg), key=lambda x: x[0]["family"] == "PRISM+screen")   # published PRISM first
     rows, arrays = [], {}
-    for spec, roles, detail in test_specs(plan, sel, cfg):
-        row, arr = runs.execute(trace, cfg, world, "test", sc, spec, plan["deadlines"], detail=detail)
+    for spec, roles, detail in specs:
+        row, arr = R.run(spec, detail)
         rows.append(dict(row, roles=roles))
         keep = arr if detail or any(r.startswith("selected") for r in roles) else {k: arr[k] for k in arr if k.startswith("att_")}
         arrays.update({f"{row['run']}|{k}": v for k, v in keep.items()})
+    w, win = R.world, R.cfg.window_min
+    vol = w.dr.counts.reshape(-1, win).sum(1)
+    bounds = {str(m): w.bounds(m, plan["deadlines"]) for m in R.cfg.mem_options}
     write_npz(p[:-5] + ".npz", arrays)
-    write_json(p, dict(stamp=stamp(plan, code), seed=seed, week="test", scenario=sc, records=int(world.dr.n),
-                       counts_min_per_window=int(world.dr.counts.reshape(-1, cfg.window_min).sum(1).min()),
-                       empty_windows=int(np.sum(world.dr.counts.reshape(-1, cfg.window_min).sum(1) == 0)), runs=rows))
+    write_json(p, dict(stamp=stamp(plan, code), seed=seed, week="test", scenario=sc, records=int(w.dr.n), smallest_window=int(vol.min()),
+                       empty_windows=int(np.sum(vol == 0)), windows_below_100_records=int(np.sum(vol < 100)),
+                       size_bounds={m: dict(cost=b["cost"], viol={f"{d:g}": v for d, v in b["viol"].items()}) for m, b in bounds.items()}, runs=rows))
+    R.finish()
     return f"{len(rows)} runs"
 
 

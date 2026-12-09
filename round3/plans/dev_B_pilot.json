@@ -292,20 +292,23 @@
  "status": "development",
  "seeds": [
   101,
-  102
+  102,
+  103,
+  104,
+  105
  ],
  "references": [
   {
-   "name": "QuantProv-q90 at 1024 MB",
+   "name": "QuantProv-q90, 1024 MB, a = 1",
    "family": "QuantProv-q90",
    "mem": 1024,
-   "from_validation": true
+   "param": 1.0
   },
   {
-   "name": "Reactive at 1024 MB",
+   "name": "Reactive, 1024 MB, u = 0.6",
    "family": "Reactive",
    "mem": 1024,
-   "from_validation": true
+   "param": 0.6
   },
   {
    "name": "On demand, 1024 MB",

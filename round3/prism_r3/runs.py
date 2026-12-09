@@ -126,7 +126,7 @@ def build_policy(spec: dict):
     f, p = spec["family"], spec.get("param")
     if f.startswith("PRISM"):
         return PrismR3(PrismConfig().with_(eps=p, **spec.get("prism", {})), screen=f == "PRISM+screen",
-                       record=spec.get("record", True))
+                       record=spec.get("record", False))
     return make_policy({"QuantProv-q90": dict(family="QuantProv", tau_idx=2, param=p),
                         "QuantProv-q99": dict(family="QuantProv", tau_idx=3, param=p),
                         "MemAdapt-q90": dict(family="MemAdapt", tau_idx=2, param=p),
@@ -168,10 +168,10 @@ def execute(trace: TraceData, cfg, world, week, sc, spec, deadlines=(14.5, 12.0)
     fc, hist, reads_deadline = FAMILIES[fam]
     c = cfg.with_(deadline=float(spec["deadline"])) if reads_deadline and spec["deadline"] != cfg.deadline else cfg
     w = world if c is cfg else _with_cfg(world, c)
-    pol = build_policy(spec)
+    pol = build_policy(dict(spec, record=detail))
     ctx = trace.context(c, week, sc, None if fam.startswith(("PRISM", "MemAdapt")) else spec.get("mem"), fc, hist)
     ds = (float(spec["deadline"]),) if reads_deadline else tuple(float(d) for d in deadlines)
-    res = engine.simulate(w, pol, ctx, deadlines=ds, actuation=actuation, want_records=detail)
+    res = engine.simulate(w, pol, ctx, deadlines=ds, actuation=actuation, want_records=detail, want_k=detail or fam == "Reactive")
     s, comp = res["summary"], res["components"]
     x = billing.extended_cost(c, s["cost"], res["P_epoch"], res["mem_epoch"], comp)
     row = dict(run=run_id(spec), **{k: spec.get(k) for k in ("family", "param", "mem", "deadline", "tag")},
@@ -186,7 +186,8 @@ def execute(trace: TraceData, cfg, world, week, sc, spec, deadlines=(14.5, 12.0)
     for d in ds:
         arrays[f"att_{d:g}"] = res["window_attainment_by_deadline"][d].astype(np.float32)
     if isinstance(pol, PrismR3):
-        L, r = pol.log, pol.rec
+        K = len(res["P_epoch"])
+        L, r = ({k: v[:K] for k, v in x.items()} for x in (pol.log, pol.rec))
         row["prism"] = dict(kappa_mean=float(r["kappa"].mean()), kappa_floor_share=float(np.mean(
             r["kappa"] <= pol.pcfg.kappa_clip[0] + 1e-12)), infeasible_share=float(1 - r["feasible"].mean()),
             latency_limited_share=float(np.mean(L["cause"] == LATENCY)),
