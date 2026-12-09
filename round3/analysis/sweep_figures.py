@@ -32,12 +32,13 @@ if __name__ == "__main__":
             frame(ax)
             if i == 1:
                 ax.axhline(2.0, color=AXIS, linewidth=0.8)
-                ax.text(1.0, 2.0, "2% target ", transform=ax.get_yaxis_transform(), ha="right", va="bottom", color=INK2, fontsize=6.5)
+                ax.text(1.01, 2.0, "2%\ntarget", transform=ax.get_yaxis_transform(), ha="left", va="center", color=INK2, fontsize=6.5, clip_on=False)
             for m, (c, mk) in STYLE.items():
                 g = M[(M.method == m) & (M.deadline_s == d)]
                 if not len(g):
                     continue
-                ax.fill_between(g[factor], g[lo], g[hi], color=c, alpha=0.10, linewidth=0)
+                low = np.maximum(g[lo], 0.0) if i == 1 else g[lo]          # a rate is not negative: t intervals over few traces are clipped at 0 for display
+                ax.fill_between(g[factor], low, g[hi], color=c, alpha=0.10, linewidth=0)
                 lw, ms = WIDE.get(m, (2, 5))
                 ax.plot(g[factor], g[y], color=c, marker=mk, linewidth=lw, markersize=ms, markeredgecolor="white", markeredgewidth=1, label=m)
             if logx:
