@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from prism_repro import optimizer as _optimizer
 from prism_repro.forecast import scenarios as make_scenarios
 from prism_repro.policies import PRISM
 from prism_repro.latency import gb
@@ -23,10 +24,40 @@ from prism_repro.risk import overflow_prob
 FEASIBLE, LATENCY, CONCURRENCY = 0, 1, 2          # cause codes
 
 
+class OverflowCache:
+    """Eq. (4) on the optimiser's candidate grid, computed once per epoch and memory size of a trace-week.
+
+    The grid follows from the epoch's demand scenarios and the stage times at that size. Neither depends on the risk budget, the
+    deadline, kappa or anything a policy did, so every PRISM run on the same trace-week evaluates the same numbers. They are taken
+    from the published function and handed back unchanged (tests/test_policies.py); beyond `limit` entries nothing more is kept."""
+
+    def __init__(self, limit: int = 5000):
+        self.store, self.limit = {}, limit
+
+    def evaluate(self, opt, scen, mems, kappa, key):
+        real, store = _optimizer.overflow_prob, self.store
+
+        def cached(P, c, model, use_ceff):
+            out = []
+            for i, m in enumerate(mems):
+                f = store.get((key, m))
+                if f is None:
+                    f = real(P[i:i + 1], c[i:i + 1], model, use_ceff)
+                    if len(store) < self.limit:
+                        store[(key, m)] = f
+                out.append(f)
+            return out[0] if len(out) == 1 else np.concatenate(out)
+        _optimizer.overflow_prob = cached
+        try:
+            return opt.evaluate(scen, mems, kappa)
+        finally:
+            _optimizer.overflow_prob = real
+
+
 class PrismR3(PRISM):
     def __init__(self, pcfg, fc_name="gbm", screen: bool = False, record: bool = True, tag: str = ""):
         super().__init__(pcfg, fc_name, oracle=False, tag=tag)
-        self.screen, self.record = screen, record
+        self.screen, self.record, self.cache = screen, record, None       # cache: OverflowCache of the trace-week, or None
 
     @property
     def variant(self):
@@ -46,16 +77,23 @@ class PrismR3(PRISM):
         lim = min(self.cfg.sla_eps, self.pcfg.eps)
         return [m for m in mems if self.vw[m] < lim]
 
-    def _choose(self, scen, mems):
+    def _evaluate(self, k, scen, mems):
+        if self.cache is None:
+            return self.opt.evaluate(scen, mems, self.kappa)
+        p = self.pcfg                                              # everything that shapes the candidate grid
+        return self.cache.evaluate(self.opt, scen, mems, self.kappa, (k, p.use_conformal, p.n_scenarios, p.n_levels, p.level_lo, p.level_hi,
+                                                                      p.cap, p.risk_model, p.use_ceff, p.family_follows_stage_demand, make_scenarios))
+
+    def _choose(self, k, scen, mems):
         """Published rule (ChanceConstrainedOptimizer.decide), or the screened rule. Returns (ev, i, j, cause)."""
         if self.screen:
             ok = self._passes(mems)
             if not ok:                                    # latency-limited: no size can meet the budget when warm
                 m = min(mems, key=lambda q: (self.vw[q], q))
-                ev = self.opt.evaluate(scen, (m,), self.kappa)
+                ev = self._evaluate(k, scen, (m,))
                 return ev, 0, int(np.argmin(ev["cost"][0])), LATENCY
             mems = tuple(ok)
-        ev = self.opt.evaluate(scen, mems, self.kappa)
+        ev = self._evaluate(k, scen, mems)
         feas, cost = ev["feas"] >= 1 - self.pcfg.delta - 1e-12, ev["cost"]
         if feas.any():
             i, j = np.unravel_index(np.argmin(np.where(feas, cost, np.inf)), cost.shape)
@@ -70,7 +108,7 @@ class PrismR3(PRISM):
         self._update_kappa(k, tel)
         scen = make_scenarios(self.q[k], pc.n_scenarios)
         mems = self.cfg.mem_options if pc.optimise_memory and k % pc.memory_every == 0 else (self.mem,)
-        ev, i, j, cause = self._choose(scen, mems)
+        ev, i, j, cause = self._choose(k, scen, mems)
         mem, P_opt = int(ev["mems"][i]), ev["P"][i, j].astype(int)
         P = P_opt.astype(float)
         if pc.use_hysteresis and mem == self.mem:

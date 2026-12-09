@@ -164,14 +164,14 @@ typedef struct {
     const float *ex, *ov, *init;      /* (S, n) */
     const double **zpre;              /* per memory index: (S, n) seconds, or NULL -> init * ini[mi] */
     i64 nmem;
-    double *d, *ini, *g;              /* d: (S, nmem); ini, g: (nmem) */
+    double *d, *ini, *g;              /* d, g: (S, nmem); ini: (nmem) */
     double p_od, p_pcd;
     double *arrv, *nod, *cold, *K;    /* telemetry (n_min, S), caller-owned */
     double *done; uint8_t *ncold;     /* per request, caller-owned */
     Stage *st;
 } Eng;
 
-API i64 r3_abi(void) { return 4; }
+API i64 r3_abi(void) { return 5; }
 
 API void *r3_new(i64 S, i64 n, i64 n_min, double KA, const double *arrival, const float *ex, const float *ov,
                  const float *init, i64 nmem, const double *d, const double *ini, const double *g, double p_od,
@@ -182,11 +182,11 @@ API void *r3_new(i64 S, i64 n, i64 n_min, double KA, const double *arrival, cons
     e->S = S; e->n = n; e->n_min = n_min; e->KA = KA; e->T = n_min * 60.0;
     e->arrival = arrival; e->ex = ex; e->ov = ov; e->init = init; e->nmem = nmem;
     e->d = malloc(sizeof(double) * (size_t)(S * nmem)); e->ini = malloc(sizeof(double) * (size_t)nmem);
-    e->g = malloc(sizeof(double) * (size_t)nmem); e->zpre = calloc((size_t)nmem, sizeof(double *));
+    e->g = malloc(sizeof(double) * (size_t)(S * nmem)); e->zpre = calloc((size_t)nmem, sizeof(double *));
     e->st = calloc((size_t)S, sizeof(Stage));
     if (!e->d || !e->ini || !e->g || !e->zpre || !e->st) return NULL;
     memcpy(e->d, d, sizeof(double) * (size_t)(S * nmem)); memcpy(e->ini, ini, sizeof(double) * (size_t)nmem);
-    memcpy(e->g, g, sizeof(double) * (size_t)nmem);
+    memcpy(e->g, g, sizeof(double) * (size_t)(S * nmem));
     e->p_od = p_od; e->p_pcd = p_pcd; e->want_k = 1;
     e->arrv = arrv; e->nod = nod; e->cold = cold; e->K = K; e->done = done; e->ncold = ncold;
     for (i64 s = 0; s < S; s++) { pw_init(&e->st[s].sex, n); pw_init(&e->st[s].sini, n); }
@@ -200,7 +200,7 @@ API void r3_want_k(void *h, i64 on) { ((Eng *)h)->want_k = on; }
 
 static inline void route(Eng *e, i64 s, Stage *q, double t, i64 r, double P, i64 mi, i64 gen) {
     const i64 n = e->n;
-    const double x = (double)e->ex[s * n + r] * e->d[s * e->nmem + mi], g = e->g[mi];
+    const double x = (double)e->ex[s * n + r] * e->d[s * e->nmem + mi], g = e->g[s * e->nmem + mi];
     const double z = e->zpre[mi] ? e->zpre[mi][s * n + r] : (double)e->init[s * n + r] * e->ini[mi];
     double f, price, ci = 0.0;
     while (q->pc.n && q->pc.a[0] <= t) dpop(&q->pc);

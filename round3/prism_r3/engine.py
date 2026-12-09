@@ -24,7 +24,7 @@ from prism_repro.features import min_feedback_delay
 from prism_repro.latency import _init_untruncated_mean, init_mean, init_seconds, stage_demand, stage_means
 from prism_repro.metrics import severity, weighted_quantile_hist, window_attainment
 
-ABI = 4
+ABI = 5
 _LIB = None
 
 
@@ -74,9 +74,10 @@ class World:
         S = cfg.n_stages
         self.d = np.ascontiguousarray(np.stack([stage_means(cfg, int(m)) for m in self.mems], 1), np.float64)  # (S, M)
         self.ini = np.array([init_mean(cfg, int(m)) for m in self.mems], np.float64)
-        self.g = np.array([m / 1024.0 for m in self.mems], np.float64)
-        assert self.d.shape == (S, len(self.mems))
+        self.g = np.tile(np.array([m / 1024.0 for m in self.mems], np.float64), (S, 1))                              # (S, M) GB
+        assert self.d.shape == self.g.shape == (S, len(self.mems))
         self._z = {}
+        self.shared = {}                                     # values that PRISM runs on this trace-week share (policies.OverflowCache)
 
     def z(self, mi: int):
         """Truncated initialisation times (S, n) at memory index mi, or None when the engine can form them itself."""
@@ -99,7 +100,7 @@ class World:
         warm, gbs = np.zeros(dr.n), 0.0
         for s in range(cfg.n_stages):
             x = dr.ex[s] * self.d[s, i]
-            gbs += float(x.sum()) * self.g[i]
+            gbs += float(x.sum()) * self.g[s, i]
             warm += x
             warm += dr.ov[s]
         return dict(viol={float(D): score(cfg, dr, warm, float(D))[0]["violating_window_rate"] for D in deadlines},
@@ -180,7 +181,7 @@ def simulate(world: World, policy, ctx: Context, deadlines=None, actuation=None,
         act = actuation or Direct()
         act.start(cfg)
         policy.prepare(ctx)
-        P_min, mem_min = np.zeros((n_min, S)), np.zeros(n_min, np.int64)
+        P_min, mem_min, mi_min = np.zeros((n_min, S)), np.zeros(n_min, np.int64), np.zeros(n_min, np.int64)
         P_ep, m_ep = np.zeros((n_ep, S)), np.zeros(n_ep, np.int64)
         shown, have_z = 0, set()
         index = {m: i for i, m in enumerate(world.mems)}
@@ -208,7 +209,7 @@ def simulate(world: World, policy, ctx: Context, deadlines=None, actuation=None,
                     L.r3_set_z(h, j, _ptr(z))
                 have_z.add(j)
             Pm = np.ascontiguousarray(Pm, np.float64)
-            P_min[a:b], mem_min[a:b] = Pm, [world.mems[j] for j in mi]
+            P_min[a:b], mem_min[a:b], mi_min[a:b] = Pm, [world.mems[j] for j in mi], mi
             P_ep[k], m_ep[k] = P, int(m)
             if L.r3_advance(h, a, b, _ptr(Pm), _ptr(mi), _ptr(gen)) != 0:
                 raise MemoryError("native engine")
@@ -222,7 +223,8 @@ def simulate(world: World, policy, ctx: Context, deadlines=None, actuation=None,
     if not np.all(st[:, 8] == n):
         raise RuntimeError("requests lost in the engine")
     # cost, summed in the reference's order (its per-minute capacity array is column-ordered, which sets NumPy's order)
-    c_cap = (np.asfortranarray(P_min) * (mem_min[:, None] / 1024.0) * 60.0 * pr.pc).sum()
+    g_min = np.asfortranarray(world.g[:, mi_min].T)                # column-ordered, like the capacity array
+    c_cap = (np.asfortranarray(P_min) * g_min * 60.0 * pr.pc).sum()
     c_req = n * S * pr.req
     cost = c_cap + c_req
     for s in range(S):
@@ -240,7 +242,7 @@ def simulate(world: World, policy, ctx: Context, deadlines=None, actuation=None,
                 cost_exec_pc=float(st[:, 2].sum() * pr.pcd), cost_exec_od=float(st[:, 3].sum() * pr.od),
                 cost_init=float(st[:, 4].sum() * pr.od), gbs_exec_pc=float(st[:, 2].sum()),
                 gbs_exec_od=float(st[:, 3].sum()), gbs_init=float(st[:, 4].sum()),
-                gbs_provisioned=float((P_min * (mem_min[:, None] / 1024.0) * 60.0).sum()),
+                gbs_provisioned=float((P_min * g_min * 60.0).sum()), extra_capacity_gbs=float(act.extra_gbs),
                 n_pc=st[:, 5].astype(int).tolist(), n_od=st[:, 6].astype(int).tolist(),
                 n_cold=st[:, 7].astype(int).tolist(), n_records=int(n), latency_sum_s=float(lat.sum()))
     res = dict(summary=out, components=comp, window_attainment=att, P_epoch=P_ep, mem_epoch=m_ep, P_min=P_min,

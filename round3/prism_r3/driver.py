@@ -31,10 +31,10 @@ os.environ.setdefault("PYTHONHASHSEED", "0")
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
-from prism_r3 import REPO, engine, runs  # noqa: E402
+from prism_r3 import REPO, engine, runs, workloads  # noqa: E402
 from prism_r3.tuning import tune  # noqa: E402
 
-CODE_FILES = ["round3/prism_r3/" + f for f in ("engine.py", "policies.py", "billing.py", "runs.py", "tuning.py", "driver.py")] \
+CODE_FILES = ["round3/prism_r3/" + f for f in ("engine.py", "policies.py", "billing.py", "runs.py", "tuning.py", "workloads.py", "driver.py")] \
     + ["round3/native/des_engine.c", runs.FACTOR_FILE] \
     + ["prism-repro/src/prism_repro/" + f for f in ("closed_loop.py", "config.py", "des.py", "experiment.py", "features.py",
                                                     "forecast.py", "latency.py", "metrics.py", "optimizer.py", "policies.py",
@@ -117,7 +117,9 @@ def do_forecast(plan, out, seed, code):
         split = runs.COLD_SPLIT.with_(**plan["split"])
         wp = runs.WorkloadParams(**{k: (tuple(map(tuple, v)) if isinstance(v, list) else v)
                                     for k, v in plan["workload"].items()}) if plan.get("workload") else None
-        runs.TraceData.build(seed, split, tuple(plan["scenarios"]), wp, plan.get("overrides", {}).get("lag_min", 2)).save(p)
+        lag, scs = plan.get("overrides", {}).get("lag_min", 2), tuple(plan["scenarios"])
+        b = workloads.bundle(plan["source"], seed, scs, split, runs.make_cfg(dict(lag_min=lag))) if plan.get("source") else None
+        runs.TraceData.build(seed, split, scs, wp, lag, bundle=b).save(p)
     return dict(seed=seed, file=p, sha256=runs.file_sha(p))
 
 
@@ -226,21 +228,13 @@ def test_specs(plan, sel, cfg):
                  prism=fam.get("prism", {}), tag=fam.get("tag")),
             f"selected|{s['family']}|{s['deadline']:g}", s["family"] in plan.get("detail", ()))
     for r in plan.get("references", ()):
-        if r.get("from_validation"):                             # best setting of a family at one fixed size
-            fam = plan["families"][r["family"]]
-            from prism_r3.tuning import select
-            for D in plan["deadlines"]:
-                rows = [q for s in sel["selections"] if s["family"] == r["family"] and s["deadline"] == D
-                        for q in s["grid_rows"] if q["mem"] == r["mem"]]
-                b = select(rows, plan["target"], fam["conservative"])
-                add(dict(family=r["family"], param=b["param"], mem=r["mem"], deadline=None), f"reference|{r['name']}|{D:g}")
-        else:
-            for D in (plan["deadlines"] if runs.FAMILIES[r["family"]][2] else [None]):
-                add(dict(family=r["family"], param=r.get("param"), mem=r.get("mem"), deadline=D), f"reference|{r['name']}")
+        for D in (plan["deadlines"] if runs.FAMILIES[r["family"]][2] else [None]):
+            add(dict(family=r["family"], param=r.get("param"), mem=r.get("mem"), deadline=D, prism=r.get("prism", {}), tag=r.get("tag")),
+                f"reference|{r['name']}")
     for fr in plan.get("frontier", ()):
         for D in (plan["deadlines"] if runs.FAMILIES[fr["family"]][2] else [None]):
             for p in fr["params"]:
-                add(dict(family=fr["family"], param=p, mem=fr.get("mem"), deadline=D), "frontier")
+                add(dict(family=fr["family"], param=p, mem=fr.get("mem"), deadline=D, prism=fr.get("prism", {}), tag=fr.get("tag")), "frontier")
     return list(out.values())
 
 

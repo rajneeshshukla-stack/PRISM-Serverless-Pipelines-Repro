@@ -13,7 +13,7 @@ import numpy as np
 
 from . import REPO
 from . import billing, engine
-from .policies import CONCURRENCY, LATENCY, PrismR3
+from .policies import CONCURRENCY, LATENCY, OverflowCache, PrismR3
 from prism_repro.config import PipelineConfig, PrismConfig
 from prism_repro.experiment import WEEK_INDEX, WEEK_START, KDraws, TraceBundle, make_policy
 from prism_repro.latency import miss_table
@@ -21,7 +21,8 @@ from prism_repro.workload import MAIN_SCENARIOS, WorkloadParams
 
 WEEK = 7 * 1440
 FACTOR_FILE = "prism-repro/docs/revision/calibration_20261124/exec_factor_measured.json"
-FACTORS = tuple((int(m), tuple(f)) for m, f in json.load(open(os.path.join(REPO, FACTOR_FILE)))["exec_factor_measured"])
+with open(os.path.join(REPO, FACTOR_FILE), encoding="utf-8") as _f:
+    FACTORS = tuple((int(m), tuple(f)) for m, f in json.load(_f)["exec_factor_measured"])
 # The two execution configurations, named by their ingredients (PROTOCOL_v3, section 2).
 CONFIG_A = {}                                             # assumed constants, independent stage times
 CONFIG_B = dict(exec_scaling="measured", exec_factor_measured=FACTORS,          # measured memory-scaling factors
@@ -169,6 +170,8 @@ def execute(trace: TraceData, cfg, world, week, sc, spec, deadlines=(14.5, 12.0)
     c = cfg.with_(deadline=float(spec["deadline"])) if reads_deadline and spec["deadline"] != cfg.deadline else cfg
     w = world if c is cfg else _with_cfg(world, c)
     pol = build_policy(dict(spec, record=detail))
+    if isinstance(pol, PrismR3):
+        pol.cache = w.shared.setdefault("overflow", OverflowCache())
     ctx = trace.context(c, week, sc, None if fam.startswith(("PRISM", "MemAdapt")) else spec.get("mem"), fc, hist)
     ds = (float(spec["deadline"]),) if reads_deadline else tuple(float(d) for d in deadlines)
     res = engine.simulate(w, pol, ctx, deadlines=ds, actuation=actuation, want_records=detail, want_k=detail or fam == "Reactive")

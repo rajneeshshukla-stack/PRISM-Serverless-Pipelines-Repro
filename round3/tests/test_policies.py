@@ -63,6 +63,60 @@ class TestLoggedPrismIsPublishedPrism(Base):
             self.assertAlmostEqual(v[89], float(ev["v_q"][0, j]), places=14)
 
 
+class TestOverflowCache(Base):
+    def test_shared_values_change_nothing(self):
+        from prism_r3.policies import OverflowCache
+        cache, n = OverflowCache(), []
+        for cfg in (self.B, self.B.with_(deadline=12.0)):
+            for eps in (0.005, 0.02, 0.05, 0.08):
+                for kw in ({}, dict(use_conformal=False)):
+                    pc = PrismConfig().with_(eps=eps, **kw)
+                    p0, p1 = PRISM(pc), PrismR3(pc)
+                    p1.cache = cache
+                    r0, r1 = self.run_prism(cfg, p0), self.run_prism(cfg, p1)
+                    self.assertEqual(r0["summary"], r1["summary"])
+                    np.testing.assert_array_equal(r0["P_epoch"], r1["P_epoch"])
+                    for k in ("feasible", "excess", "kappa", "level"):
+                        np.testing.assert_array_equal(p0.rec[k], p1.rec[k])
+                    n.append(len(cache.store))
+        self.assertLess(n[-1], 4 * n[0])                  # later runs reuse what the first ones computed
+        small = OverflowCache(limit=3)
+        p1 = PrismR3(PrismConfig().with_(eps=0.02))
+        p1.cache = small
+        self.assertEqual(self.run_prism(self.B, p1)["summary"], self.run_prism(self.B, PRISM(PrismConfig().with_(eps=0.02)))["summary"])
+        self.assertEqual(len(small.store), 3)
+
+
+class TestSwitching(Base):
+    def test_zero_overhead_is_the_published_actuation(self):
+        from prism_r3.switching import Switching
+        rng = np.random.default_rng(1)
+        for mode in ("overlap", "gap"):
+            s, d = Switching(0, mode, [0.5, 1, 2, 2.9]), engine.Direct()
+            s.start(None), d.start(None)
+            for k in range(60):
+                P, mi = rng.integers(0, 50, 4).astype(float), int(rng.integers(0, 4))
+                for a, b in zip(s.minutes(k, P, mi, 5), d.minutes(k, P, mi, 5)):
+                    np.testing.assert_array_equal(a, b)
+            self.assertEqual(s.extra_gbs, 0.0)
+
+    def test_hand_case(self):
+        from prism_r3.switching import Switching
+        A, B = np.array([10.0, 0, 0, 0]), np.array([4.0, 0, 0, 0])
+        for mode, serving, mem in (("overlap", [10, 10, 4, 4, 4], [1, 1, 2, 2, 2]), ("gap", [0, 0, 4, 4, 4], [2, 2, 2, 2, 2])):
+            s = Switching(2, mode, [0.5, 1, 2, 2.9])
+            s.start(None)
+            s.minutes(0, A, 1, 5)
+            P, m, g = s.minutes(1, B, 2, 5)
+            self.assertEqual((P[:, 0].tolist(), m.tolist()), (serving, mem), mode)
+            self.assertEqual(s.extra_gbs, 2 * 60 * 4 * 2.0)           # the new pool, billed for two minutes before it serves
+        s = Switching(7, "overlap", [0.5, 1, 2, 2.9])               # longer than an epoch
+        s.start(None)
+        s.minutes(0, A, 1, 5), s.minutes(1, B, 2, 5)
+        P, m, _ = s.minutes(2, B, 2, 5)
+        self.assertEqual((P[:, 0].tolist(), m.tolist()), ([10, 10, 4, 4, 4], [1, 1, 2, 2, 2]))
+
+
 class TestScreen(Base):
     def test_never_selects_a_size_that_fails_when_warm(self):
         vw = {m: miss_table(self.B)[m][0] for m in self.B.mem_options}
