@@ -73,6 +73,8 @@ def load_plan(path):
 
 def plan_cfg(plan):
     over = dict({"A": runs.CONFIG_A, "B": runs.CONFIG_B}[plan["configuration"]], **plan.get("overrides", {}))
+    if over.get("exec_scaling") == "measured":
+        over.setdefault("exec_factor_measured", runs.FACTORS)
     return runs.make_cfg(over)
 
 
