@@ -20,7 +20,8 @@ SCALE = dict(grid=steps(0.6, 1.5, 0.1, 1), down=steps(0.0, 0.5, 0.1, 1), up=step
 HEAD = dict(grid=steps(1.0, 2.0, 0.1, 1), down=steps(0.0, 0.9, 0.1, 1), up=steps(2.1, 4.0, 0.1, 1), conservative="high")
 UTIL = dict(grid=steps(0.40, 0.90, 0.05), down=steps(0.10, 0.35, 0.05), up=steps(0.95, 4.0, 0.05), conservative="low")
 MAIN = ["stationary", "growth", "bursty", "new_spike"]
-WARM = dict(forecast_train_days=11, conformal_warmup_days=3)
+# clock_decimals: sin/cos of the time of day rounded to 12 decimals, so that Windows and Linux train identical forecasters (R2-Maj-22)
+WARM = dict(forecast_train_days=11, conformal_warmup_days=3, clock_decimals=12)
 
 FAMILIES = {"PRISM": EPS, "PRISM+screen": EPS, "QuantProv-q90": SCALE, "MemAdapt-q90": dict(SCALE, runs_as="QuantProv-q90"),
             "Reactive": UTIL, "PredHead+S": HEAD}
@@ -35,14 +36,15 @@ FRONT = [dict(family="PRISM", params=EPS["grid"]), dict(family="QuantProv-q90", 
          dict(family="Reactive", mem=2048, params=steps(0.5, 1.5, 0.1, 1)), dict(family="PredHead+S", mem=2048, params=steps(0.2, 2.0, 0.2, 1))]
 
 PLANS = {
-    # development pilot of the whole pipeline: run time, logging, grid coverage (development traces only)
-    "dev_B_pilot": dict(BASE, status="development", seeds=[101, 102, 103, 104, 105], references=REFS, frontier=FRONT,
-                        detail=["PRISM", "MemAdapt-q90"]),
+    # development pilot of the whole pipeline: run time, logging, grid coverage (development traces only; run before clock_decimals existed)
+    "dev_B_pilot": dict(BASE, split=dict(forecast_train_days=11, conformal_warmup_days=3), status="development", seeds=[101, 102, 103, 104, 105],
+                        references=REFS, frontier=FRONT, detail=["PRISM", "MemAdapt-q90"]),
 }
 
 # ---- development sweeps (exploratory; traces 101-105 unless stated). Each study changes what its name says and nothing else. ----
 DEV = [101, 102, 103, 104, 105]
-CORE = {k: FAMILIES[k] for k in ("PRISM", "QuantProv-q90", "MemAdapt-q90", "Reactive")}
+UTIL10 = dict(grid=steps(0.4, 0.9, 0.1, 1), down=[0.1, 0.2, 0.3], up=steps(1.0, 4.0, 0.1, 1), conservative="low")   # sweeps: steps of 0.1
+CORE = {**{k: FAMILIES[k] for k in ("PRISM", "QuantProv-q90", "MemAdapt-q90")}, "Reactive": UTIL10}
 ONDEMAND = [dict(name="On demand, 1024 MB", family="OnDemand", mem=1024), dict(name="On demand, 2048 MB", family="OnDemand", mem=2048)]
 
 
@@ -55,15 +57,17 @@ def variant(name, tag, **prism):
     return {name: dict(EPS, runs_as="PRISM", prism=prism, tag=tag)}
 
 
+# the point every Configuration B sweep starts from
+PLANS["dev_B"] = dev("B", {**FAMILIES, "Reactive": UTIL10}, detail=["PRISM"])
 # Configuration A under the Round-3 protocol, and one ingredient of Configuration B at a time (attribution of A against B)
-PLANS["dev_A"] = dev("A", FAMILIES, detail=["PRISM"])
+PLANS["dev_A"] = dev("A", {**FAMILIES, "Reactive": UTIL10}, detail=["PRISM"])
 PLANS["dev_A_plus_correlation"] = dev("A", overrides=dict(exec_common_frac=0.998))
 PLANS["dev_A_plus_scaling"] = dev("A", overrides=dict(exec_scaling="measured"))
 PLANS["dev_A_plus_startup"] = dev("A", overrides=dict(init_scaling="constant", init_max_s=10.0))
-# R2-Maj-02: stage correlation (0.998 is the pilot)
-for r in (0.0, 0.1, 0.2, 0.3, 0.6, 0.9):
+# R2-Maj-02: stage correlation (0.998 is dev_B). Between 0.2 and 0.3, 1024 MB stops meeting the target even when every record is warm (R3-T08c)
+for r in (0.0, 0.2, 0.3, 0.6, 0.9):
     PLANS[f"dev_B_rho_{round(100 * r):03d}"] = dev(overrides=dict(exec_common_frac=r))
-# R2-Maj-05: mean start-up in seconds, platform initialisation included (6 s is the pilot, or dev_A)
+# R2-Maj-05: mean start-up in seconds, platform initialisation included (6 s is dev_B or dev_A)
 for t in (0.5, 1.0, 2.0, 3.0, 4.5, 8.0):
     PLANS[f"dev_B_startup_{round(10 * t):02d}"] = dev(overrides=dict(init_mean_1024=t))
     PLANS[f"dev_A_startup_{round(10 * t):02d}"] = dev("A", overrides=dict(init_mean_1024=t), deadlines=[14.5])
@@ -74,14 +78,14 @@ for c, ds in (("A", [14.5]), ("B", [14.5, 12.0])):
     PLANS[f"dev_{c}_recalibration"] = dev(c, RECAL, deadlines=ds, references=[], frontier=[
         dict(family="PRISM", params=EPS_WIDE), dict(family="PRISM", params=EPS_WIDE, prism=dict(use_conformal=False), tag="norecal")])
 # R2-Maj-08 (S-07): the published cold-started offset as a separate operational scenario
-PLANS["dev_B_cold_offset"] = dev(split=dict(forecast_train_days=14, conformal_warmup_days=0))
+PLANS["dev_B_cold_offset"] = dev(split=dict(forecast_train_days=14, conformal_warmup_days=0, clock_decimals=12))
 # R2-Maj-07, R2-Maj-12: deadlines at which no memory size meets the 1% allowance when warm
 PLANS["dev_B_tight_deadlines"] = dev(families={k: FAMILIES[k] for k in ("PRISM", "PRISM+screen", "MemAdapt-q90")}, deadlines=[10.0, 9.0, 8.0])
 # R2-Maj-25: does the floor of the cold-hit estimate explain PRISM's premium?
 PLANS["dev_B_cold_hit_floor"] = dev(families={"PRISM": EPS, **variant("PRISM, cold-hit floor 0.001", "kfloor0001", kappa_clip=[0.001, 1.0]), "MemAdapt-q90": FAMILIES["MemAdapt-q90"]})
 # R2-Maj-18: unseen bursts at set distances from known ones; every rule with and without the same smoothing
 UNSMOOTHED = {**variant("PRISM, no smoothing", "nosmooth", use_hysteresis=False), "QuantProv-q90, no smoothing": dict(SCALE), "PredHead": HEAD}
-BURST = {**{k: FAMILIES[k] for k in ("PRISM", "QuantProv-q90", "PredHead+S", "Reactive")}, **UNSMOOTHED}
+BURST = {**{k: FAMILIES[k] for k in ("PRISM", "QuantProv-q90", "PredHead+S")}, "Reactive": UTIL10, **UNSMOOTHED}
 for c, ds in (("A", [14.5]), ("B", [14.5, 12.0])):
     PLANS[f"dev_{c}_bursts_six_hourly"] = dev(c, BURST, deadlines=ds, source=dict(kind="bursts", base="six_hourly"),
                                               scenarios=["none", "after_15", "after_30", "after_60", "after_120", "after_240", "irregular"])
@@ -89,7 +93,7 @@ for c, ds in (("A", [14.5]), ("B", [14.5, 12.0])):
 # R2-Maj-19: the five Huawei arrival series under both configurations, all families
 PCT = dict(grid=[50, 60, 70, 80, 90, 95, 97, 99, 99.5, 99.9], down=[0, 10, 20, 30, 40], up=[99.95, 99.99], conservative="high")
 SCHED = dict(grid=[1.0, 1.2, 1.4, 1.6, 1.8, 2.0], down=[0.0, 0.2, 0.4, 0.6, 0.8], up=[2.2, 2.4, 2.6, 2.8, 3.0], conservative="high")
-REAL = {**FAMILIES, "Static": PCT, "Scheduled": SCHED}
+REAL = {**FAMILIES, "Reactive": UTIL10, "Static": PCT, "Scheduled": SCHED}
 for c in "AB":
     PLANS[f"huawei_{c}"] = dict(dev(c, REAL), seeds=[201, 202, 203, 204, 205], scenarios=["real"], source=dict(kind="huawei2023"), detail=["PRISM"])
 
@@ -101,7 +105,7 @@ if os.path.exists(SEEDS):
         NEW = json.load(_f)["seeds"]
     PLANS["confirmatory_B"] = dict(BASE, status="prespecified", role="primary evaluation", seeds=NEW, reserved=NEW, references=REFS, frontier=FRONT,
                                    detail=["PRISM", "MemAdapt-q90"])
-    PLANS["confirmatory_A"] = dict(BASE, status="prespecified", role="configuration contrast (secondary)", configuration="A", seeds=NEW, reserved=NEW,
+    PLANS["confirmatory_A"] = dict(BASE, status="prespecified", role="configuration contrast (secondary)", configuration="A", seeds=NEW[:25], reserved=NEW,
                                    references=ONDEMAND, frontier=[], detail=["PRISM"])
 
 

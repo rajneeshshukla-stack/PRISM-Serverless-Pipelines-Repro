@@ -62,6 +62,7 @@ class OnlineForecast:
         self.E, self.L = cfg.epoch_min, cfg.lag_min
         self.h_lo, self.h_hi = forecast_horizon(cfg)
         pc = bundle.pc
+        self.clock_decimals = pc.clock_decimals
         self.scaler = ConformalScaler(pc.gamma, pc.target_miss, pc.s_min, pc.s_max,
                                       max(pc.conformal_delay_epochs, min_feedback_delay(cfg)),
                                       per_quantile=pc.conformal_per_quantile)
@@ -103,7 +104,7 @@ class OnlineForecast:
     def _predictor(self, counts):
         spec = self.spec
         fb = FeatureBuilder(counts, self.trigger, drop_groups=spec.get("drop", ()),
-                            normalise=spec.get("normalise", True), horizon=(self.h_lo, self.h_hi))
+                            normalise=spec.get("normalise", True), horizon=(self.h_lo, self.h_hi), clock_decimals=self.clock_decimals)
         if spec["kind"] == "gbm":
             p = QuantileGBM(fb)
             p.models = self.model.models

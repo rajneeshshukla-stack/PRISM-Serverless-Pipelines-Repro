@@ -175,6 +175,10 @@ class PrismConfig:
     # submitted (every day before validation). With 11 and conformal_warmup_days = 3, the warm-up replays the
     # out-of-sample days 11-13, so the offset enters validation warm without in-sample residuals.
     forecast_train_days: int = 14
+    # Round 3, R2-Maj-22: decimals kept of the two clock features sin/cos(time of day). None = submitted (unrounded). The math
+    # libraries of Windows and Linux differ in the last bit of these two columns only; that is enough to train different trees.
+    # With 12 decimals the columns, the trees and the forecasts are identical on both platforms.
+    clock_decimals: int | None = None
     # R2.11: independent conformal offsets for q0.9 (target 10% misses) and q0.99 (target_miss).
     # False = submitted Eq. (13): one offset driven by q0.99 misses scales both.
     conformal_per_quantile: bool = False

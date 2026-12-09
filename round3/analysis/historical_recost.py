@@ -11,7 +11,6 @@ import json
 import os
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 import pandas as pd
@@ -19,7 +18,7 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import confirmatory as C  # noqa: E402
-from prism_r3 import REPO, runs  # noqa: E402
+from prism_r3 import REPO, jobs, runs  # noqa: E402
 
 OLD = os.path.join(REPO, "prism-repro/docs/revision/confirmatory_20261122/run")
 SETS = {"C1C2": (14.5, ("stationary", "growth", "bursty", "new_spike"), {"PRISM": "PRISM", "QuantProv_q90": "QuantProv-q90", "Reactive": "Reactive"}),
@@ -54,9 +53,8 @@ def one(seed, out):
 def run(out, workers):
     os.makedirs(out, exist_ok=True)
     todo = [s for s in range(106, 131) if not os.path.exists(os.path.join(out, f"weeks_{s}.json"))]
-    with ProcessPoolExecutor(workers, max_tasks_per_child=3) as ex:
-        for f in as_completed([ex.submit(one, s, out) for s in todo]):
-            print(time.strftime("%H:%M:%S"), "seed %d: %d weeks, %d not exact" % f.result(), flush=True)
+    for (s, _), ok, r in jobs.run(one, [(s, out) for s in todo], workers):
+        print(time.strftime("%H:%M:%S"), "seed %d: %d weeks, %d not exact" % r if ok else f"seed {s} FAILED: {r}", flush=True)
 
 
 def analyse(work, out):

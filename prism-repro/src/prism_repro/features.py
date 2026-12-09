@@ -57,8 +57,9 @@ class FeatureBuilder:
     online and batch use the same code path (Supplement S9)."""
 
     def __init__(self, counts: np.ndarray, trigger_minutes, drop_groups=(), normalise: bool = True,
-                 horizon: tuple = (H_LO, H_HI)):
+                 horizon: tuple = (H_LO, H_HI), clock_decimals: int | None = None):
         self.counts = counts.astype(float)
+        self.clock_decimals = clock_decimals
         self.h_lo, self.h_hi = horizon
         self.trigger_minutes = np.asarray(trigger_minutes)
         self.drop = set(drop_groups)
@@ -80,6 +81,8 @@ class FeatureBuilder:
         self.moh = moh
         self.sin_t = np.sin(2 * np.pi * hod / 24)
         self.cos_t = np.cos(2 * np.pi * hod / 24)
+        if self.clock_decimals is not None:          # Round 3, R2-Maj-22: see PrismConfig.clock_decimals
+            self.sin_t, self.cos_t = (np.round(x, self.clock_decimals) + 0.0 for x in (self.sin_t, self.cos_t))
         self.wkend = (dow >= 5).astype(float)
         self.wkend_prev = (((dow - 1) % 7) >= 5).astype(float)
         flag = np.zeros(n)

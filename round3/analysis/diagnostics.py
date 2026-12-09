@@ -207,6 +207,10 @@ def main(run, out, prefix, fdir):
     T["smoothing"] = E.groupby("deadline").agg(epochs=("raised", "size"), raised_pct=("raised", lambda r: 100 * float(r.mean())),
                                                 estimated_cost_optimiser=("cost_opt", "sum"), estimated_cost_applied=("cost_applied", "sum")).reset_index().assign(
         increase_pct=lambda d: 100 * (d.estimated_cost_applied / d.estimated_cost_optimiser - 1))
+    # arrivals are the same for every policy and deadline: one deadline suffices for the volume of windows (R2-Min-12)
+    w1 = W[W.deadline == W.deadline.max()]
+    T["window_volume"] = w1.groupby("scenario").agg(windows=("records", "size"), empty=("records", lambda r: int((r == 0).sum())), below_100_records=("records", lambda r: int((r < 100).sum())),
+                                                    fewest=("records", "min"), median=("records", "median"), most=("records", "max")).reset_index()
     v = W[W.violating]
     T["violating_window_causes"] = v.groupby(["deadline", "scenario", "why"]).size().rename("windows").reset_index().assign(
         share_pct=lambda d: 100 * d.windows / d.groupby(["deadline", "scenario"]).windows.transform("sum"))

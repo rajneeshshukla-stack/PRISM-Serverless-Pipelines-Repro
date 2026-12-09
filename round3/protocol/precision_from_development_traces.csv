@@ -1,0 +1,13 @@
+comparison,deadline_s,endpoint,development_traces,sd,margin,expected_half_width_25_traces,expected_half_width_30_traces,expected_half_width_40_traces,expected_half_width_50_traces
+C1',14.5,"cost, %",5,4.387,2,1.811,1.638,1.403,1.247
+C1',14.5,"violating windows, points",5,0.2095,0.5,0.08646,0.07821,0.06699,0.05953
+C2',14.5,"cost, %",5,4.537,2,1.873,1.694,1.451,1.29
+C2',14.5,"violating windows, points",5,0.5868,0.5,0.2422,0.2191,0.1877,0.1668
+C3',14.5,"cost, %",5,4.387,2,1.811,1.638,1.403,1.247
+C3',14.5,"violating windows, points",5,0.2095,0.5,0.08646,0.07821,0.06699,0.05953
+C1',12,"cost, %",5,12.44,2,5.137,4.647,3.98,3.537
+C1',12,"violating windows, points",5,1.527,0.5,0.6305,0.5704,0.4885,0.4341
+C2',12,"cost, %",5,2.477,2,1.022,0.9248,0.7921,0.7039
+C2',12,"violating windows, points",5,0.5633,0.5,0.2325,0.2104,0.1802,0.1601
+C3',12,"cost, %",5,12.44,2,5.137,4.647,3.98,3.537
+C3',12,"violating windows, points",5,1.527,0.5,0.6305,0.5704,0.4885,0.4341

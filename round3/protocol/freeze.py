@@ -21,7 +21,7 @@ from prism_r3 import REPO, driver, engine, runs  # noqa: E402
 TAG = "protocol-v3-frozen"
 PLANS = ["round3/plans/confirmatory_B.json", "round3/plans/confirmatory_A.json"]
 FROZEN = ["round3/protocol/PROTOCOL_v3.md", "round3/protocol/seeds_v3.json", "round3/protocol/environment_lock_windows.txt", "round3/plans/make_plans.py",
-          "round3/analysis/confirmatory.py", "round3/analysis/diagnostics.py", "round3/native/build.py"] + PLANS
+          "round3/analysis/confirmatory.py", "round3/analysis/diagnostics.py", "round3/analysis/platform_check.py", "round3/native/build.py"] + PLANS
 MASTER = 20261209
 USED = {7} | set(range(101, 166)) | set(range(201, 206)) | set(range(301, 311))     # every seed used in Rounds 1 and 2
 
@@ -40,16 +40,16 @@ def check(run_dirs):
     gate("seed list follows from the declared master seed", S["master_seed"] == MASTER and seeds == seeds_for(len(seeds)))
     gate("at least 25 distinct new seeds", len(set(seeds)) == len(seeds) >= 25 and not set(seeds) & USED, f"{len(seeds)} seeds")
     gate("protocol text names the number of traces", f"{len(seeds)} new synthetic traces" in txt)
-    gate("both plans use exactly these seeds and reserve them", all(p["seeds"] == seeds == p["reserved"] for p in P))
-    gate("the two plans differ in configuration, frontier, references and detail only", {k for k in set(P[0]) | set(P[1]) if P[0].get(k) != P[1].get(k)}
-         <= {"name", "configuration", "frontier", "references", "detail", "sha256", "role", "status"})
+    gate("the primary plan uses exactly these seeds, the contrast the first 25; both reserve all", P[0]["seeds"] == seeds and P[1]["seeds"] == seeds[:25] and all(p["reserved"] == seeds for p in P))
+    gate("otherwise the two plans differ in configuration, frontier, references and detail only", {k for k in set(P[0]) | set(P[1]) if P[0].get(k) != P[1].get(k)}
+         <= {"name", "configuration", "frontier", "references", "detail", "sha256", "role", "seeds"})
     used = [d for r in run_dirs for d in glob.glob(os.path.join(r, "**", "*"), recursive=True) if re.search(r"(?:trace_|[\\/])(%s)(?:\.npz|[\\/]|$)" % "|".join(map(str, seeds)), d)]
     gate("no output of any reserved seed exists", not used, f"searched {len(run_dirs)} run folders")
     cfg = driver.plan_cfg(P[0])
     gate("Configuration B constants are those of the text", (cfg.exec_common_frac, cfg.init_mean_1024, cfg.init_max_s, cfg.init_scaling, cfg.exec_scaling, cfg.exec_shape) ==
          (0.998, 6.0, 10.0, "constant", "measured", 0.30))
     gate("Configuration A is the published default", driver.plan_cfg(P[1]).to_dict() == runs.make_cfg().to_dict())
-    gate("split: fit 11 days, warm the offset on 3", P[0]["split"] == dict(forecast_train_days=11, conformal_warmup_days=3))
+    gate("split: fit 11 days, warm the offset on 3; portable clock features", P[0]["split"] == dict(forecast_train_days=11, conformal_warmup_days=3, clock_decimals=12))
     gate("deadlines, target and cost level", (P[0]["deadlines"], P[0]["target"], P[0]["cost_level"]) == ([14.5, 12.0], 0.02, "central"))
     gate("every primary comparator is tuned", {"PRISM", "QuantProv-q90", "Reactive", "MemAdapt-q90"} <= set(P[0]["families"]))
     gate("code files are committed", not driver.git("status", "--porcelain", "--", *driver.CODE_FILES, *FROZEN), "git status of code, plans, protocol, analysis")

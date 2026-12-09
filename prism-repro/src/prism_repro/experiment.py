@@ -70,7 +70,8 @@ class TraceBundle:
     # ---------------- forecasting ----------------
     def _builder(self, counts, spec):
         return FeatureBuilder(counts, self.trigger_minutes, drop_groups=spec.get("drop", ()),
-                              normalise=spec.get("normalise", True), horizon=forecast_horizon(self.cfg))
+                              normalise=spec.get("normalise", True), horizon=forecast_horizon(self.cfg),
+                              clock_decimals=self.pc.clock_decimals)
 
     def _train_forecasters(self):
         train_hi = self.pc.forecast_train_days * MIN_PER_DAY   # 14 days = submitted (R4.6 / R5.M3)

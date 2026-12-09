@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, "round3", "analysis"))
 EPS = dict(grid=[0.02, 0.05], down=[0.01], up=[0.08], conservative="low")
 SC = dict(grid=[0.8, 1.2], down=[0.0, 0.4], up=[1.6, 2.0], conservative="high")
 UT = dict(grid=[0.5, 0.8], down=[0.3], up=[1.1, 1.5], conservative="low")
-PLAN = dict(name="smoke", status="test", configuration="B", split=dict(forecast_train_days=11, conformal_warmup_days=3), deadlines=[14.5, 12.0],
+PLAN = dict(name="smoke", status="test", configuration="B", split=dict(forecast_train_days=11, conformal_warmup_days=3, clock_decimals=12), deadlines=[14.5, 12.0],
             scenarios=["stationary", "new_spike"], memories=[1024, 2048, 3008], cost_level="central", target=0.02, seeds=[7, 8, 9, 10], reserved=[10],
             workload=dict(mean_rate=20.0),
             families={"PRISM": EPS, "PRISM+screen": EPS, "QuantProv-q90": SC, "MemAdapt-q90": dict(SC, runs_as="QuantProv-q90"), "Reactive": UT, "PredHead+S": SC},

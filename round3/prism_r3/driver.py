@@ -22,8 +22,6 @@ import shutil
 import subprocess
 import sys
 import time
-import traceback
-from concurrent.futures import ProcessPoolExecutor, as_completed
 
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -32,10 +30,10 @@ os.environ.setdefault("PYTHONHASHSEED", "0")
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
-from prism_r3 import REPO, engine, runs, workloads  # noqa: E402
+from prism_r3 import REPO, engine, jobs, runs, workloads  # noqa: E402
 from prism_r3.tuning import tune  # noqa: E402
 
-CODE_FILES = ["round3/prism_r3/" + f for f in ("engine.py", "policies.py", "billing.py", "runs.py", "tuning.py", "workloads.py", "driver.py")] \
+CODE_FILES = ["round3/prism_r3/" + f for f in ("engine.py", "policies.py", "billing.py", "runs.py", "tuning.py", "workloads.py", "jobs.py", "driver.py")] \
     + ["round3/native/des_engine.c", runs.FACTOR_FILE] \
     + ["prism-repro/src/prism_repro/" + f for f in ("closed_loop.py", "config.py", "des.py", "experiment.py", "features.py",
                                                     "forecast.py", "latency.py", "metrics.py", "optimizer.py", "policies.py",
@@ -319,20 +317,17 @@ def run(plan_path, out, opts):
     keep_awake(True)
     failed, man = [], {}
     for stage in stages:
-        jobs = [(stage, s, None) for s in seeds] if stage != "test" else [(stage, s, sc) for s in seeds for sc in plan["scenarios"]]
-        with ProcessPoolExecutor(max_workers=workers, max_tasks_per_child=4) as ex:
-            futs = {ex.submit(_job, k, plan, out, s, sc, code): (k, s, sc) for k, s, sc in jobs}
-            for f in as_completed(futs):
-                k, s, sc = futs[f]
-                try:
-                    _, _, _, r, sec = f.result()
-                    if stage == "forecast":
-                        man[str(s)] = r["sha256"]
-                        r = r["sha256"][:12]
-                    log(f"{k} {s} {sc or ''} {r} {sec} s")
-                except Exception:
-                    failed.append(dict(stage=k, seed=s, scenario=sc, error=traceback.format_exc()))
-                    log(f"FAILED {k} {s} {sc or ''}: {traceback.format_exc().splitlines()[-1]}")
+        todo = [(stage, plan, out, s, None, code) for s in seeds] if stage != "test" else [(stage, plan, out, s, sc, code) for s in seeds for sc in plan["scenarios"]]
+        for (k, _, _, s, sc, _), ok, res in jobs.run(_job, todo, workers):
+            if ok:
+                _, _, _, r, sec = res
+                if stage == "forecast":
+                    man[str(s)] = r["sha256"]
+                    r = r["sha256"][:12]
+                log(f"{k} {s} {sc or ''} {r} {sec} s")
+            else:
+                failed.append(dict(stage=k, seed=s, scenario=sc, error=res))
+                log(f"FAILED {k} {s} {sc or ''}: {res.splitlines()[-1]}")
         if stage == "forecast":
             p = os.path.join(out, "forecast_manifest.json")
             old = json.load(open(p)) if os.path.exists(p) else {}

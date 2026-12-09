@@ -19,7 +19,7 @@ bad = []
 for name in (a for a in rest if not a.startswith("--")):
     path = os.path.join(HERE, name + ".json")
     p = driver.load_plan(path)
-    same = p["split"] == dict(forecast_train_days=11, conformal_warmup_days=3) and not p.get("source") and not p.get("workload") and "lag_min" not in p.get("overrides", {}) \
+    same = p["split"] == dict(forecast_train_days=11, conformal_warmup_days=3, clock_decimals=12) and not p.get("source") and not p.get("workload") and "lag_min" not in p.get("overrides", {}) \
         and p["scenarios"] == ["stationary", "growth", "bursty", "new_spike"] and set(p["seeds"]) <= set(range(101, 106))
     t = time.time()
     r = subprocess.run([sys.executable, os.path.join(HERE, "..", "prism_r3", "driver.py"), "run", path, os.path.join(root, name), *common, *([shared] if shared and same else [])],

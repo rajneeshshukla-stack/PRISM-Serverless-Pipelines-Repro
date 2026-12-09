@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Statistics of PROTOCOL_v3, sections 6 and 7: paired comparisons, decisions, Holm sensitivity, frontiers.
 
-  python round3/analysis/confirmatory.py <run dir> <out dir> [--prefix=R3-A]
+  python round3/analysis/confirmatory.py <run dir> <out dir> [--prefix=R3-A] [--incomplete=yes]
+It stops if a trace, a test week or the single code and plan version is missing (--incomplete=yes: development checks only).
 Reads the driver's outputs (selection.json, val.json, test_<scenario>.json of every trace) and writes CSV tables and one
 JSON. Unit of analysis: the trace. A trace's value is the mean of its test weeks. Every interval is a two-sided 95% t
 interval over traces unless the name says otherwise; a trace-level bootstrap is reported beside the primary intervals.
@@ -152,8 +153,18 @@ def paired(P, deadlines, comps, level):
                              viol_boot_lo=bv[0], viol_boot_hi=bv[1], viol_p=p_zero(dv), viol_equivalence_p=p_tost(dv, VIOL_MARGIN),
                              viol_call=viol_label(vl, vh), traces_fewer=int((dv < -1e-9).sum()), traces_more=int((dv > 1e-9).sum()),
                              prism_weeks_met=int(a.weeks_met.sum()), comparator_weeks_met=int(b.weeks_met.sum()), weeks=int(a.weeks.sum()),
-                             reading="cost difference at similar compliance" if similar else "cost-compliance trade-off"))
+                             reading="similar compliance: costs can be compared" if similar else "similar compliance not shown: cost-compliance trade-off"))
     return pd.DataFrame(rows), raw
+
+
+def billing_table(Q):
+    """A call is billing-sensitive if it differs between the central, lower, upper and published billing models."""
+    rows = []
+    for (c, comp, d), g in Q.groupby(["comparison", "comparator", "deadline_s"], sort=False):
+        g = g.set_index("cost_level")
+        rows.append(dict(comparison=c, comparator=comp, deadline_s=d, **{f"cost_pct_{lv}": g.cost_pct[lv] for lv in LEVELS}, **{f"call_{lv}": g.cost_call[lv] for lv in LEVELS},
+                         billing_sensitive=g.cost_call.nunique() > 1))
+    return pd.DataFrame(rows)
 
 
 def holm_table(Q):
@@ -246,10 +257,12 @@ def selections(S):
     return pd.DataFrame(rows), pd.DataFrame(front)
 
 
-def main(run, out, prefix):
-    os.makedirs(out, exist_ok=True)
+def main(run, out, prefix, incomplete=False):
     plan, S, T = load(run)
     comp = completeness(plan, S, T)
+    if not incomplete and (comp["missing_traces"] or comp["test_weeks_found"] != comp["expected_test_weeks"] or not comp["one_plan_and_code"]):
+        raise SystemExit("not analysed, the run is incomplete: " + json.dumps({k: v for k, v in comp.items() if k != "stamps"}))
+    os.makedirs(out, exist_ok=True)
     L = long_table(plan, S, T)
     P = per_trace(L)
     ds = [float(d) for d in plan["deadlines"]]
@@ -262,6 +275,7 @@ def main(run, out, prefix):
             tabs["paired_holm"], tabs["paired_simultaneous"] = holm_table(q), simultaneous(raw)
     tabs["paired_primary"] = pd.concat(Q, ignore_index=True)
     tabs["paired_secondary"] = pd.concat([paired(P, ds, SECONDARY, lv)[0] for lv in LEVELS], ignore_index=True)
+    tabs["billing_sensitivity"] = billing_table(pd.concat([tabs["paired_primary"], tabs["paired_secondary"]], ignore_index=True))
     bysc = []
     for sc in plan["scenarios"]:
         q, _ = paired(per_trace(L[L.scenario == sc]), ds, PRIMARY + SECONDARY, "central")
@@ -287,7 +301,7 @@ def main(run, out, prefix):
 
 if __name__ == "__main__":
     opts = dict(a[2:].split("=", 1) for a in sys.argv[3:] if a.startswith("--"))
-    c, t = main(sys.argv[1], sys.argv[2], opts.get("prefix", "R3-A"))
+    c, t = main(sys.argv[1], sys.argv[2], opts.get("prefix", "R3-A"), opts.get("incomplete") == "yes")
     print(json.dumps(c, indent=1))
     pd.set_option("display.width", 250, "display.max_columns", 60)
     q = t["paired_primary"]

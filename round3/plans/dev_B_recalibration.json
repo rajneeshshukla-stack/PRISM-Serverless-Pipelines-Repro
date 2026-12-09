@@ -3,7 +3,8 @@
  "configuration": "B",
  "split": {
   "forecast_train_days": 11,
-  "conformal_warmup_days": 3
+  "conformal_warmup_days": 3,
+  "clock_decimals": 12
  },
  "deadlines": [
   14.5,

@@ -53,6 +53,9 @@ configuration, not a calibration of A. The primary evaluation uses B.
   days 12-14, which the forecaster has not seen. Validation is days 15-21, test days 22-28. Every method that uses the offset (PRISM,
   PRISM+screen, QuantProv-q90, MemAdapt-q90) therefore enters validation with a warmed offset and carries it into the test week, as in operation.
   PRISM's cold-hit estimate restarts from its prior at the beginning of each week, in validation and test alike.
+- **Forecaster:** the published one (features, models, settings), with one numerical change for every method that forecasts: sine and cosine of the time of day are rounded to 12
+  decimals (`clock_decimals = 12`). The mathematical libraries of Windows and Linux differ in the last bit of these two columns, which was enough to train different trees; rounded, the
+  forecasts are the same on both (R2-Maj-22). The change was made before the freeze and was not chosen for its effect on any result.
 - **Why {N} traces.** {PRECISION}
 
 ## 4. Tuning on the validation week
@@ -124,8 +127,10 @@ configuration, not a calibration of A. The primary evaluation uses B.
 Every trace's test weeks also run the grids of the plan's `frontier` (PRISM; QuantProv-q90, Reactive and PredHead+S at 2048 MB). Per trace and family, the
 undominated points (mean cost, mean violating rate) form a frontier; costs between neighbouring points are interpolated linearly, never extrapolated below the
 lowest rate reached.
-1. At **PRISM's own rate**: the comparator's cost at the rate PRISM's selected setting attained on that trace.
-2. At **fixed rates** of 0.25, 0.5, 1.0, 1.5 and 2.0%: both families.
+1. At **PRISM's own rate**: the comparator's cost at the rate PRISM's selected setting attained on that trace. One PRISM setting meets a frontier drawn with knowledge of the test
+   weeks, so chance favours the comparator.
+2. At **fixed rates** of 0.25, 0.5, 1.0, 1.5 and 2.0%: both families from their frontiers, the symmetric comparison. Above the rate of a family's cheapest setting its cost stays at that
+   setting's cost: PRISM has no setting that gives up more compliance for a lower cost.
 A comparison is made only if both families reach the rate on at least 80% of traces; otherwise the absence of a common operating region is the result.
 The frontier settings are fixed here, not chosen from test outcomes; these analyses are prespecified and secondary.
 
@@ -145,8 +150,8 @@ Intervals of 3-6 resample whole traces.
 
 ## 9. Configuration contrast (prespecified secondary)
 
-The same traces, split, rules and code under Configuration A (`confirmatory_A.json`): selected settings on the four test weeks, without the frontier. It shows which
-conclusions depend on the execution configuration when nothing else differs. The configurations differ in three ingredients, so a difference is attributed to one of them
+The first 25 traces of the seed list, with the same split, rules and code, under Configuration A (`confirmatory_A.json`): selected settings on the four test weeks, without the
+frontier. It shows which conclusions depend on the execution configuration when nothing else differs. The configurations differ in three ingredients, so a difference is attributed to one of them
 only through the separate one-ingredient-at-a-time runs on development traces.
 
 ## 10. Environment and platform check (R2-Maj-22)
@@ -154,9 +159,10 @@ only through the separate one-ingredient-at-a-time runs on development traces.
 - Windows 11, CPython 3.12.9, the packages of `round3/protocol/environment_lock_windows.txt` (with hashes), one thread per process, `PYTHONHASHSEED=0`; all random streams are
   seeded from the trace seed. The native engine is built from `round3/native/des_engine.c`; source and binary hashes are in the manifest. No container is used (Docker is not
   available).
-- **Linux check:** the first three seeds of the list, all stages, (a) from the forecasts made on Windows and (b) with forecasts trained on Linux. (a) is expected to be
-  identical in every output; any difference is reported. (b) measures what training on another platform changes. The check passes if, for (b), no primary paired
-  difference of these traces moves by more than 1 percentage point in cost or 0.5 points in violating windows. It is not used for tuning or selection.
+- **Linux check:** the first three seeds of the list run again on Linux (WSL2 Ubuntu, the same package versions) from the seed to the test weeks, forecaster training included, and every output
+  is compared (`round3/analysis/platform_check.py`). Expected: the same selections, decisions, costs and outcomes; calibrated quantiles may differ in the last bit. Any other difference is reported
+  with its size. If decisions differ, the check passes only if no primary paired difference of these traces moves by more than 1 percentage point in cost or 0.5 points in violating
+  windows. It is not used for tuning or selection.
 
 ## 11. Exclusions, failures, stopping
 
