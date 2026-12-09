@@ -142,8 +142,10 @@ class Runner:
         return self._world
 
     def _same_as_published(self, spec, detail):
+        if spec["family"] != "PRISM+screen" or spec.get("prism") or detail:
+            return None
         twin = runs.run_id(dict(spec, family="PRISM"))
-        if spec["family"] != "PRISM+screen" or spec.get("prism") or twin not in self.done or detail:
+        if twin not in self.done:
             return None
         row, arr = self.done[twin]
         c = self.cfg.with_(deadline=float(spec["deadline"]))

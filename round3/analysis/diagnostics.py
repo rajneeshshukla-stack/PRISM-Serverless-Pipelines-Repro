@@ -163,7 +163,7 @@ def strata(E):
         for by in ("all", "load", "capacity", "mem", "phase"):
             for lv, x in ([("all", g)] if by == "all" else g.groupby(by)):
                 for name, cs in (("0", [0]), ("1", [1]), ("2 or more", [2, 3, 4])):
-                    r, lt = x[[f"rec{c}" for c in cs]].sum(1), x[[f"late{c}" for c in cs]].sum(1)
+                    r, lt = x[[f"rec{c}" for c in cs]].sum(axis=1), x[[f"late{c}" for c in cs]].sum(axis=1)
                     if r.sum() == 0:
                         continue
                     o, lo, hi = cluster_ci(lt, r, x.seed)
