@@ -19,7 +19,12 @@ def duration_factor(m: float, nonscaling: float) -> float:
 
 
 def stage_means(cfg: PipelineConfig, m: float) -> np.ndarray:
-    """Mean warm execution time per stage (s) at memory m."""
+    """Mean warm execution time per stage (s) at memory m: Eq. (2) (legacy), or measured per-size factors."""
+    if getattr(cfg, "exec_scaling", "eq2") == "measured":
+        fm = dict(cfg.exec_factor_measured or ())
+        if int(m) != m or int(m) not in fm:
+            raise ValueError(f"no measured execution-time factor for {m} MB (sizes: {sorted(fm)})")
+        return np.asarray(cfg.warm_mean_1024, float) * np.asarray(fm[int(m)], float)
     return np.asarray(cfg.warm_mean_1024, float) * duration_factor(m, cfg.nonscaling)
 
 
@@ -86,6 +91,19 @@ def gb(m: float) -> float:
     return m / 1024.0
 
 
+def exec_mult(z: np.ndarray, cfg: PipelineConfig, rng_common=None) -> np.ndarray:
+    """Execution multipliers from per-stage standard normals z (stage axis last). With exec_common_frac = rho > 0,
+    one common normal per request (from `rng_common`, a separate stream) is mixed in: sqrt(rho) z_c + sqrt(1-rho) z.
+    rho = 0 returns lognormal_mult(z, exec_shape) exactly (legacy draws unchanged)."""
+    rho = float(getattr(cfg, "exec_common_frac", 0.0))
+    if rho == 0.0:
+        return lognormal_mult(z, cfg.exec_shape)
+    if rng_common is None:
+        raise ValueError("exec_common_frac > 0 needs a separate random stream for the common factor")
+    zc = rng_common.standard_normal(z.shape[:-1] + (1,))
+    return lognormal_mult(np.sqrt(rho) * zc + np.sqrt(1.0 - rho) * z, cfg.exec_shape)
+
+
 def lognormal_mult(z: np.ndarray, sigma: float) -> np.ndarray:
     """Mean-one log-normal multiplier exp(sigma z - sigma^2/2) (D01)."""
     return np.exp(sigma * z - 0.5 * sigma * sigma)
@@ -123,13 +141,13 @@ def attainment_table(cfg, m: int) -> np.ndarray:
     key = (int(m), cfg.n_stages, tuple(cfg.warm_mean_1024), cfg.exec_shape, cfg.overhead_mean,
            cfg.overhead_shape, cfg.init_mean_1024, cfg.init_shape, cfg.nonscaling,
            cfg.init_nonscaling, cfg.deadline, cfg.exact_attainment_draws, cfg.init_max_s,
-           cfg.init_scaling, cfg.init_mean_measured)
+           cfg.init_scaling, cfg.init_mean_measured, cfg.exec_scaling, cfg.exec_factor_measured, cfg.exec_common_frac)
     hit = _ATTAIN_CACHE.get(key)
     if hit is not None:
         return hit
     S, n = cfg.n_stages, int(cfg.exact_attainment_draws)
     rng = np.random.default_rng([20261120, int(m)])
-    X = lognormal_mult(rng.standard_normal((n, S)), cfg.exec_shape)
+    X = exec_mult(rng.standard_normal((n, S)), cfg, np.random.default_rng([20261124, int(m), 1]))
     Y = cfg.overhead_mean * lognormal_mult(rng.standard_normal((n, S)), cfg.overhead_shape)
     I = lognormal_mult(rng.standard_normal((n, S)), cfg.init_shape)
     warm = (X * stage_means(cfg, m)).sum(-1) + Y.sum(-1)
@@ -152,7 +170,7 @@ def miss_probabilities(cfg: PipelineConfig, m: float, n: int = 400_000, seed: in
     rng = np.random.default_rng(seed)
     S = cfg.n_stages
     d = stage_means(cfg, m)
-    ex = d[None, :] * lognormal_mult(rng.standard_normal((n, S)), cfg.exec_shape)
+    ex = d[None, :] * exec_mult(rng.standard_normal((n, S)), cfg, np.random.default_rng([seed, 20261124]))
     ov = cfg.overhead_mean * lognormal_mult(rng.standard_normal((n, S)), cfg.overhead_shape)
     warm = ex.sum(1) + ov.sum(1)
     init = init_seconds(cfg, lognormal_mult(rng.standard_normal(n), cfg.init_shape), m)
@@ -174,6 +192,6 @@ def miss_table(cfg: PipelineConfig) -> dict:
     """{m: (v_w, rho)} for all memory options, cached on the latency-relevant fields."""
     keys = ("warm_mean_1024", "exec_shape", "overhead_mean", "overhead_shape", "init_mean_1024",
             "init_shape", "nonscaling", "init_nonscaling", "deadline", "init_max_s",
-            "init_scaling", "init_mean_measured")
+            "init_scaling", "init_mean_measured", "exec_scaling", "exec_factor_measured", "exec_common_frac")
     items = tuple((k, getattr(cfg, k)) for k in keys)
     return {m: _miss_cached((items, m)) for m in cfg.mem_options}

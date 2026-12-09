@@ -61,6 +61,16 @@ class PipelineConfig:
     init_max_s: Optional[float] = None
     mem_options: Tuple[int, ...] = (512, 1024, 2048, 3008)
     nonscaling: float = 0.5  # Eq. (2)
+    # Calibration candidate (24 Nov 2026, R2.8(b), R7.5(d); OPT-IN, default unchanged): how warm execution time scales
+    # with memory. "eq2": the submitted Eq. (2) with `nonscaling` (legacy). "measured": per-stage factors relative to
+    # 1024 MB from exec_factor_measured ((MB, (f_stage1, ..., f_stageS)), ...), e.g. memcal-1 FIT-split medians; the
+    # 1024 MB reference stays warm_mean_1024, so every factor at 1024 MB must be 1.
+    exec_scaling: str = "eq2"
+    exec_factor_measured: Optional[Tuple[Tuple[int, Tuple[float, ...]], ...]] = None
+    # P2 candidate (24 Nov 2026; OPT-IN): correlation rho of the stages' log execution multipliers within a request.
+    # 0 = independent stages (legacy, bit-identical); 1 = one shared factor (e.g. one document drives every stage).
+    # The marginal sigma (exec_shape) and mean (1) are unchanged for every rho.
+    exec_common_frac: float = 0.0
     init_nonscaling: float = 0.7  # §III-A, Eq. (3)
     # R1.2 / R5.M2: direction of the init-vs-memory relation. "eq3": Eq. (3), init shortens as
     # memory grows (submitted model). "constant": init_mean_1024 at every size. "inverted":
@@ -113,6 +123,18 @@ class PipelineConfig:
             raise ValueError("invalid timing parameters")
         if (7 * 1440) % self.window_min or self.window_min % 1:
             raise ValueError("window length must divide a week")
+        if not (0.0 <= self.exec_common_frac <= 1.0):
+            raise ValueError("exec_common_frac must be in [0, 1]")
+        if self.exec_scaling not in ("eq2", "measured"):
+            raise ValueError("exec_scaling must be 'eq2' or 'measured'")
+        if self.exec_scaling == "measured":
+            fm = dict(self.exec_factor_measured or ())
+            if any(int(m) not in fm for m in self.mem_options):
+                raise ValueError("exec_factor_measured must give factors for every memory option")
+            if any(len(f) != self.n_stages or any(not (x > 0) for x in f) for f in fm.values()):
+                raise ValueError("exec_factor_measured needs one positive factor per stage at every size")
+            if 1024 in fm and any(abs(x - 1.0) > 1e-9 for x in fm[1024]):
+                raise ValueError("exec_factor_measured factors at 1024 MB must be 1 (warm_mean_1024 is the reference)")
         if self.init_scaling not in ("eq3", "constant", "inverted", "measured"):
             raise ValueError("init_scaling must be 'eq3', 'constant', 'inverted' or 'measured'")
         if self.init_scaling == "measured":

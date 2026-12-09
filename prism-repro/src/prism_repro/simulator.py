@@ -21,7 +21,7 @@ import numpy as np
 from scipy import stats
 
 from .config import PipelineConfig
-from .latency import (attainment_table, gb, init_mean, init_seconds, lognormal_mult, poisson_binomial, stage_demand,
+from .latency import (attainment_table, exec_mult, gb, init_mean, init_seconds, lognormal_mult, poisson_binomial, stage_demand,
                       stage_means)
 from .metrics import severity, weighted_quantile_hist, window_attainment
 
@@ -38,7 +38,8 @@ class WeekDraws:
         self.cfg, self.n_min = cfg, n_min
         self.u_peak = rng.uniform(1 - cfg.peak_upper_frac, 1.0, size=(n_min, S))
         self.z_int = rng.standard_normal(n_min)
-        self.ex = lognormal_mult(rng.standard_normal((n_min, I, S)), cfg.exec_shape).astype(np.float32)
+        self.ex = exec_mult(rng.standard_normal((n_min, I, S)), cfg,
+                            np.random.default_rng([seed, 900 + week_index])).astype(np.float32)
         ov = cfg.overhead_mean * lognormal_mult(rng.standard_normal((n_min, I, S)), cfg.overhead_shape)
         self.ov_sum = ov.sum(-1).astype(np.float32)
         self.init = lognormal_mult(rng.standard_normal((n_min, I, S)), cfg.init_shape).astype(np.float32)

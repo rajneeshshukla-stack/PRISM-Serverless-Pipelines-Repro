@@ -41,7 +41,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .config import PipelineConfig
-from .latency import init_mean, init_seconds, lognormal_mult, stage_demand, stage_means
+from .latency import exec_mult, init_mean, init_seconds, lognormal_mult, stage_demand, stage_means
 from .metrics import severity, weighted_quantile_hist, window_attainment
 from .simulator import Telemetry
 
@@ -57,7 +57,9 @@ class EventDraws:
         order = np.argsort(self.arrival, kind="stable")
         self.arrival, self.minute = self.arrival[order], self.minute[order]
         n = len(self.arrival)
-        self.ex = lognormal_mult(rng.standard_normal((S, n)), cfg.exec_shape).astype(np.float32)
+        # P2 option: the common factor is per request (shared across stages), from its own stream
+        self.ex = exec_mult(rng.standard_normal((S, n)).T, cfg,
+                            np.random.default_rng([seed, 900 + key])).T.astype(np.float32)
         self.ov = (cfg.overhead_mean * lognormal_mult(rng.standard_normal((S, n)), cfg.overhead_shape)).astype(np.float32)
         self.init = lognormal_mult(rng.standard_normal((S, n)), cfg.init_shape).astype(np.float32)
         self.n, self.n_min = n, n_min
