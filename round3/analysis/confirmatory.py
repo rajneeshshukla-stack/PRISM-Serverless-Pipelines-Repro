@@ -210,10 +210,21 @@ def simultaneous(raw):
 
 
 # ---- frontiers and cost at matched compliance ---------------------------------------------------------------------------
+RATE_TOL = 1e-9    # percentage points; distinct rates differ by at least 100 / (4 x 672) = 0.0372 points
+
+
 def envelope(pts):
-    """Efficient points (violating rate ascending, cost strictly falling) of one trace's grid."""
+    """Efficient points (violating rate ascending, cost strictly falling) of one trace's grid.
+    A rate is a mean over test weeks of window counts, so two settings with the same number of violating windows can differ in the last bit
+    of their mean; rates within RATE_TOL are one rate, and only the cheaper point is kept. (Correction D-1 of DEVIATIONS_v3.md: the frozen
+    version compared the floats exactly, kept both points and could charge the costlier one at that rate.)"""
     keep, best = [], np.inf
     for v, c in sorted(pts):
+        if keep and v - keep[-1][0] <= RATE_TOL:
+            if c < keep[-1][1] - 1e-9:
+                keep[-1] = (keep[-1][0], c)
+                best = c
+            continue
         if c < best - 1e-9:
             keep.append((v, c))
             best = c
