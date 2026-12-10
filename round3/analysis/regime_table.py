@@ -25,6 +25,22 @@ def rng(xs, unit="%"):
     return f"{min(xs):+.1f}{unit} to {max(xs):+.1f}{unit}"
 
 
+def startup_other(Mq, Pq):
+    """Post hoc (R3-T16q): the start-ups at which on-demand execution at 2048 MB meets the 2% target (every start-up up to that one), and the q0.9 rule's
+    cost relative to it where both meet the target."""
+    od, qq = Mq[Mq.method == "On demand, 2048 MB"], Mq[Mq.method == "QuantProv-q90"]
+    lim = {}
+    for d, g in od.groupby("deadline_s"):
+        g = g.sort_values("startup_s")
+        ok = (g.violating_pct <= 2.0).cummin()
+        lim[d] = float(g.startup_s[ok].max())
+    cc = Pq[(Pq.base == "QuantProv-q90") & (Pq.comparator == "On demand, 2048 MB")]
+    vals = [float(r.cost_pct) for r in cc.itertuples() if r.startup_s <= lim[r.deadline_s]
+            and float(qq[(qq.startup_s == r.startup_s) & (qq.deadline_s == r.deadline_s)].violating_pct.iloc[0]) <= 2.0]
+    return (f"on-demand at 2048 MB meets the target up to {lim[12.0]:g} s (12 s) or {lim[14.5]:g} s (14.5 s); where both meet it, the q0.9 rule's partial "
+            f"provisioning costs {rng(vals)} relative to it (post hoc)")
+
+
 def main(tables, out):
     T = lambda n: pd.read_csv(os.path.join(tables, n)) if os.path.exists(os.path.join(tables, n)) else None  # noqa: E731
     rows = []
@@ -50,7 +66,7 @@ def main(tables, out):
     add("Application start-up 0.5-8 s", "varying cold-start costs", "R3-T16 (with R3-T16q)", "development",
         "; ".join(f"{d:g} s: {rng(q[q.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)),
         "; ".join(f"{d:g} s: {fmt(r[(r.deadline_s == d) & (r.startup_s == 0.5)].cost_pct.iloc[0])} at 0.5 s, {fmt(r[(r.deadline_s == d) & (r.startup_s == 8)].cost_pct.iloc[0])} at 8 s" for d in (14.5, 12.0)),
-        "on-demand at 2048 MB meets the target up to 3 s (12 s) or 4.5 s (14.5 s); there the q0.9 rule's partial provisioning costs about 5.5% less than it (post hoc)",
+        startup_other(T("R3-T16q_means.csv"), T("R3-T16q_paired.csv")),
         "No start-up at which PRISM is cheaper than every tuned method; its advantage over reactive provisioning needs start-ups of at least 4.5-6 s.")
     # 3. varying cold-start costs: the floor of the cold-hit estimate
     A, B = T("R3-T29_paired.csv"), T("R3-T29b_paired.csv")
