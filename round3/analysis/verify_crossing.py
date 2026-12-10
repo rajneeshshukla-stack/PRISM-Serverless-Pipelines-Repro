@@ -88,8 +88,8 @@ def count(seed):
                 f = s_off if s_off.ndim == 0 else (s_off[k] if s_off.ndim == 1 else s_off[k, :])
                 rep = offset(cumulative_max(raw[k]), f)            # the published path: repair, offset, then order again
                 srt = offset(sorted(float(x) for x in raw[k]), f)  # the alternative: sort the four raw values first
-                a, b = level(cumulative_max(rep), 0.895), level(cumulative_max(srt), 0.895)
-                worst = max(worst, abs(b / a - 1) if a > 0 else (0.0 if b == 0 else float("inf")))
+                lv_rep, lv_srt = level(cumulative_max(rep), 0.895), level(cumulative_max(srt), 0.895)
+                worst = max(worst, abs(lv_srt / lv_rep - 1) if lv_rep > 0 else (0.0 if lv_srt == 0 else float("inf")))
                 ratios.append(expected(cumulative_max(srt)) / expected(cumulative_max(rep)) - 1)
             out[(seed, sc, wk)] = dict(epochs=n, epochs_crossing=any_cross, **{p: per_pair[i] for i, p in enumerate(PAIRS)},
                                        median_size_pct=100 * float(np.median(sizes)) if sizes else 0.0, max_size_pct=100 * max(sizes) if sizes else 0.0,
