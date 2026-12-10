@@ -6,7 +6,7 @@
 violating-window rate with 95% t intervals, and the weeks meeting the target. <label>b_bursts_paired.csv: per workload, scenario and deadline, PRISM
 against every other method and each smoothed rule against its unsmoothed twin: mean of per-trace percentage cost differences and of differences in
 violating windows, 95% t intervals, and the traces with fewer violating windows. Every row must exist in both directions; strings and counts must
-match exactly, other numbers within a relative 1e-5 (six significant digits). Exit 0 only if all agree."""
+match exactly, other numbers within a relative 1e-5 (six significant digits); a key that appears twice in a table counts as an error. Exit 0 only if all agree."""
 import csv
 import glob
 import json
@@ -91,6 +91,9 @@ def main(tables, lab, runs):
         seen = set()
         for r in csv.DictReader(open(os.path.join(tables, name), encoding="utf-8")):
             k = (r[kcols[0]], r[kcols[1]], key(r[kcols[2]]), r[kcols[3]])
+            if k in seen:
+                bad += 1
+                print("DUPLICATE row in table", name, k)
             seen.add(k)
             if k not in want:
                 bad += 1
