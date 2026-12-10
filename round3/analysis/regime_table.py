@@ -68,7 +68,7 @@ def main(tables, out):
         "; ".join(f"{d:g} s: {rng(c[c.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "", "1024 MB becomes infeasible at 14.5 s between rho = 0.2 and 0.3",
         "The correlation decides whether 1024 MB is feasible, not which method is cheaper: PRISM costs more than the q0.9 rule at every rho.")
     I = T("R3-T17_paired.csv")
-    i = I[I.comparator == "QuantProv-q90"]
+    i = I[(I.comparator == "QuantProv-q90") & I.ingredient.str.startswith("A+")]
     add("One ingredient of Configuration B at a time", "changing execution characteristics", "R3-T17", "development",
         "; ".join(f"{d:g} s: {rng(i[i.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "", "the stage correlation alone makes 1024 MB infeasible at 14.5 s",
         "No ingredient makes PRISM cheaper than the q0.9 rule; the measured scaling alone gives its largest premium.")
@@ -82,8 +82,17 @@ def main(tables, out):
             "; ".join(f"{h.deadline_s:g} s: per stage {h.per_stage} vs shared {h.shared}: {fmt(h.cost_pct, h.cost_lo, h.cost_hi)}, {pts(h.points)}" for h in H.itertuples()),
             "Sharing one size did not raise cost: the cheapest per-stage assignment within the same warm-miss allowance cost more at both deadlines "
             "(at 12 s with fewer violating windows, an interval including zero).")
+    # 5b. heterogeneous stage performance: the restricted capacity family against the exact per-stage optimum (offline)
+    K = T("R3-T09b_concurrency_search_summary.csv")
+    km, kh = K[K.case == "as modelled"], K[K.case != "as modelled"]
+    add("Exact per-stage capacity against the one-parameter family, on sampled decision epochs", "heterogeneous stage performance", "R3-T09", "exploratory (offline)",
+        "not compared", "",
+        f"median gap of the family as modelled: {km.gap_median_pct.min():.1f}% to {km.gap_median_pct.max():.1f}% over the budgets; with one stage three times slower to "
+        f"start or three times as often cold: {kh.gap_median_pct.min():.1f}% to {kh.gap_median_pct.max():.1f}% (largest single epoch {kh.gap_max_pct.max():.1f}%)",
+        "Where one stage differs from the others, a per-stage capacity search would lower the optimizer's estimated cost most (estimates on sampled epochs, not closed loop).")
     # 6. asymmetric resource constraints: not tested
-    add("Per-stage concurrency caps or other asymmetric resource limits", "asymmetric resource constraints", "none", "not tested", "", "", "",
+    add("Per-stage concurrency caps or other asymmetric resource limits", "asymmetric resource constraints", "none", "not tested", "", "",
+        "uniform per-stage caps of 60 and 40 environments were examined in the submitted Table S5 (fast simulator, Configuration A); caps that differ by stage were not",
         "Not tested in this revision; the tight-deadline runs constrain latency, not resources.")
     # 7. nonlinear billing incentives: billing levels of the held-out evaluation
     L = T("R3-A_billing_sensitivity.csv")
@@ -140,8 +149,8 @@ def main(tables, out):
     else:
         z = Z.groupby(["deadline_s", "tail"]).agg(cost=("closed_loop_cost_change_pct", "mean"), viol=("closed_loop_violating_change_points", "mean")).reset_index()
         add("Forecast tail above q0.99 cut or three times longer", "(model component)", "R3-T12", "development", "", "",
-            "closed-loop change, mean over runs: " + "; ".join(f"{t.deadline_s:g} s {t.tail}: {fmt(t.cost)}, {pts(t.viol)}" for t in z.itertuples()),
-            "see the note of R2-Min-07")
+            "closed-loop change, mean over traces and scenarios: " + "; ".join(f"{t.deadline_s:g} s {t.tail}: {fmt(t.cost, nd=2)}, {pts(t.viol)}" for t in z.itertuples()),
+            "The extrapolated tail does not change the results on these traces (rule: more than 2% or 0.5 points).")
     R = pd.DataFrame(rows)
     R.insert(0, "row", range(1, len(R) + 1))
     R.to_csv(out, index=False, lineterminator="\n", encoding="utf-8")
