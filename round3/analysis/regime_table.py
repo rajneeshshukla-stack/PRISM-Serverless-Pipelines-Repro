@@ -80,7 +80,8 @@ def main(tables, out):
         add("Static memory per stage against one shared size (the q0.9 rule with PRISM's smoothing)", "heterogeneous stage performance", "R3-T13", "development",
             "not compared (both arms use the q0.9 rule)", "",
             "; ".join(f"{h.deadline_s:g} s: per stage {h.per_stage} vs shared {h.shared}: {fmt(h.cost_pct, h.cost_lo, h.cost_hi)}, {pts(h.points)}" for h in H.itertuples()),
-            "see the note of R2-Maj-11")
+            "Sharing one size did not raise cost: the cheapest per-stage assignment within the same warm-miss allowance cost more at both deadlines "
+            "(at 12 s with fewer violating windows, an interval including zero).")
     # 6. asymmetric resource constraints: not tested
     add("Per-stage concurrency caps or other asymmetric resource limits", "asymmetric resource constraints", "none", "not tested", "", "", "",
         "Not tested in this revision; the tight-deadline runs constrain latency, not resources.")
