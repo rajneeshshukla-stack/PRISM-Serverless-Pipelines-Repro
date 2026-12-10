@@ -10,6 +10,9 @@ or above its rate) and, where both variants reach the rate on at least 4 traces,
 not) with a 95% t interval.
 <label>c: the two tuned selections, PRISM against PRISM without recalibration: estimates, intervals, counts and the compliance reading (bootstrap
 intervals and p values are not recomputed).
+<label>d (checked when the file exists; rule (5a) of round3/protocol/reading_rules_cycle3.md): per deadline and trace, PRISM's selected risk budget (read
+here from the selected runs of the test files, not from selection.json), whether it lies in the frontier grid, both variants' frontier cost and rate at
+that budget and their differences; per deadline, means over the traces in the grid with 95% t intervals and the reading of rule (5a).
 Strings and counts must match exactly; other numbers within a relative 1e-5 (the tables keep six significant digits). Exit 0 only if all agree."""
 import csv
 import glob
@@ -39,7 +42,7 @@ def count(r, d):
 def load(run):
     plan = json.load(open(os.path.join(run, "plan.json"), encoding="utf-8"))
     target = float(plan["target"])
-    front, sel = {}, {}
+    front, sel, selp = {}, {}, {}
     for sd in sorted((x for x in os.listdir(run) if x.isdigit()), key=int):
         for w in sorted(glob.glob(os.path.join(run, sd, "test_*.json"))):
             for r in json.load(open(w, encoding="utf-8"))["runs"]:
@@ -52,7 +55,18 @@ def load(run):
                         d = key(p[2])
                         n = count(r, d)
                         sel.setdefault((p[1], d, int(sd)), []).append((n, r["cost_ext"]["central"], r["outcome"][d]["violating_window_rate"] <= target + 1e-12))
-    return plan, front, sel
+                        if p[1] == "PRISM":
+                            assert selp.setdefault((d, int(sd)), r["param"]) == r["param"], (sd, d)
+    return plan, front, sel, selp
+
+
+def rule_5a(cost_lo, cost_hi, viol_lo, viol_hi):
+    """Rule (5a): the submitted direction is fewer violating windows (interval below 0) at a higher cost (interval above 0) with recalibration."""
+    if viol_lo > 0 or cost_hi < 0:
+        return "contradicted in closed loop"
+    if viol_hi < 0 and cost_lo > 0:
+        return "confirmed in closed loop"
+    return "not resolved on the development traces"
 
 
 def tci(x):
@@ -98,7 +112,7 @@ def num(a, b):
 
 
 def main(run, tables, lab):
-    plan, front, sel = load(run)
+    plan, front, sel, selp = load(run)
     rd = lambda n: list(csv.DictReader(open(os.path.join(tables, f"{lab}{n}.csv"), encoding="utf-8")))  # noqa: E731
     bad, worst, n = 0, 0.0, 0
 
@@ -190,7 +204,53 @@ def main(run, tables, lab):
             cmp(("c", d), col, r[col], w, exact=True)
         similar = vl > -MARGIN and vh < MARGIN
         cmp(("c", d), "reading", r["reading"], "similar compliance: costs can be compared" if similar else "similar compliance not shown: cost-compliance trade-off", exact=True)
-    print(f"{n} numbers and settings compared with {lab}a_recalibration_frontiers.csv, {lab}b_recalibration_matched.csv and {lab}c_recalibration_selected.csv; "
+    # d: rule (5a), operating points at PRISM's selected risk budget (only when the table exists)
+    checked_d = os.path.exists(os.path.join(tables, f"{lab}d_recalibration_operating_points.csv"))
+    if checked_d:
+        got = {(key(r["deadline_s"]), r["trace"]): r for r in rd("d_recalibration_operating_points")}
+        expected = set()
+        for d in sorted({k[0] for k in selp}, key=float):
+            grid = sorted({eps for (var, dd, eps, s) in pt if var == "PRISM" and dd == d})
+            per, out = [], 0
+            for s in sorted({k[1] for k in selp if k[0] == d}):
+                expected.add((d, str(s)))
+                eps = selp[(d, s)]
+                g = next((e for e in grid if abs(eps - e) < 1e-12), None)
+                r = got.get((d, str(s)))
+                if r is None:
+                    bad += 1
+                    print("MISSING in table d", (d, s))
+                    continue
+                cmp(("d", d, s), "selected_eps", r["selected_eps"], eps)
+                cmp(("d", d, s), "in_grid", r["in_grid"], str(g is not None), exact=True)
+                if g is None:
+                    out += 1
+                    continue
+                (va, ca), (vb, cb) = pt[("PRISM", d, g, s)], pt[("PRISM, no recalibration", d, g, s)]
+                w = dict(prism_cost=ca, norecal_cost=cb, cost_pct=100 * (ca / cb - 1), prism_viol=float(va), norecal_viol=float(vb), viol_points=float(va - vb))
+                for col, x in w.items():
+                    cmp(("d", d, s), col, r[col], x)
+                per.append(w)
+            if len(per) >= 2:
+                expected.add((d, "all"))
+                r = got.get((d, "all"))
+                if r is None:
+                    bad += 1
+                    print("MISSING in table d", (d, "all"))
+                    continue
+                (c, cl, ch), (v, vl, vh) = tci([w["cost_pct"] for w in per]), tci([w["viol_points"] for w in per])
+                cmp(("d", d, "all"), "traces", r["traces"], len(per), exact=True)
+                cmp(("d", d, "all"), "left_out", r["left_out"], out, exact=True)
+                for col, x in (("prism_cost", sum(w["prism_cost"] for w in per) / len(per)), ("norecal_cost", sum(w["norecal_cost"] for w in per) / len(per)),
+                               ("cost_pct", c), ("cost_lo", cl), ("cost_hi", ch), ("prism_viol", sum(w["prism_viol"] for w in per) / len(per)),
+                               ("norecal_viol", sum(w["norecal_viol"] for w in per) / len(per)), ("viol_points", v), ("viol_lo", vl), ("viol_hi", vh)):
+                    cmp(("d", d, "all"), col, r[col], x)
+                cmp(("d", d, "all"), "reading", r["reading"], rule_5a(cl, ch, vl, vh), exact=True)
+        for k in set(got) - expected:
+            bad += 1
+            print("ROW NOT EXPECTED in table d", k)
+    print(f"{n} numbers and settings compared with {lab}a_recalibration_frontiers.csv, {lab}b_recalibration_matched.csv and {lab}c_recalibration_selected.csv"
+          + (f" and {lab}d_recalibration_operating_points.csv" if checked_d else "") + "; "
           f"largest relative difference {worst:.2e}; {bad} above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)")
     return 0 if bad == 0 else 1
 
