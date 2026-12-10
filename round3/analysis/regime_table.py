@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Where the optimizer pays (R2-Maj-25; task C8): one row per condition the evaluation varied, mapped to the five conditions [reviewer request removed]
+([reviewer text removed]),
+with its evidence, evidence class, PRISM's cost and compliance against the tuned q0.9 rule and against reactive provisioning, and
+the reading. Every number is read from a verified table in <tables dir>; the script computes nothing new, only ranges and selections of rows. A row
+whose table does not exist yet is written as pending.
+  python regime_table.py <tables dir> <out csv>"""
+import os
+import sys
+
+import pandas as pd
+
+
+def fmt(c, lo=None, hi=None, unit="%", nd=1):
+    s = f"{c:+.{nd}f}{unit}"
+    return s if lo is None else s + f" [{lo:+.{nd}f}, {hi:+.{nd}f}]"
+
+
+def pts(v):
+    return f"{v:+.2f} points"
+
+
+def rng(xs, unit="%"):
+    xs = list(xs)
+    return f"{min(xs):+.1f}{unit} to {max(xs):+.1f}{unit}"
+
+
+def main(tables, out):
+    T = lambda n: pd.read_csv(os.path.join(tables, n)) if os.path.exists(os.path.join(tables, n)) else None  # noqa: E731
+    rows = []
+
+    def add(condition, named, evidence, cls, vs_q, vs_r, other, reading):
+        rows.append(dict(condition=condition, reviewer_condition=named, evidence=evidence, evidence_class=cls, prism_vs_q09_rule=vs_q,
+                         prism_vs_reactive=vs_r, other=other, reading=reading))
+
+    # 1. the held-out evaluation (prespecified)
+    P, M = T("R3-A_paired_primary.csv"), T("R3-A1_matched_at_prism_rate.csv")
+    P = P[P.cost_level == "central"]
+    g = lambda comp, d: P[(P.comparator == comp) & (P.deadline_s == d)].iloc[0]  # noqa: E731
+    m = lambda comp, d: M[(M.comparator == comp) & (M.deadline_s == d) & (M.cost_level == "central")].iloc[0]  # noqa: E731
+    add("Held-out evaluation: Configuration B, declared 6 s start-up", "reference point", "R3-A_paired_primary, R3-A1_matched_at_prism_rate", "prespecified",
+        "; ".join(f"{d:g} s: {fmt(g('QuantProv-q90', d).cost_pct, g('QuantProv-q90', d).cost_lo, g('QuantProv-q90', d).cost_hi)}, {pts(g('QuantProv-q90', d).viol_points)}" for d in (14.5, 12.0)),
+        "; ".join(f"{d:g} s: {fmt(g('Reactive', d).cost_pct, g('Reactive', d).cost_lo, g('Reactive', d).cost_hi)}, {pts(g('Reactive', d).viol_points)}" for d in (14.5, 12.0)),
+        "at PRISM's own rate, the q0.9 rule's frontier: " + "; ".join(f"{d:g} s {fmt(m('QuantProv-q90', d).prism_minus_comparator_pct, m('QuantProv-q90', d).lo, m('QuantProv-q90', d).hi)}" for d in (14.5, 12.0)),
+        "PRISM buys fewer violating windows at a higher cost than the q0.9 rule (a trade-off) and is cheaper than reactive provisioning; at its own compliance the rule costs within 2%.")
+    # 2. varying cold-start costs: the start-up sweep
+    S = T("R3-T16_paired.csv")
+    q = S[S.comparator == "QuantProv-q90"]
+    r = S[S.comparator == "Reactive"]
+    add("Application start-up 0.5-8 s", "varying cold-start costs", "R3-T16 (with R3-T16q)", "development",
+        "; ".join(f"{d:g} s: {rng(q[q.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)),
+        "; ".join(f"{d:g} s: {fmt(r[(r.deadline_s == d) & (r.startup_s == 0.5)].cost_pct.iloc[0])} at 0.5 s, {fmt(r[(r.deadline_s == d) & (r.startup_s == 8)].cost_pct.iloc[0])} at 8 s" for d in (14.5, 12.0)),
+        "on-demand at 2048 MB meets the target up to 3 s (12 s) or 4.5 s (14.5 s); there the q0.9 rule's partial provisioning costs about 5.5% less than it (post hoc)",
+        "No start-up at which PRISM is cheaper than every tuned method; its advantage over reactive provisioning needs start-ups of at least 4.5-6 s.")
+    # 3. varying cold-start costs: the floor of the cold-hit estimate
+    A, B = T("R3-T29_paired.csv"), T("R3-T29b_paired.csv")
+    if A is not None and B is not None:
+        a = A[A.comparator == "MemAdapt-q90"].set_index("deadline_s")
+        b = B[B.comparator == "MemAdapt-q90"].set_index("deadline_s")
+        add("Floor of PRISM's cold-hit estimate, 0.1 (default) or 0.001", "varying cold-start costs (as PRISM estimates them)", "R3-T29, R3-T29b", "development",
+            "vs MemAdapt-q90, default floor: " + "; ".join(f"{d:g} s {fmt(a.loc[d].cost_pct)}" for d in (14.5, 12.0)) + "; floor 0.001: "
+            + "; ".join(f"{d:g} s {fmt(b.loc[d].cost_pct, b.loc[d].cost_lo, b.loc[d].cost_hi)}, {pts(b.loc[d].viol_points)}" for d in (14.5, 12.0)),
+            "not run", "", "Most of PRISM's premium over the quantile rule, and much of its extra compliance, come from the conservative floor of its cold-hit estimate.")
+    # 4. changing execution characteristics: stage correlation and one ingredient at a time
+    C = T("R3-T15_paired.csv")
+    c = C[C.comparator == "QuantProv-q90"]
+    add("Stage correlation rho 0-0.998", "changing execution characteristics", "R3-T15 (with R3-T08)", "development",
+        "; ".join(f"{d:g} s: {rng(c[c.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "", "1024 MB becomes infeasible at 14.5 s between rho = 0.2 and 0.3",
+        "The correlation decides whether 1024 MB is feasible, not which method is cheaper: PRISM costs more than the q0.9 rule at every rho.")
+    I = T("R3-T17_paired.csv")
+    i = I[I.comparator == "QuantProv-q90"]
+    add("One ingredient of Configuration B at a time", "changing execution characteristics", "R3-T17", "development",
+        "; ".join(f"{d:g} s: {rng(i[i.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "", "the stage correlation alone makes 1024 MB infeasible at 14.5 s",
+        "No ingredient makes PRISM cheaper than the q0.9 rule; the measured scaling alone gives its largest premium.")
+    # 5. heterogeneous stage performance: per-stage memory (the quantile rule only)
+    H = T("R3-T13c_stage_memory_summary.csv")
+    if H is None:
+        add("Static memory per stage against one shared size", "heterogeneous stage performance", "R3-T13", "development", "pending", "pending", "pending", "pending")
+    else:
+        add("Static memory per stage against one shared size (the q0.9 rule with PRISM's smoothing)", "heterogeneous stage performance", "R3-T13", "development",
+            "not compared (both arms use the q0.9 rule)", "",
+            "; ".join(f"{h.deadline_s:g} s: per stage {h.per_stage} vs shared {h.shared}: {fmt(h.cost_pct, h.cost_lo, h.cost_hi)}, {pts(h.points)}" for h in H.itertuples()),
+            "see the note of R2-Maj-11")
+    # 6. asymmetric resource constraints: not tested
+    add("Per-stage concurrency caps or other asymmetric resource limits", "asymmetric resource constraints", "none", "not tested", "", "", "",
+        "Not tested in this revision; the tight-deadline runs constrain latency, not resources.")
+    # 7. nonlinear billing incentives: billing levels of the held-out evaluation
+    L = T("R3-A_billing_sensitivity.csv")
+    l1 = L[L.comparator == "QuantProv-q90"]
+    add("Billing model: published, lower, central and upper values", "nonlinear billing incentives", "R3-A_billing_sensitivity", "prespecified (secondary)",
+        "; ".join(f"{x.deadline_s:g} s: {rng([x.cost_pct_lower, x.cost_pct_central, x.cost_pct_upper, x.cost_pct_base])}" for x in l1.itertuples()),
+        "", f"decisions that change with the billing level: {int(L.billing_sensitive.sum())} of {len(L)}",
+        "No primary decision depends on the billing level.")
+    # 8. tight deadlines
+    D = T("R3-T17b_paired.csv")
+    dq = D[D.comparator == "MemAdapt-q90"]
+    add("Deadlines of 10, 9 and 8 s", "(latency limits)", "R3-T17b", "development",
+        "vs MemAdapt-q90: " + "; ".join(f"{x.deadline_s:g} s {fmt(x.cost_pct)}, {pts(x.viol_points)}" for x in dq.itertuples()), "not run",
+        "no method meets the target; at 8 and 9 s no size meets it even warm",
+        "No method meets the target at these deadlines; the feasibility screen avoids raising capacity there but runs at the largest size.")
+    # 9. workload shift: unseen bursts
+    U = T("R3-T19b_bursts_paired.csv")
+    u = U[(U.comparison == "PRISM vs QuantProv-q90") & (U.deadline_s == 14.5)]
+    ur = U[(U.comparison == "PRISM vs Reactive") & (U.deadline_s == 14.5)]
+    off = u[u.scenario.str.startswith("after_")]
+    irr = u[u.scenario == "irregular"].iloc[0]
+    add("Unseen bursts 15-240 min after a known spike, irregular, another day", "(workload shift)", "R3-T19", "development",
+        f"14.5 s, offsets: {rng(off.cost_pct)}, {pts(off.viol_points.min())} to {pts(off.viol_points.max())}; irregular: {fmt(irr.cost_pct)}, {pts(irr.viol_points)}",
+        f"14.5 s, irregular: {fmt(ur[ur.scenario == 'irregular'].cost_pct.iloc[0])}, {pts(ur[ur.scenario == 'irregular'].viol_points.iloc[0])}",
+        "the lead does not depend on the distance from a known spike",
+        "PRISM's small compliance lead is not retained capacity; it is largest under irregular bursts, where it costs 24-41% more.")
+    # 10. real arrival patterns
+    W = T("R3-T21_paired.csv")
+    if W is not None:
+        w = W[W.comparator == "QuantProv-q90"]
+        wr = W[W.comparator == "Reactive"]
+        add("Five production arrival series (Huawei)", "(real arrivals)", "R3-T21", "post hoc",
+            "; ".join(f"{x.deadline_s:g} s {fmt(x.cost_pct, x.cost_lo, x.cost_hi)}, {pts(x.viol_points)}" for x in w.itertuples()),
+            "; ".join(f"{x.deadline_s:g} s {fmt(x.cost_pct, x.cost_lo, x.cost_hi)}" for x in wr.itertuples()), "only the arrivals are real",
+            "No cost advantage over the calibrated rules on real arrival patterns.")
+    # 11. memory adaptation within a run
+    X = T("R3-T14b_memory_switching_summary.csv")
+    if X is not None:
+        x = X[(X.arm == "memory chosen hourly") & (X.t_sw_min == 0)]
+        add("Memory chosen hourly, with modelled switching overheads", "(dynamic memory)", "R3-T14", "development", "", "",
+            "vs holding 1024 MB, no overhead: " + "; ".join(f"budget {y.eps}: {fmt(y.cost_vs_1024_pct, y.cost_lo, y.cost_hi, nd=2)}, {pts(y.points_vs_1024)}" for y in x.itertuples()),
+            "Holding one size is at least as cheap without any overhead: the break-even overhead is zero.")
+    # 12. recalibration
+    Y = T("R3-T18b_recalibration_matched.csv")
+    if Y is not None:
+        y = Y.dropna(subset=["recalibrated_minus_not_pct"])
+        add("Online recalibration on and off, each tuned", "(model component)", "R3-T18", "development", "", "",
+            "recalibrated minus not, matched rates: " + "; ".join(f"{d:g} s {rng(y[y.deadline_s == d].recalibrated_minus_not_pct)}" for d in (14.5, 12.0)),
+            "Recalibration lowers the cost of strict targets at the tighter deadline and raises it at every matched rate at the looser one.")
+    # 13. forecast tail
+    Z = T("R3-T12_tail_extrapolation_B.csv")
+    if Z is None:
+        add("Forecast tail above q0.99 cut or three times longer", "(model component)", "R3-T12", "development", "pending", "pending", "pending", "pending")
+    else:
+        z = Z.groupby(["deadline_s", "tail"]).agg(cost=("closed_loop_cost_change_pct", "mean"), viol=("closed_loop_violating_change_points", "mean")).reset_index()
+        add("Forecast tail above q0.99 cut or three times longer", "(model component)", "R3-T12", "development", "", "",
+            "closed-loop change, mean over runs: " + "; ".join(f"{t.deadline_s:g} s {t.tail}: {fmt(t.cost)}, {pts(t.viol)}" for t in z.itertuples()),
+            "see the note of R2-Min-07")
+    R = pd.DataFrame(rows)
+    R.insert(0, "row", range(1, len(R) + 1))
+    R.to_csv(out, index=False, lineterminator="\n", encoding="utf-8")
+    print(f"{len(R)} rows written to {out}; pending: {int((R.reading == 'pending').sum())}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:3]))
