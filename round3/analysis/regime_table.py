@@ -62,9 +62,11 @@ def startup_other_a(Mq, Pq):
             f"relative to it (post hoc)")
 
 
-# Configuration A burst row (9A): written after the R3-T19A reading (bursts_reading.py, configuration_dependence.py); "pending" until then
-BURSTS_A_OTHER = "pending"
-BURSTS_A_READING = "pending"
+# Configuration A burst row (9A): written after the R3-T19A reading (04_results/logs/R3-T19A_reading.log: bursts_reading.py at cf02819 and
+# configuration_dependence.py at f273add, applied to the verified tables); no result numbers here, so verify_regime_table.py derives the same cells
+BURSTS_A_OTHER = "no lead over the unsmoothed rules at any distance; smoothing changed no rule's violating windows distinguishably from zero"
+BURSTS_A_READING = ("No difference from the q0.9 rule in cost or violating windows was shown in any scenario, and under irregular bursts every method, PRISM "
+                    "included, missed the target: PRISM's lead over the q0.9 rule under bursts, and its premium over that rule, depend on the configuration.")
 
 
 def main(tables, out):
