@@ -5,7 +5,10 @@ PRISM changes memory only where two sizes are close in estimated cost, so the st
 14.5 s, at each trace's validation-selected eps and at fixed eps. For t_sw = 0, 2, 5, 10 minutes and both transition models of
 prism_r3/switching.py (overlap, gap), every week is compared with the same controller holding one size all week (memory not
 optimised: 1024 MB, and 2048 MB), which never pays the overhead. Cost: extended model (central) plus the capacity billed during transitions.
-  python switching_study.py <run dir of dev_A> <out dir> [--workers=4]"""
+  python switching_study.py <run dir of dev_A> <out dir> [--workers=4] [--forecasts=<dir>]
+--forecasts: where the run's forecasts are, if not in <run dir>/forecasts (a sweep that reused another run's forecasts keeps only their hashes in
+forecast_manifest.json); every file must have the SHA-256 the run's manifest records, or the study stops."""
+import hashlib
 import json
 import os
 import sys
@@ -23,10 +26,10 @@ from prism_r3.switching import Switching  # noqa: E402
 
 
 def one(job):
-    run, sd, sc, eps_list = job
+    run, sd, sc, eps_list, fdir = job
     plan = json.load(open(os.path.join(run, "plan.json")))
     cfg = driver.plan_cfg(plan).with_(deadline=14.5)
-    t = runs.TraceData.load(os.path.join(run, "forecasts", f"trace_{sd}.npz"))
+    t = runs.TraceData.load(os.path.join(fdir, f"trace_{sd}.npz"))
     w, out = t.world(cfg, "test", sc), []
 
     def add(eps, arm, t_sw, mode, r, sw=0, extra=0.0):
@@ -49,13 +52,20 @@ def one(job):
 
 if __name__ == "__main__":
     run, out = sys.argv[1:3]
+    opt = dict(a[2:].split("=", 1) for a in sys.argv[3:] if a.startswith("--"))
+    fdir = opt.get("forecasts", os.path.join(run, "forecasts"))
     plan = json.load(open(os.path.join(run, "plan.json")))
+    manifest = json.load(open(os.path.join(run, "forecast_manifest.json")))
     jobs, chosen = [], {}
     for sd in sorted(int(x) for x in os.listdir(run) if x.isdigit()):
+        h = hashlib.sha256(open(os.path.join(fdir, f"trace_{sd}.npz"), "rb").read()).hexdigest()
+        if h != manifest[str(sd)]:
+            sys.exit(f"forecasts of trace {sd} in {fdir} are not the ones the run used (SHA-256 {h[:12]} against {manifest[str(sd)][:12]})")
         s = next(x for x in json.load(open(os.path.join(run, str(sd), "selection.json")))["selections"] if x["family"] == "PRISM" and x["deadline"] == 14.5)
         chosen[sd] = s["param"]
-        jobs += [(run, sd, sc, sorted({0.005, 0.01, 0.02, s["param"]})) for sc in plan["scenarios"]]
-    with ProcessPoolExecutor(int(dict(a[2:].split("=") for a in sys.argv[3:]).get("workers", 4))) as ex:
+        jobs += [(run, sd, sc, sorted({0.005, 0.01, 0.02, s["param"]}), fdir) for sc in plan["scenarios"]]
+    print(f"forecasts: {fdir} (SHA-256 of every trace equals the run's forecast_manifest.json)")
+    with ProcessPoolExecutor(int(opt.get("workers", 4))) as ex:
         R = pd.DataFrame([r for x in ex.map(one, jobs) for r in x])
     R["selected"] = R.eps == R.seed.map(chosen)
     R.to_csv(os.path.join(out, "R3-T14a_memory_switching_runs.csv"), index=False, lineterminator="\n", float_format="%.6g")

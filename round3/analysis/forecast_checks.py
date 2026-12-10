@@ -5,6 +5,8 @@ crossing (R2-Min-08): the four quantile models are fitted separately and can cro
          and what does the cumulative maximum change? Compared with sorting the four values (monotone rearrangement).
 tail     (R2-Min-07): above q0.99 the distribution is extrapolated (knot at 0.999: q0.99 + (q0.99 - q0.9)). Stored decision epochs are
          solved again with the tail cut at q0.99 and with a three times longer tail; then the same weeks are run in closed loop.
+         Two self-checks per row: the share of epochs whose re-solve with the published tail equals the stored decision (capacity per stage
+         and memory), and whether the closed-loop rerun with the published tail reproduces the stored test result (cost and violating windows).
   python forecast_checks.py crossing <out dir> [--workers=2]
   python forecast_checks.py tail <run dir> <out dir> [--workers=3] [--tag=B]"""
 import json
@@ -86,6 +88,9 @@ def tail(job):
             dec[n].append((d.P.sum(), d.mem, d.exp_cost, *d.P))
     A = {n: np.array(x, float) for n, x in dec.items()}
     rows, b = [], A["published"]
+    # self-checks: with the published tail the re-solve must give the stored decisions, and the closed-loop rerun the stored test result
+    same = np.all(b[:, 3:] == Z[f"{rid}|P_opt"][1:len(mem)].astype(float), 1) & (b[:, 1] == mem[1:].astype(float))
+    stored = next(r for r in json.load(open(os.path.join(run, str(sd), f"test_{sc}.json")))["runs"] if r["run"] == rid)
     world, orig = t.world(cfg, "test", sc), policies.make_scenarios
     closed = {}
     for n, f in scen.items():
@@ -101,7 +106,10 @@ def tail(job):
         rows.append(dict(trace=sd, scenario=sc, deadline_s=D, eps=eps, tail=n, epochs=len(a), capacity_changed_pct=100 * float(np.mean(np.any(a[:, 3:] != b[:, 3:], 1))),
                          memory_changed_pct=100 * float(np.mean(a[:, 1] != b[:, 1])), capacity_change_mean_pct=100 * float(a[:, 0].sum() / b[:, 0].sum() - 1), capacity_change_p95_abs_pct=100 * float(np.quantile(rel, 0.95)),
                          estimated_cost_change_pct=100 * float(a[:, 2].sum() / b[:, 2].sum() - 1), closed_loop_cost_change_pct=100 * (c1["cost"] / c0["cost"] - 1),
-                         closed_loop_violating_change_points=100 * (c1["outcome"][f"{D:g}"]["violating_window_rate"] - c0["outcome"][f"{D:g}"]["violating_window_rate"])))
+                         closed_loop_violating_change_points=100 * (c1["outcome"][f"{D:g}"]["violating_window_rate"] - c0["outcome"][f"{D:g}"]["violating_window_rate"]),
+                         published_resolve_matches_stored_pct=100 * float(np.mean(same)),
+                         published_closed_loop_matches_stored=bool(abs(c0["cost"] - stored["cost"]) <= 1e-9 * max(1.0, abs(stored["cost"]))
+                                                                   and c0["outcome"][f"{D:g}"]["violating_window_rate"] == stored["outcome"][f"{D:g}"]["violating_window_rate"])))
     return rows
 
 
