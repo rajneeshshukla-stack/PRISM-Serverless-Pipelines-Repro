@@ -33,19 +33,21 @@ def tci(x):
 def main(tables, devb):
     rd = lambda n: list(csv.DictReader(open(os.path.join(tables, n), encoding="utf-8")))  # noqa: E731
     A, B, C = rd("R3-T13a_stage_memory_assignments.csv"), rd("R3-T13b_stage_memory_runs.csv"), rd("R3-T13c_stage_memory_summary.csv")
-    bad, n, worst = 0, 0, 0.0
+    bad, n, worst, worst_abs = 0, 0, 0.0, 0.0
 
     def cmp(where, col, got, want, abs_tol=None, exact=False):
-        nonlocal bad, n, worst
+        nonlocal bad, n, worst, worst_abs
         n += 1
         if exact:
             ok = str(got) == str(want)
         else:
             g, w = float(got), float(want)
             d = abs(g - w)
-            ok = d <= abs_tol if abs_tol is not None else d <= 1e-4 * max(1.0, abs(w))
+            ok = d <= abs_tol if abs_tol is not None else d <= 1e-4 * max(abs(w), 1e-6)   # relative to the value (audit of cycle 2, C2-11)
             if abs_tol is None:
-                worst = max(worst, d / max(1.0, abs(w)))
+                worst = max(worst, d / max(abs(w), 1e-6))
+            else:
+                worst_abs = max(worst_abs, d)
         if not ok:
             bad += 1
             print("DIFFERENCE", where, col, got, want)
@@ -94,7 +96,8 @@ def main(tables, devb):
         w = 100 * st["outcome"][f"{D:g}"]["violating_window_rate"]
         same += abs(float(r["violating_pct"]) - w) <= 1e-5 * max(1.0, abs(w))   # R3-T13b keeps six significant digits
         worst_cost = max(worst_cost, abs(float(r["cost"]) / st["cost_ext"]["central"] - 1))
-    print(f"{n} numbers and settings compared with R3-T13c and the rule of R3-T13a; largest relative difference {worst:.2e}; {bad} above tolerance or missing")
+    print(f"{n} numbers and settings compared with R3-T13c and the rule of R3-T13a; largest absolute difference {worst_abs:.2e} over the columns checked to an "
+          f"absolute tolerance; largest relative difference {worst:.2e}; {bad} above tolerance or missing")
     print(f"shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: {same} of {total} test weeks with the same violating windows; "
           f"largest relative cost difference {worst_cost:.2e} (reported, not required)")
     return 0 if bad == 0 else 1

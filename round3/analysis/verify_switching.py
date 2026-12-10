@@ -31,18 +31,20 @@ def tci(x):
 def main(run, tables):
     A = list(csv.DictReader(open(os.path.join(tables, "R3-T14a_memory_switching_runs.csv"), encoding="utf-8")))
     S = list(csv.DictReader(open(os.path.join(tables, "R3-T14b_memory_switching_summary.csv"), encoding="utf-8")))
-    bad, n, worst = 0, 0, 0.0
+    bad, n, worst, worst_abs = 0, 0, 0.0, 0.0
 
     def cmp(where, col, got, want, abs_tol=None):
-        nonlocal bad, n, worst
+        nonlocal bad, n, worst, worst_abs
         n += 1
         g, w = float(got), float(want)
         if math.isnan(g) and math.isnan(w):
             return
         d = abs(g - w)
-        ok = d <= abs_tol if abs_tol is not None else d <= 1e-4 * max(1.0, abs(w))
+        ok = d <= abs_tol if abs_tol is not None else d <= 1e-4 * max(abs(w), 1e-6)   # relative to the value (audit of cycle 2, C2-11)
         if abs_tol is None:
-            worst = max(worst, d / max(1.0, abs(w)))
+            worst = max(worst, d / max(abs(w), 1e-6))
+        else:
+            worst_abs = max(worst_abs, d)
         if not ok:
             bad += 1
             print("DIFFERENCE", where, col, got, want)
@@ -103,11 +105,12 @@ def main(run, tables):
             anchors += 1
             for col, w in (("cost", st["cost_ext"]["central"]), ("violating_pct", 100 * st["outcome"]["14.5"]["violating_window_rate"])):
                 n += 1
-                if abs(r[col] - w) > 1e-5 * max(1.0, abs(w)):
+                if abs(r[col] - w) > 1e-5 * max(abs(w), 1e-6):
                     bad += 1
                     print("ANCHOR DIFFERS", r["seed"], r["scenario"], rid, col, r[col], w)
     print(f"{n} numbers compared ({len(S)} summary rows recomputed from {len(A)} runs; {anchors} zero-overhead runs anchored to the stored test weeks); "
-          f"largest relative difference {worst:.2e}; {bad} above tolerance or missing")
+          f"largest absolute difference {worst_abs:.2e} points over the cost percentages (tolerance 2e-3); largest relative difference {worst:.2e}; "
+          f"{bad} above tolerance or missing")
     return 0 if bad == 0 and anchors > 0 else 1
 
 
