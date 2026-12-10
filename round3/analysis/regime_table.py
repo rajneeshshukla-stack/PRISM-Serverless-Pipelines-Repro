@@ -48,6 +48,25 @@ def startup_other(Mq, Pq):
             f"provisioning costs {rng(vals)} relative to it (post hoc)")
 
 
+def startup_other_a(Mq, Pq):
+    """Post hoc (R3-T16Aq), Configuration A at 14.5 s: the start-ups at which on-demand execution at 1024 MB, the cheapest size, meets the 2% target
+    (every start-up up to that one), and the q0.9 rule's cost relative to it where both meet the target."""
+    od = Mq[(Mq.method == "On demand, 1024 MB") & (Mq.deadline_s == 14.5)].sort_values("startup_s")
+    qq = Mq[(Mq.method == "QuantProv-q90") & (Mq.deadline_s == 14.5)]
+    ok = (od.violating_pct <= 2.0).cummin()
+    lim = float(od.startup_s[ok].max())
+    cc = Pq[(Pq.base == "QuantProv-q90") & (Pq.comparator == "On demand, 1024 MB") & (Pq.deadline_s == 14.5)]
+    vals = [float(r.cost_pct) for r in cc.itertuples() if r.startup_s <= lim
+            and float(qq[qq.startup_s == r.startup_s].violating_pct.iloc[0]) <= 2.0]
+    return (f"on-demand at 1024 MB meets the target up to {lim:g} s (14.5 s); where both meet it, the q0.9 rule's partial provisioning costs {rng(vals)} "
+            f"relative to it (post hoc)")
+
+
+# Configuration A burst row (9A): written after the R3-T19A reading (bursts_reading.py, configuration_dependence.py); "pending" until then
+BURSTS_A_OTHER = "pending"
+BURSTS_A_READING = "pending"
+
+
 def main(tables, out):
     T = lambda n: pd.read_csv(os.path.join(tables, n)) if os.path.exists(os.path.join(tables, n)) else None  # noqa: E731
     rows = []
@@ -70,11 +89,24 @@ def main(tables, out):
     S = T("R3-T16_paired.csv")
     q = S[S.comparator == "QuantProv-q90"]
     r = S[S.comparator == "Reactive"]
-    add("Application start-up 0.5-8 s", "varying cold-start costs", "R3-T16 (with R3-T16q)", "development",
+    add("Application start-up 0.5-8 s, Configuration B", "varying cold-start costs", "R3-T16 (with R3-T16q)", "development",
         "; ".join(f"{d:g} s: {rng(q[q.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)),
         "; ".join(f"{d:g} s: {fmt(r[(r.deadline_s == d) & (r.startup_s == 0.5)].cost_pct.iloc[0])} at 0.5 s, {fmt(r[(r.deadline_s == d) & (r.startup_s == 8)].cost_pct.iloc[0])} at 8 s" for d in (14.5, 12.0)),
         startup_other(T("R3-T16q_means.csv"), T("R3-T16q_paired.csv")),
         "No start-up at which PRISM is cheaper than every tuned method; its advantage over reactive provisioning needs start-ups of at least 4.5-6 s.")
+    # 2A. the same sweep under Configuration A (cycle 3; 14.5 s, the one deadline of its runs)
+    SA = T("R3-T16A_paired.csv")
+    if SA is None:
+        add("Application start-up 0.5-8 s, Configuration A (14.5 s)", "varying cold-start costs", "R3-T16A", "development", "pending", "pending", "pending", "pending")
+    else:
+        qa = SA[(SA.comparator == "QuantProv-q90") & (SA.deadline_s == 14.5)]
+        ra = SA[(SA.comparator == "Reactive") & (SA.deadline_s == 14.5)].set_index("startup_s")
+        add("Application start-up 0.5-8 s, Configuration A (14.5 s)", "varying cold-start costs", "R3-T16A (with R3-T16Aq)", "development",
+            f"14.5 s: {rng(qa.cost_pct)}",
+            f"14.5 s: {fmt(ra.loc[0.5].cost_pct)} at 0.5 s, {fmt(ra.loc[8.0].cost_pct)} ({pts(ra.loc[8.0].viol_points)}) at 8 s",
+            startup_other_a(T("R3-T16Aq_means.csv"), T("R3-T16Aq_paired.csv")),
+            "No start-up at which PRISM is cheaper than every tuned method, as under Configuration B; at 14.5 s its lower cost than reactive provisioning from 3 s "
+            "came with more violating windows, so it had no advantage over reactive provisioning at comparable compliance.")
     # 3. varying cold-start costs: the floor of the cold-hit estimate
     A, B = T("R3-T29_paired.csv"), T("R3-T29b_paired.csv")
     if A is not None and B is not None:
@@ -144,20 +176,44 @@ def main(tables, out):
     ur = U[(U.comparison == "PRISM vs Reactive") & (U.deadline_s == 14.5)]
     off = u[u.scenario.str.startswith("after_")]
     irr = u[u.scenario == "irregular"].iloc[0]
-    add("Unseen bursts 15-240 min after a known spike, irregular, another day", "(workload shift)", "R3-T19", "development",
+    add("Unseen bursts 15-240 min after a known spike, irregular, another day, Configuration B", "(workload shift)", "R3-T19", "development",
         f"14.5 s, offsets: {rng(off.cost_pct)}, {pts(off.viol_points.min())} to {pts(off.viol_points.max())}; irregular: {fmt(irr.cost_pct)}, {pts(irr.viol_points)}",
         f"14.5 s, irregular: {fmt(ur[ur.scenario == 'irregular'].cost_pct.iloc[0])}, {pts(ur[ur.scenario == 'irregular'].viol_points.iloc[0])}",
         "the lead does not depend on the distance from a known spike",
         "PRISM's small compliance lead is not retained capacity; it is largest under irregular bursts, where it costs 24-41% more.")
+    # 9A. the same study under Configuration A (cycle 3; 14.5 s)
+    UA = T("R3-T19A_b_bursts_paired.csv")
+    if UA is None or BURSTS_A_READING == "pending":
+        add("Unseen bursts 15-240 min after a known spike, irregular, another day, Configuration A", "(workload shift)", "R3-T19A", "development",
+            "pending", "pending", "pending", "pending")
+    else:
+        ua = UA[(UA.comparison == "PRISM vs QuantProv-q90") & (UA.deadline_s == 14.5)]
+        ura = UA[(UA.comparison == "PRISM vs Reactive") & (UA.deadline_s == 14.5)]
+        offa = ua[ua.scenario.str.startswith("after_")]
+        irra = ua[ua.scenario == "irregular"].iloc[0]
+        add("Unseen bursts 15-240 min after a known spike, irregular, another day, Configuration A", "(workload shift)", "R3-T19A", "development",
+            f"14.5 s, offsets: {rng(offa.cost_pct)}, {pts(offa.viol_points.min())} to {pts(offa.viol_points.max())}; irregular: {fmt(irra.cost_pct)}, {pts(irra.viol_points)}",
+            f"14.5 s, irregular: {fmt(ura[ura.scenario == 'irregular'].cost_pct.iloc[0])}, {pts(ura[ura.scenario == 'irregular'].viol_points.iloc[0])}",
+            BURSTS_A_OTHER, BURSTS_A_READING)
     # 10. real arrival patterns
     W = T("R3-T21_paired.csv")
     if W is not None:
         w = W[W.comparator == "QuantProv-q90"]
         wr = W[W.comparator == "Reactive"]
-        add("Five production arrival series (Huawei)", "(real arrivals)", "R3-T21", "post hoc",
+        add("Five production arrival series (Huawei), Configuration B", "(real arrivals)", "R3-T21", "post hoc",
             "; ".join(f"{x.deadline_s:g} s {fmt(x.cost_pct, x.cost_lo, x.cost_hi)}, {pts(x.viol_points)}" for x in w.itertuples()),
             "; ".join(f"{x.deadline_s:g} s {fmt(x.cost_pct, x.cost_lo, x.cost_hi)}" for x in wr.itertuples()), "only the arrivals are real",
             "No cost advantage over the calibrated rules on real arrival patterns.")
+    # 10A. the same series under Configuration A (cycle 3)
+    WA = T("R3-T21A_paired.csv")
+    if WA is not None:
+        wa = WA[WA.comparator == "QuantProv-q90"]
+        wra = WA[WA.comparator == "Reactive"]
+        add("Five production arrival series (Huawei), Configuration A", "(real arrivals)", "R3-T21A", "post hoc",
+            "; ".join(f"{x.deadline_s:g} s {fmt(x.cost_pct, x.cost_lo, x.cost_hi)}, {pts(x.viol_points)}" for x in wa.itertuples()),
+            "; ".join(f"{x.deadline_s:g} s {fmt(x.cost_pct, x.cost_lo, x.cost_hi)}" for x in wra.itertuples()), "only the arrivals are real",
+            "No cost advantage over the calibrated rules on real arrival patterns; under Configuration A PRISM's cost was not distinguishable from the q0.9 "
+            "rule's at either deadline (under Configuration B it was higher at 14.5 s).")
     # 11. memory adaptation within a run
     X = T("R3-T14b_memory_switching_summary.csv")
     if X is not None:
@@ -169,9 +225,17 @@ def main(tables, out):
     Y = T("R3-T18b_recalibration_matched.csv")
     if Y is not None:
         y = Y.dropna(subset=["recalibrated_minus_not_pct"])
-        add("Online recalibration on and off, each tuned", "(model component)", "R3-T18", "development", "", "",
+        add("Online recalibration on and off, each tuned, Configuration B", "(model component)", "R3-T18", "development", "", "",
             "recalibrated minus not, matched rates: " + "; ".join(f"{d:g} s {rng(y[y.deadline_s == d].recalibrated_minus_not_pct)}" for d in (14.5, 12.0)),
             "Recalibration lowers the cost of strict targets at the tighter deadline and raises it at every matched rate at the looser one.")
+    # 12A. the same study under Configuration A (cycle 3; 14.5 s)
+    YA = T("R3-T18A_b_recalibration_matched.csv")
+    if YA is not None:
+        ya = YA.dropna(subset=["recalibrated_minus_not_pct"])
+        add("Online recalibration on and off, each tuned, Configuration A (14.5 s)", "(model component)", "R3-T18A", "development", "", "",
+            f"recalibrated minus not, matched rates: 14.5 s {rng(ya[ya.deadline_s == 14.5].recalibrated_minus_not_pct)}",
+            "Under Configuration A recalibration lowered the cost at matched rates at 14.5 s, improving the attainable trade-off (the opposite of Configuration "
+            "B there), and the submitted ablation's direction held in closed loop.")
     # 13. forecast tail
     Z = T("R3-T12_tail_extrapolation_B.csv")
     if Z is None:

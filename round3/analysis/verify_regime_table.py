@@ -116,6 +116,34 @@ def expected(key, T):
         Y = rd("R3-T18b_recalibration_matched.csv").dropna(subset=["recalibrated_minus_not_pct"])
         for d in (14.5, 12.0):
             out += lohi(Y[Y.deadline_s == d].recalibrated_minus_not_pct.tolist())
+    elif key == "R3-T16A":                   # cycle 3, Configuration A at 14.5 s
+        S, Mq, Pq = rd("R3-T16A_paired.csv"), rd("R3-T16Aq_means.csv"), rd("R3-T16Aq_paired.csv")
+        out += lohi(S[(S.comparator == "QuantProv-q90") & (S.deadline_s == 14.5)].cost_pct.tolist())
+        r8 = one(S, comparator="Reactive", deadline_s=14.5, startup_s=8.0)
+        out += [one(S, comparator="Reactive", deadline_s=14.5, startup_s=0.5).cost_pct, r8.cost_pct, r8.viol_points]
+        vals = []
+        for s_ in sorted(Mq[Mq.deadline_s == 14.5].startup_s.unique()):
+            if one(Mq, method="On demand, 1024 MB", deadline_s=14.5, startup_s=s_).violating_pct > 2.0:
+                break
+            if one(Mq, method="QuantProv-q90", deadline_s=14.5, startup_s=s_).violating_pct <= 2.0:
+                vals.append(one(Pq, base="QuantProv-q90", comparator="On demand, 1024 MB", deadline_s=14.5, startup_s=s_).cost_pct)
+        out += lohi(vals)
+    elif key == "R3-T19A":
+        U = rd("R3-T19A_b_bursts_paired.csv")
+        q = U[(U.comparison == "PRISM vs QuantProv-q90") & (U.deadline_s == 14.5)]
+        off = q[q.scenario.str.startswith("after_")]
+        irr = one(q, scenario="irregular")
+        rr = one(U[U.deadline_s == 14.5], comparison="PRISM vs Reactive", scenario="irregular")
+        out += lohi(off.cost_pct.tolist()) + lohi(off.viol_points.tolist()) + [irr.cost_pct, irr.viol_points, rr.cost_pct, rr.viol_points]
+    elif key == "R3-T21A":
+        W = rd("R3-T21A_paired.csv")
+        for r in W[W.comparator == "QuantProv-q90"].itertuples():
+            out += [r.cost_pct, r.cost_lo, r.cost_hi, r.viol_points]
+        for r in W[W.comparator == "Reactive"].itertuples():
+            out += [r.cost_pct, r.cost_lo, r.cost_hi]
+    elif key == "R3-T18A":
+        Y = rd("R3-T18A_b_recalibration_matched.csv").dropna(subset=["recalibrated_minus_not_pct"])
+        out += lohi(Y[Y.deadline_s == 14.5].recalibrated_minus_not_pct.tolist())
     elif key == "R3-T12":
         Z = rd("R3-T12_tail_extrapolation_B.csv")
         for d in sorted(Z.deadline_s.unique()):
