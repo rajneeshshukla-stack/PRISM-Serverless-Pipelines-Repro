@@ -11,8 +11,10 @@ Escalation: the optimiser's level is above the unconstrained cost minimum at the
 Provisioning charge: applied concurrency x memory x 300 s at the published price of provisioned capacity (USD 4.1667e-6 per
 GB-s, manuscript Section III-D, prism_repro.config.Prices.pc); execution and request charges are not included.
 Development evidence: the trace is the unit, 95% t intervals over traces, no decisions.
-Writes <prefix>_fallback_by_cause.csv (deadline x family), <prefix>_fallback_by_trace.csv (deadline x family x trace) and
-<prefix>_screen_binds.csv (deadline x trace: the selected settings of both variants and the epochs whose decisions differ)."""
+Writes <prefix>_fallback_by_cause.csv (deadline x family), <prefix>_fallback_by_trace.csv (deadline x family x trace),
+<prefix>_screen_binds.csv (deadline x trace: the selected settings of both variants and the epochs whose decisions differ) and
+<prefix>_memory_by_cause.csv (deadline x family x cause x memory size: epochs; added after the first run on the tight-deadline
+plan, to show which size each variant chose in each kind of epoch)."""
 import json
 import os
 import sys
@@ -42,7 +44,7 @@ def tci(x):
 def collect(run):
     plan = json.load(open(os.path.join(run, "plan.json"), encoding="utf-8"))
     seeds = sorted((d for d in os.listdir(run) if d.isdigit()), key=int)
-    rows, binds, check = [], [], 0.0
+    rows, binds, check, mems = [], [], 0.0, {}
     for sd in seeds:
         sel = json.load(open(os.path.join(run, sd, "selection.json"), encoding="utf-8"))["selections"]
         for D in map(float, plan["deadlines"]):
@@ -66,6 +68,9 @@ def collect(run):
                         m = cause == c
                         rows.append(dict(deadline_s=D, family=f, seed=int(sd), scenario=sc, cause=name, epochs=int(m.sum()), escalated=int((m & ~free).sum()),
                                          sum_P=float(cap[m].sum()), sum_P_opt=float(cap_opt[m].sum()), charge=float(charge[m].sum())))
+                        for size in np.unique(mem[m]):
+                            key = (D, f, name, int(size))
+                            mems[key] = mems.get(key, 0) + int((m & (mem == size)).sum())
                     d = r["prism"]                       # the driver's own shares of the same codes (frozen code)
                     check = max(check, abs(d["latency_limited_share"] - np.mean(cause == 1)), abs(d["concurrency_limited_share"] - np.mean(cause == 2)),
                                 abs(d["infeasible_share"] - np.mean(cause != 0)))
@@ -76,7 +81,8 @@ def collect(run):
             binds.append(dict(deadline_s=D, seed=int(sd), prism_param=" ".join(f"{p:g}" for p in par["PRISM"]),
                               screen_param=" ".join(f"{p:g}" for p in par["PRISM+screen"]), same_setting=par["PRISM"] == par["PRISM+screen"],
                               epochs_with_different_decisions=differ, epochs=total))
-    return plan, pd.DataFrame(rows), pd.DataFrame(binds), check
+    M = pd.DataFrame([dict(deadline_s=k[0], family=k[1], cause=k[2], memory_mb=k[3], epochs=v) for k, v in sorted(mems.items())])
+    return plan, pd.DataFrame(rows), pd.DataFrame(binds), check, M
 
 
 def summarise(E, B):
@@ -115,15 +121,17 @@ def summarise(E, B):
 
 
 def main(run, out, prefix):
-    plan, E, B, check = collect(run)
+    plan, E, B, check, M = collect(run)
     S, tr = summarise(E, B)
     S.to_csv(os.path.join(out, f"{prefix}_fallback_by_cause.csv"), index=False, lineterminator="\n", float_format="%.6g")
     tr.to_csv(os.path.join(out, f"{prefix}_fallback_by_trace.csv"), index=False, lineterminator="\n", float_format="%.6g")
     B.to_csv(os.path.join(out, f"{prefix}_screen_binds.csv"), index=False, lineterminator="\n", float_format="%.6g")
+    M.to_csv(os.path.join(out, f"{prefix}_memory_by_cause.csv"), index=False, lineterminator="\n", float_format="%.6g")
     pd.set_option("display.width", 250, "display.max_columns", 40)
     print(S[["deadline_s", "family", "traces", "epochs", "feasible_pct", "latency_pct", "latency_lo", "latency_hi", "concurrency_pct", "latency_epochs", "latency_escalated",
              "concurrency_epochs", "concurrency_escalated", "mean_P_feasible", "mean_P_latency", "mean_P_concurrency", "charge_latency_pct"]].round(3).to_string(index=False))
     print(B.to_string(index=False))
+    print(M.to_string(index=False))
     print(f"largest difference between these cause shares and the driver's recorded shares: {check:.3g}")
     return 0 if check < 1e-9 else 1
 

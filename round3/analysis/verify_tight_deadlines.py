@@ -40,7 +40,7 @@ def rid(f, p, D):
 def recompute(run):
     plan = json.load(open(os.path.join(run, "plan.json"), encoding="utf-8"))
     seeds = sorted(int(d) for d in os.listdir(run) if d.isdigit())
-    acc, binds = {}, {}
+    acc, binds, memc = {}, {}, {}
     for sd in seeds:
         sel = json.load(open(os.path.join(run, str(sd), "selection.json"), encoding="utf-8"))["selections"]
         for D in [float(x) for x in plan["deadlines"]]:
@@ -63,6 +63,8 @@ def recompute(run):
                         a[c][1] += int(not bool(free[e]))
                         a[c][2] += cap
                         a[c][3] += PC * cap * float(mem[e]) / 1024.0 * EPOCH_S
+                        mk = (D, f, c, int(mem[e]))
+                        memc[mk] = memc.get(mk, 0) + 1
                     dec[f] = (P, mem)
                 for e in range(len(dec["PRISM"][1])):
                     tot += 1
@@ -70,7 +72,7 @@ def recompute(run):
                         diff += 1
             binds[(D, sd)] = dict(prism_param=" ".join(f"{v:g}" for v in p["PRISM"]), screen_param=" ".join(f"{v:g}" for v in p["PRISM+screen"]),
                                   same_setting=str(p["PRISM"] == p["PRISM+screen"]), epochs_with_different_decisions=diff, epochs=tot)
-    return acc, binds
+    return acc, binds, memc
 
 
 def num(a, b):
@@ -83,7 +85,7 @@ def num(a, b):
 
 
 def main(tables, prefix, run):
-    acc, binds = recompute(run)
+    acc, binds, memc = recompute(run)
     rd = lambda n: list(csv.DictReader(open(os.path.join(tables, f"{prefix}_{n}.csv"), encoding="utf-8")))  # noqa: E731
     bad, worst, n = 0, 0.0, 0
 
@@ -148,7 +150,15 @@ def main(tables, prefix, run):
         key = (float(r["deadline_s"]), int(r["seed"]))
         for col in ("prism_param", "screen_param", "same_setting", "epochs_with_different_decisions", "epochs"):
             cmp(("binds",) + key, col, r[col], binds[key][col], exact=True)
-    print(f"{n} numbers and settings compared with {prefix}_fallback_by_cause.csv, _fallback_by_trace.csv and _screen_binds.csv; "
+    seen = set()
+    for r in rd("memory_by_cause"):
+        key = (float(r["deadline_s"]), r["family"], r["cause"], int(r["memory_mb"]))
+        seen.add(key)
+        cmp(("memory",) + key, "epochs", r["epochs"], memc.get(key, "missing"), exact=True)
+    for key in set(memc) - seen:
+        bad += 1
+        print("MISSING in table", ("memory",) + key)
+    print(f"{n} numbers and settings compared with {prefix}_fallback_by_cause.csv, _fallback_by_trace.csv, _screen_binds.csv and _memory_by_cause.csv; "
           f"largest relative difference {worst:.2e}; {bad} above tolerance or missing")
     return 0 if bad == 0 else 1
 
