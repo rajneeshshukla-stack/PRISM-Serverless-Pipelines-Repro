@@ -85,7 +85,7 @@ def count(seed):
             s_off = np.asarray(fc["s"], float)
             worst, ratios = 0.0, []
             for k in range(n):
-                f = s_off[k] if s_off.ndim == 1 else s_off[k, :]
+                f = s_off if s_off.ndim == 0 else (s_off[k] if s_off.ndim == 1 else s_off[k, :])
                 rep = offset(cumulative_max(raw[k]), f)            # the published path: repair, offset, then order again
                 srt = offset(sorted(float(x) for x in raw[k]), f)  # the alternative: sort the four raw values first
                 a, b = level(cumulative_max(rep), 0.895), level(cumulative_max(srt), 0.895)
