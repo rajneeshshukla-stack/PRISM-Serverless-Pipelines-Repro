@@ -67,7 +67,8 @@ def startup_other_a(Mq, Pq):
 # configuration_dependence.py at f273add, applied to the verified tables); no result numbers here, so verify_regime_table.py derives the same cells
 BURSTS_A_OTHER = "no lead over the unsmoothed rules at any distance; smoothing changed no rule's violating windows distinguishably from zero"
 BURSTS_A_READING = ("No difference from the q0.9 rule in cost or violating windows was shown in any scenario, and under irregular bursts every method, PRISM "
-                    "included, missed the target: PRISM's lead over the q0.9 rule under bursts, and its premium over that rule, depend on the configuration.")
+                    "included, missed the target; the lead and the premium that PRISM showed against that rule under Configuration B were not shown "
+                    "under Configuration A.")                     # each configuration's result, no claim about their difference (audit of cycle 3, C3-03)
 
 
 def main(tables, out):
@@ -122,11 +123,12 @@ def main(tables, out):
     # 4. changing execution characteristics: stage correlation and one ingredient at a time
     C = T("R3-T15_paired.csv")
     c = C[C.comparator == "QuantProv-q90"]
-    add("Stage correlation rho 0-0.998", "changing execution characteristics", "R3-T15 (with R3-T08)", "development",
+    # the stage correlation has no symbol in the texts (rho(m) is the miss probability given a cold start; audit of cycle 3, C3-04)
+    add("Stage correlation 0-0.998", "changing execution characteristics", "R3-T15 (with R3-T08)", "development",
         "; ".join(f"{d:g} s: {rng(c[c.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "",
-        "1024 MB becomes infeasible at 14.5 s between rho = 0.2 and 0.3; costlier with more violating windows: " + worse(C, "rho", "rho = "),
-        "The correlation decides whether 1024 MB is feasible, not which method is cheaper: PRISM costs more than the q0.9 rule at every rho, and at rho = 0 "
-        "(14.5 s), where it kept 1024 MB and the rule moved to the cheaper 2048 MB, it was also not more compliant.")
+        "1024 MB becomes infeasible at 14.5 s between correlations of 0.2 and 0.3; costlier with more violating windows: " + worse(C, "rho", "correlation "),
+        "The correlation decides whether 1024 MB is feasible, not which method is cheaper: PRISM costs more than the q0.9 rule at every correlation, and "
+        "without correlation (14.5 s), where it kept 1024 MB and the rule moved to the cheaper 2048 MB, it was also not more compliant.")
     I = T("R3-T17_paired.csv")
     i = I[(I.comparator == "QuantProv-q90") & I.ingredient.str.startswith("A+")]
     add("One ingredient of Configuration B at a time", "changing execution characteristics", "R3-T17", "development",
