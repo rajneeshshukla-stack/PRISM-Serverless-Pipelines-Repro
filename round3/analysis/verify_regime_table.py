@@ -108,8 +108,8 @@ def expected(key, T):
     elif key == "R3-T12":
         Z = rd("R3-T12_tail_extrapolation_B.csv")
         for d in sorted(Z.deadline_s.unique()):
-            for t in sorted(Z.tail.unique()):
-                g = Z[(Z.deadline_s == d) & (Z.tail == t)]
+            for t in sorted(Z["tail"].unique()):
+                g = Z[(Z.deadline_s == d) & (Z["tail"] == t)]
                 out += [g.closed_loop_cost_change_pct.mean(), g.closed_loop_violating_change_points.mean()]
     elif key != "none":
         raise KeyError(key)
