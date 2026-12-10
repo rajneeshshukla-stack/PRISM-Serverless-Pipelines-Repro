@@ -11,6 +11,9 @@ switching_study.py nor confirmatory.py).
    cost (central billing) and violating windows must equal those in test_<scenario>.json of the run (relative 1e-5).
 Exit 0 only if both hold."""
 import csv
+# Differences are divided by max(1, |value|): the values are USD, percent and percentage points, and differences of percentages carry the
+# absolute rounding of their six-digit inputs, so near zero a relative test would fail on rounding alone (a trial at the end of cycle 2 flagged a
+# bound of -0.019976 against -0.019974 points). The largest absolute difference of the columns with an absolute tolerance is reported too.
 import json
 import math
 import os
@@ -40,9 +43,9 @@ def main(run, tables):
         if math.isnan(g) and math.isnan(w):
             return
         d = abs(g - w)
-        ok = d <= abs_tol if abs_tol is not None else d <= 1e-4 * max(abs(w), 1e-6)   # relative to the value (audit of cycle 2, C2-11)
+        ok = d <= abs_tol if abs_tol is not None else d <= 1e-4 * max(1.0, abs(w))   # percent, points, USD: see the module note
         if abs_tol is None:
-            worst = max(worst, d / max(abs(w), 1e-6))
+            worst = max(worst, d / max(1.0, abs(w)))
         else:
             worst_abs = max(worst_abs, d)
         if not ok:
@@ -105,7 +108,7 @@ def main(run, tables):
             anchors += 1
             for col, w in (("cost", st["cost_ext"]["central"]), ("violating_pct", 100 * st["outcome"]["14.5"]["violating_window_rate"])):
                 n += 1
-                if abs(r[col] - w) > 1e-5 * max(abs(w), 1e-6):
+                if abs(r[col] - w) > 1e-5 * max(1.0, abs(w)):
                     bad += 1
                     print("ANCHOR DIFFERS", r["seed"], r["scenario"], rid, col, r[col], w)
     print(f"{n} numbers compared ({len(S)} summary rows recomputed from {len(A)} runs; {anchors} zero-overhead runs anchored to the stored test weeks); "

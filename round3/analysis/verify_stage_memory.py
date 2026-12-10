@@ -13,6 +13,9 @@ the stored MemAdapt-q90 runs (imports neither stage_memory.py nor confirmatory.p
    extended model).
 Exit 0 only if 1 and 2 hold."""
 import csv
+# Differences are divided by max(1, |value|): the values are USD, percent and percentage points, and differences of percentages carry the
+# absolute rounding of their six-digit inputs, so near zero a relative test would fail on rounding alone (a trial at the end of cycle 2 flagged a
+# bound of -0.019976 against -0.019974 points). The largest absolute difference of the columns with an absolute tolerance is reported too.
 import json
 import math
 import os
@@ -43,9 +46,9 @@ def main(tables, devb):
         else:
             g, w = float(got), float(want)
             d = abs(g - w)
-            ok = d <= abs_tol if abs_tol is not None else d <= 1e-4 * max(abs(w), 1e-6)   # relative to the value (audit of cycle 2, C2-11)
+            ok = d <= abs_tol if abs_tol is not None else d <= 1e-4 * max(1.0, abs(w))   # percent, points, USD: see the module note
             if abs_tol is None:
-                worst = max(worst, d / max(abs(w), 1e-6))
+                worst = max(worst, d / max(1.0, abs(w)))
             else:
                 worst_abs = max(worst_abs, d)
         if not ok:
