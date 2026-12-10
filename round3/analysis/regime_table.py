@@ -58,8 +58,9 @@ def startup_other_a(Mq, Pq):
     cc = Pq[(Pq.base == "QuantProv-q90") & (Pq.comparator == "On demand, 1024 MB") & (Pq.deadline_s == 14.5)]
     vals = [float(r.cost_pct) for r in cc.itertuples() if r.startup_s <= lim
             and float(qq[qq.startup_s == r.startup_s].violating_pct.iloc[0]) <= 2.0]
-    return (f"on-demand at 1024 MB meets the target up to {lim:g} s (14.5 s); where both meet it, the q0.9 rule's partial provisioning costs {rng(vals)} "
-            f"relative to it (post hoc)")
+    one = f"{min(vals):+.1f}" == f"{max(vals):+.1f}"      # the range's ends agree to the decimal shown: one number, not "x% to x%"
+    return (f"on-demand at 1024 MB meets the target up to {lim:g} s (14.5 s); where both meet it, the q0.9 rule's partial provisioning costs "
+            + (f"{fmt(min(vals))} relative to it at each of these start-ups" if one else f"{rng(vals)} relative to it") + " (post hoc)")
 
 
 # Configuration A burst row (9A): written after the R3-T19A reading (04_results/logs/R3-T19A_reading.log: bursts_reading.py at cf02819 and

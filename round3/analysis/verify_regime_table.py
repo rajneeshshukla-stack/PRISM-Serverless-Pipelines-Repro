@@ -127,7 +127,7 @@ def expected(key, T):
                 break
             if one(Mq, method="QuantProv-q90", deadline_s=14.5, startup_s=s_).violating_pct <= 2.0:
                 vals.append(one(Pq, base="QuantProv-q90", comparator="On demand, 1024 MB", deadline_s=14.5, startup_s=s_).cost_pct)
-        out += lohi(vals)
+        out += lohi(vals) if round(min(vals), 1) != round(max(vals), 1) else [min(vals)]    # one number shown when the ends agree to 1 decimal
     elif key == "R3-T19A":
         U = rd("R3-T19A_b_bursts_paired.csv")
         q = U[(U.comparison == "PRISM vs QuantProv-q90") & (U.deadline_s == 14.5)]
