@@ -29,6 +29,7 @@ if __name__ == "__main__":
                 A.append(dict(workload=src, scenario=sc, deadline_s=d, method=n, traces=len(g), cost=c, cost_lo=cl, cost_hi=ch, violating_pct=v, viol_lo=vl, viol_hi=vh,
                               weeks_met=int(g.weeks_met.sum())))
             pairs = [(f"PRISM vs {n}", "PRISM", n) for n in names if n != "PRISM"] + [(f"{a} vs {b}", a, b) for a, b in TWINS if a in names and b in names]
+            pairs = list(dict.fromkeys(pairs))         # "PRISM vs PRISM, no smoothing" is in both lists; keep it once
             for lab2, a, b in pairs:
                 for d in sorted(P.deadline.unique()):
                     x, y = (P[(P.name == n) & (P.deadline == d)].set_index("seed").sort_index() for n in (a, b))
