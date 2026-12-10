@@ -69,14 +69,24 @@ add("S16; [R3-T26]", "Linux check of the held-out evaluation", ELC, SYN + ", 4 s
 add("new [R3-T17b]", "Tight deadlines; PRISM+screen where it differs from PRISM", ELC, SYN + ", 4 scenarios", "B", VALX, DEV5, "development", "what the feasibility screen changes")
 add("new [R3-T17c]", "Cold-started offset as a separate scenario", ELC, SYN + ", 4 scenarios", "B", VALX + "; offset cold-started", DEV5, "development", "the effect of the cold start under Configuration B")
 add("new [R3-T08, R3-T15]", "Stage correlation from 0 to 0.998", ELC + "; bounds offline", SYN + ", 4 scenarios", "B, correlation varied", "as above", DEV5, "development", "whether 1024 MB stays feasible as the correlation rises")
-add("new [R3-T16]", "Start-up time from 0.5 to 8 s", ELC, SYN + ", 4 scenarios", "B and A, start-up varied", "as above", DEV5, "development", "operating region of provisioned capacity")
+add("new [R3-T16]", "Start-up time from 0.5 to 8 s", ELC, SYN + ", 4 scenarios", "B, start-up varied (A planned for a later cycle, D-023)", "as above", DEV5, "development", "operating region of provisioned capacity")
 add("new [R3-T17]", "One ingredient of B at a time", ELC, SYN + ", 4 scenarios", "between A and B", "as above", DEV5, "development", "attribution of the differences between A and B")
-add("new [R3-T18]", "Recalibration on and off: frontiers", ELC, SYN + ", 4 scenarios", "A and B", "each variant tuned", DEV5, "development", "what recalibration contributes")
-add("new [R3-T19]", "Unseen bursts by distance; other days; irregular bursts", ELC, SYN + ", burst workloads", "A and B", "as above", DEV5, "development", "adaptation against retained capacity")
-add("new [R3-T21]", "Huawei Private 2023 arrivals in closed loop", ELC, "real arrivals (5 functions), simulated execution", "A and B", "as above", "5 traces", "exploratory", "arrival-pattern handling")
+add("new [R3-T18]", "Recalibration on and off: frontiers", ELC, SYN + ", 4 scenarios", "B (A planned for a later cycle, D-023)", "each variant tuned", DEV5, "development", "what recalibration contributes")
+add("new [R3-T19]", "Unseen bursts by distance; other days; irregular bursts", ELC, SYN + ", burst workloads", "B (A planned for a later cycle, D-023)", "as above", DEV5, "development", "adaptation against retained capacity")
+add("new [R3-T21]", "Huawei Private 2023 arrivals in closed loop", ELC, "real arrivals (5 functions), simulated execution", "B (A planned for a later cycle, D-023)", "as above", "5 traces", "post hoc", "arrival-pattern handling")
 add("new [R3-T09]", "One-parameter capacity family against the exact per-stage optimum", OFF, "sampled decision epochs", "B", "none", "about 240 epochs", "exploratory", "cost of the restricted search")
-add("new [R3-T13]", "Static memory per stage against one shared size", ELC, SYN + ", 4 scenarios", "B", "scale tuned", DEV5, "exploratory", "cost of sharing one size")
-add("new [R3-T14]", "Memory-switching overhead of 0 to 10 minutes", ELC, SYN + ", 4 scenarios", "A", "ε as selected and fixed", DEV5, "exploratory", "cost of memory switching for dynamic memory")
+add("new [R3-T13]", "Static memory per stage against one shared size", ELC, SYN + ", 4 scenarios", "B", "scale tuned", DEV5, "development", "cost of sharing one size")
+add("new [R3-T14]", "Memory-switching overhead of 0 to 10 minutes", ELC, SYN + ", 4 scenarios", "A", "ε as selected and fixed", DEV5, "development", "cost of memory switching for dynamic memory")
+add("new [R3-T11]", "Crossing of the four quantile forecasts", OFF, "forecasts of the development traces", "-", "none", DEV5, "development",
+    "how often the separately fitted quantiles cross and what the cumulative maximum changes")
+add("new [R3-T12]", "Tail above q0.99: stored decisions solved again, then the weeks rerun", OFF + "; " + ELC, SYN + ", 2 scenarios", "B", "PRISM's selected budgets", DEV5,
+    "development", "whether the extrapolated tail changes decisions or results")
+add("new VI-B; [R3-Ddev, R3-DdevA]", "Risk-model diagnostics on the development runs", ELC, SYN + ", 4 scenarios", "B and A", "PRISM's selected runs", DEV5, "development",
+    "whether the held-out diagnostics repeat on the development traces and under Configuration A")
+add("new [R3-T29]", "Floor of PRISM's cold-hit estimate at 0.001 instead of 0.1", ELC, SYN + ", 4 scenarios", "B", VALX, DEV5, "development",
+    "where PRISM's premium over the quantile rule comes from")
+add("S16; [R3-T25]", "Source of the Windows-Linux difference: two forecaster features and the trees they train", OFF, "forecaster inputs of the development traces", "-",
+    "none", DEV5, "development", "platform independence of the new evaluation")
 add("new [R3-T10]", "C1-C3 under the extended billing model", "post-processing of regenerated schedules", SYN, "A", "as Table III", "25 held-out traces (106-130)", "prespecified comparisons, historical reanalysis", "one cost model for A and B")
 
 if __name__ == "__main__":
