@@ -4,7 +4,8 @@
 For each level, trace and named family whose selection is flagged at_hard_limit, prints from selection.json:
   - the selected memory size and parameter, its validation cost and violating-window rate;
   - the validation costs of the last two parameters on the selected size (is the cost still falling at the edge?);
-  - whether any setting at a smaller size was compliant on validation;
+  - whether any setting at a smaller size was compliant on validation, and the cheapest such setting's cost (it must be dearer than the selection,
+    or the tuning rule did not pick the cheapest compliant setting);
   - the execution-only bound of the selected size (size_bounds: the cost of executions alone, a lower bound on any setting at that size) against
     the validation cost of the reference family's selection on the same trace (default PRISM). If the bound is higher, no setting of the flagged
     family at that size, however far its ladder were extended, could cost less than the reference family on validation.
@@ -41,11 +42,14 @@ def main(levels, families, ref, deadline):
                 falling = len(last) == 2 and last[1]["cost"] < last[0]["cost"]
                 smaller = [r for r in x["grid_rows"] if r["mem"] is not None and x["mem"] is not None and r["mem"] < x["mem"]]
                 smaller_ok = [r for r in smaller if r["viol"] <= target]
+                cheapest = min(smaller_ok, key=lambda r: r["cost"]) if smaller_ok else None
                 bound = x["size_bounds"].get(str(x["mem"]), {}).get("cost")
                 line = (f"trace {seed}: {x['family']} {x['param']:g}@{x['mem']} compliant {x['compliant']}, validation cost {x['val_cost']:.2f}, "
                         f"violating {100 * x['val_viol']:.2f}%; last two parameters on {x['mem']} MB: "
                         + ", ".join(f"{r['param']:g} -> {r['cost']:.2f}" for r in last)
-                        + f" (cost {'still falling' if falling else 'not falling'} at the edge); smaller sizes compliant: {len(smaller_ok)} of {len(smaller)} settings")
+                        + f" (cost {'still falling' if falling else 'not falling'} at the edge); smaller sizes compliant: {len(smaller_ok)} of {len(smaller)} settings"
+                        + (f", the cheapest {cheapest['param']:g}@{cheapest['mem']} at {cheapest['cost']:.2f} "
+                           f"({'dearer than' if cheapest['cost'] > x['val_cost'] else 'NOT DEARER THAN'} the selection)" if cheapest else ""))
                 if R is not None and bound is not None:
                     line += (f"; execution-only bound at {x['mem']} MB {bound:.2f} vs {ref}'s validation cost {R['val_cost']:.2f} "
                              f"({ref} {R['param']:g}{'@' + str(R['mem']) if R['mem'] else ''}): "
