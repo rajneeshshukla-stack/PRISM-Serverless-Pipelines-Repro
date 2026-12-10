@@ -75,8 +75,10 @@ add("new [R3-T18]", "Recalibration on and off: frontiers", ELC, SYN + ", 4 scena
 add("new [R3-T19]", "Unseen bursts by distance; other days; irregular bursts", ELC, SYN + ", burst workloads", "B (A planned for a later cycle, D-023)", "as above", DEV5, "development", "adaptation against retained capacity")
 add("new [R3-T21]", "Huawei Private 2023 arrivals in closed loop", ELC, "real arrivals (5 functions), simulated execution", "B (A planned for a later cycle, D-023)", "as above", "5 traces", "post hoc", "arrival-pattern handling")
 add("new [R3-T09]", "One-parameter capacity family against the exact per-stage optimum", OFF, "sampled decision epochs", "B", "none", "about 240 epochs", "exploratory", "cost of the restricted search")
-add("new [R3-T13]", "Static memory per stage against one shared size", ELC, SYN + ", 4 scenarios", "B", "scale tuned", DEV5, "development", "cost of sharing one size")
-add("new [R3-T14]", "Memory-switching overhead of 0 to 10 minutes", ELC, SYN + ", 4 scenarios", "A", "ε as selected and fixed", DEV5, "development", "cost of memory switching for dynamic memory")
+add("new [R3-T13]", "Static memory per stage against one shared size (the q0.9 rule with PRISM's smoothing; both deadlines; 81 assignments screened offline)", ELC,
+    SYN + ", 4 scenarios", "B", VALX + ", each arm's multiplier", DEV5, "development", "scope of RQ4: sharing one size did not raise cost")
+add("new [R3-T14]", "PRISM choosing memory hourly against holding one size, with modelled switching overheads of 0 to 10 minutes (14.5 s)", ELC, SYN + ", 4 scenarios",
+    "A", "ε as selected on validation, and 0.005, 0.01, 0.02", DEV5, "development", "third conclusion: adaptation within a run did not pay; modelled switching cost (S14)")
 add("new [R3-T11]", "Crossing of the four quantile forecasts", OFF, "forecasts of the development traces", "-", "none", DEV5, "development",
     "how often the separately fitted quantiles cross and what the cumulative maximum changes")
 add("new [R3-T12]", "Tail above q0.99: stored decisions solved again, then the weeks rerun", OFF + "; " + ELC, SYN + ", 2 scenarios", "B", "PRISM's selected budgets", DEV5,
