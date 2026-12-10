@@ -24,6 +24,15 @@ def shown(text):
     return out
 
 
+
+def costlier_less_compliant(D):
+    """Rows, in file order, where PRISM's cost interval against the q0.9 rule lies above 0 and its violating windows exceed the rule's by more than 0.5 points."""
+    out = []
+    for r in D.itertuples():
+        if r.comparator == "QuantProv-q90" and r.cost_lo > 0 and r.viol_points > 0.5:
+            out += [r.cost_pct, r.cost_lo, r.cost_hi, r.viol_points, r.viol_lo, r.viol_hi]
+    return out
+
 def expected(key, T):
     """Result numbers in display order, from this script's own selections."""
     rd = lambda n: pd.read_csv(os.path.join(T, n))  # noqa: E731
@@ -64,11 +73,13 @@ def expected(key, T):
         C = rd("R3-T15_paired.csv")
         for d in (14.5, 12.0):
             out += lohi(C[(C.comparator == "QuantProv-q90") & (C.deadline_s == d)].cost_pct.tolist())
+        out += costlier_less_compliant(C)
     elif key == "R3-T17":
         I = rd("R3-T17_paired.csv")
         I = I[(I.comparator == "QuantProv-q90") & I.ingredient.isin(["A+correlation", "A+scaling", "A+startup"])]
         for d in (14.5, 12.0):
             out += lohi(I[I.deadline_s == d].cost_pct.tolist())
+        out += costlier_less_compliant(I)
     elif key == "R3-T13":
         for r in rd("R3-T13c_stage_memory_summary.csv").itertuples():
             out += [r.cost_pct, r.cost_lo, r.cost_hi, r.points]
@@ -118,7 +129,7 @@ def expected(key, T):
 
 def main(table, T):
     R = pd.read_csv(table).fillna("")
-    bad, n = [], 0
+    bad, n, worst = [], 0, 0.0
     for r in R.itertuples():
         if r.evidence_class == "":
             bad.append(f"row {r.row}: no evidence class")
@@ -136,6 +147,8 @@ def main(table, T):
         for i, (g, w) in enumerate(zip(got, want)):
             n += 1
             dec = len(g.split(".")[1]) if "." in g else 0
+            ulp = abs(w - float(g)) * 10 ** dec            # the difference in units of the last decimal shown
+            worst = max(worst, ulp)
             if float(f"{w:.{dec}f}") != float(g):
                 bad.append(f"row {r.row}, result {i + 1}: shown {g}, derived {w:.{dec + 2}f}")
     for c in NAMED:
@@ -143,8 +156,8 @@ def main(table, T):
             bad.append(f"named condition missing: {c}")
     for b in bad[:40]:
         print("DIFFERENCE", b)
-    print(f"{n} numbers and settings compared with values derived again from the cited tables ({len(R)} rows; each must match to the decimals shown); "
-          f"largest relative difference 0.00e+00; {len(bad)} above tolerance or missing")
+    print(f"{n} numbers and settings compared with values derived again from the cited tables ({len(R)} rows; each must equal its derived value rounded to the "
+          f"decimals shown); largest difference {worst:.3f} of the last decimal shown (rounding allows 0.500); {len(bad)} above tolerance or missing")
     return 1 if bad else 0
 
 

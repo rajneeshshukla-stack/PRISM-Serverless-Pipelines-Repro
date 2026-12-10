@@ -25,6 +25,13 @@ def rng(xs, unit="%"):
     return f"{min(xs):+.1f}{unit} to {max(xs):+.1f}{unit}"
 
 
+def worse(D, key, label):
+    """Conditions in which PRISM was costlier than the q0.9 rule (interval above 0) and violated more than 0.5 points more windows (point estimate)."""
+    q = D[(D.comparator == "QuantProv-q90") & (D.cost_lo > 0) & (D.viol_points > 0.5)]
+    return "; ".join(f"{label}{getattr(x, key)} at {x.deadline_s:g} s: {fmt(x.cost_pct, x.cost_lo, x.cost_hi)}, {pts(x.viol_points)} [{x.viol_lo:+.2f}, {x.viol_hi:+.2f}]"
+                     for x in q.itertuples())
+
+
 def startup_other(Mq, Pq):
     """Post hoc (R3-T16q): the start-ups at which on-demand execution at 2048 MB meets the 2% target (every start-up up to that one), and the q0.9 rule's
     cost relative to it where both meet the target."""
@@ -81,13 +88,17 @@ def main(tables, out):
     C = T("R3-T15_paired.csv")
     c = C[C.comparator == "QuantProv-q90"]
     add("Stage correlation rho 0-0.998", "changing execution characteristics", "R3-T15 (with R3-T08)", "development",
-        "; ".join(f"{d:g} s: {rng(c[c.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "", "1024 MB becomes infeasible at 14.5 s between rho = 0.2 and 0.3",
-        "The correlation decides whether 1024 MB is feasible, not which method is cheaper: PRISM costs more than the q0.9 rule at every rho.")
+        "; ".join(f"{d:g} s: {rng(c[c.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "",
+        "1024 MB becomes infeasible at 14.5 s between rho = 0.2 and 0.3; costlier with more violating windows: " + worse(C, "rho", "rho = "),
+        "The correlation decides whether 1024 MB is feasible, not which method is cheaper: PRISM costs more than the q0.9 rule at every rho, and at rho = 0 "
+        "(14.5 s), where it kept 1024 MB and the rule moved to the cheaper 2048 MB, it was also not more compliant.")
     I = T("R3-T17_paired.csv")
     i = I[(I.comparator == "QuantProv-q90") & I.ingredient.str.startswith("A+")]
     add("One ingredient of Configuration B at a time", "changing execution characteristics", "R3-T17", "development",
-        "; ".join(f"{d:g} s: {rng(i[i.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "", "the stage correlation alone makes 1024 MB infeasible at 14.5 s",
-        "No ingredient makes PRISM cheaper than the q0.9 rule; the measured scaling alone gives its largest premium.")
+        "; ".join(f"{d:g} s: {rng(i[i.deadline_s == d].cost_pct)}" for d in (14.5, 12.0)), "",
+        "the stage correlation alone makes 1024 MB infeasible at 14.5 s; costlier with more violating windows: " + worse(I, "ingredient", ""),
+        "No ingredient makes PRISM cheaper than the q0.9 rule; with the measured scaling alone (14.5 s) PRISM kept 1024 MB, the rule moved to the cheaper "
+        "2048 MB, and PRISM was costlier and less compliant.")
     # 5. heterogeneous stage performance: per-stage memory (the quantile rule only)
     H = T("R3-T13c_stage_memory_summary.csv")
     if H is None:
@@ -113,10 +124,13 @@ def main(tables, out):
     # 7. nonlinear billing incentives: billing levels of the held-out evaluation
     L = T("R3-A_billing_sensitivity.csv")
     l1 = L[L.comparator == "QuantProv-q90"]
-    add("Billing model: published, lower, central and upper values", "nonlinear billing incentives", "R3-A_billing_sensitivity", "prespecified (secondary)",
+    add("Billing model: published, lower, central and upper values", "nonlinear billing incentives (only the bounds of the extended billing model)",
+        "R3-A_billing_sensitivity", "prespecified (secondary)",
         "; ".join(f"{x.deadline_s:g} s: {rng([x.cost_pct_lower, x.cost_pct_central, x.cost_pct_upper, x.cost_pct_base])}" for x in l1.itertuples()),
         "", f"decisions that change with the billing level: {int(L.billing_sensitive.sum())} of {len(L)}",
-        "No primary decision depends on the billing level.")
+        "No primary decision depends on the billing level; tiered or discounted prices were not tested (next row).")
+    add("Tiered or discounted prices (volume tiers, savings plans)", "nonlinear billing incentives", "none", "not tested", "", "", "",
+        "Not tested: every run bills at the published per-unit prices.")
     # 8. tight deadlines
     D = T("R3-T17b_paired.csv")
     dq = D[D.comparator == "MemAdapt-q90"]
