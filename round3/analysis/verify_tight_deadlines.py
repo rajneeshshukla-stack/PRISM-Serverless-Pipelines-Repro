@@ -40,7 +40,7 @@ def rid(f, p, D):
 def recompute(run):
     plan = json.load(open(os.path.join(run, "plan.json"), encoding="utf-8"))
     seeds = sorted(int(d) for d in os.listdir(run) if d.isdigit())
-    acc, binds, memc = {}, {}, {}
+    acc, binds, memc, warm = {}, {}, {}, {}
     for sd in seeds:
         sel = json.load(open(os.path.join(run, str(sd), "selection.json"), encoding="utf-8"))["selections"]
         for D in [float(x) for x in plan["deadlines"]]:
@@ -51,6 +51,10 @@ def recompute(run):
             diff = tot = 0
             for sc in plan["scenarios"]:
                 Z = np.load(os.path.join(run, str(sd), f"test_{sc}.npz"))
+                bounds = json.load(open(os.path.join(run, str(sd), f"test_{sc}.json"), encoding="utf-8"))["size_bounds"]
+                for size in bounds:
+                    v = bounds[size]["viol"]
+                    warm.setdefault((D, int(size)), []).append(float(v[[k for k in v if float(k) == D][0]]))
                 dec = {}
                 for f in FAMS:
                     k = rid(f, p[f][0], D)
@@ -72,7 +76,7 @@ def recompute(run):
                         diff += 1
             binds[(D, sd)] = dict(prism_param=" ".join(f"{v:g}" for v in p["PRISM"]), screen_param=" ".join(f"{v:g}" for v in p["PRISM+screen"]),
                                   same_setting=str(p["PRISM"] == p["PRISM+screen"]), epochs_with_different_decisions=diff, epochs=tot)
-    return acc, binds, memc
+    return acc, binds, memc, warm
 
 
 def num(a, b):
@@ -85,7 +89,7 @@ def num(a, b):
 
 
 def main(tables, prefix, run):
-    acc, binds, memc = recompute(run)
+    acc, binds, memc, warm = recompute(run)
     rd = lambda n: list(csv.DictReader(open(os.path.join(tables, f"{prefix}_{n}.csv"), encoding="utf-8")))  # noqa: E731
     bad, worst, n = 0, 0.0, 0
 
@@ -158,7 +162,20 @@ def main(tables, prefix, run):
     for key in set(memc) - seen:
         bad += 1
         print("MISSING in table", ("memory",) + key)
-    print(f"{n} numbers and settings compared with {prefix}_fallback_by_cause.csv, _fallback_by_trace.csv, _screen_binds.csv and _memory_by_cause.csv; "
+    seen = set()
+    for r in rd("warm_bounds"):
+        key = (float(r["deadline_s"]), int(r["memory_mb"]))
+        seen.add(key)
+        v = warm.get(key, [])
+        cmp(("warm",) + key, "weeks", r["weeks"], len(v), exact=True)
+        cmp(("warm",) + key, "weeks_above_target", r["weeks_above_target"], sum(x > 0.02 + 1e-12 for x in v), exact=True)
+        for col, want in (("mean_pct", 100 * sum(v) / len(v) if v else float("nan")), ("min_pct", 100 * min(v) if v else float("nan")),
+                          ("max_pct", 100 * max(v) if v else float("nan"))):
+            cmp(("warm",) + key, col, r[col], want)
+    for key in set(warm) - seen:
+        bad += 1
+        print("MISSING in table", ("warm",) + key)
+    print(f"{n} numbers and settings compared with {prefix}_fallback_by_cause.csv, _fallback_by_trace.csv, _screen_binds.csv, _memory_by_cause.csv and _warm_bounds.csv; "
           f"largest relative difference {worst:.2e}; {bad} above tolerance or missing")
     return 0 if bad == 0 else 1
 

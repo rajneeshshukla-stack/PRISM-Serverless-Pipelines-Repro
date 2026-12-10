@@ -14,7 +14,9 @@ Development evidence: the trace is the unit, 95% t intervals over traces, no dec
 Writes <prefix>_fallback_by_cause.csv (deadline x family), <prefix>_fallback_by_trace.csv (deadline x family x trace),
 <prefix>_screen_binds.csv (deadline x trace: the selected settings of both variants and the epochs whose decisions differ) and
 <prefix>_memory_by_cause.csv (deadline x family x cause x memory size: epochs; added after the first run on the tight-deadline
-plan, to show which size each variant chose in each kind of epoch)."""
+plan, to show which size each variant chose in each kind of epoch) and <prefix>_warm_bounds.csv (deadline x memory size: the share
+of a test week's windows that violate the target with every record warm, as the driver records it in test_<scenario>.json, over all
+test weeks; also added afterwards, to say whether a deadline can be met at any size)."""
 import json
 import os
 import sys
@@ -44,7 +46,7 @@ def tci(x):
 def collect(run):
     plan = json.load(open(os.path.join(run, "plan.json"), encoding="utf-8"))
     seeds = sorted((d for d in os.listdir(run) if d.isdigit()), key=int)
-    rows, binds, check, mems = [], [], 0.0, {}
+    rows, binds, check, mems, warm = [], [], 0.0, {}, []
     for sd in seeds:
         sel = json.load(open(os.path.join(run, sd, "selection.json"), encoding="utf-8"))["selections"]
         for D in map(float, plan["deadlines"]):
@@ -53,6 +55,8 @@ def collect(run):
             for sc in plan["scenarios"]:
                 J = json.load(open(os.path.join(run, sd, f"test_{sc}.json"), encoding="utf-8"))
                 Z = np.load(os.path.join(run, sd, f"test_{sc}.npz"))
+                for size, b in J["size_bounds"].items():         # with every record warm, per deadline (driver's record)
+                    warm.append(dict(deadline_s=D, memory_mb=int(size), seed=int(sd), scenario=sc, viol=float(b["viol"][f"{D:g}"])))
                 keep = {}
                 for f in FAMS:
                     r = [x for x in J["runs"] if f"selected|{f}|{D:g}" in x["roles"]]
@@ -82,7 +86,10 @@ def collect(run):
                               screen_param=" ".join(f"{p:g}" for p in par["PRISM+screen"]), same_setting=par["PRISM"] == par["PRISM+screen"],
                               epochs_with_different_decisions=differ, epochs=total))
     M = pd.DataFrame([dict(deadline_s=k[0], family=k[1], cause=k[2], memory_mb=k[3], epochs=v) for k, v in sorted(mems.items())])
-    return plan, pd.DataFrame(rows), pd.DataFrame(binds), check, M
+    Wb = pd.DataFrame(warm).groupby(["deadline_s", "memory_mb"]).viol.agg(
+        weeks="size", mean_pct=lambda v: 100 * v.mean(), min_pct=lambda v: 100 * v.min(), max_pct=lambda v: 100 * v.max(),
+        weeks_above_target=lambda v: int((v > 0.02 + 1e-12).sum())).reset_index()
+    return plan, pd.DataFrame(rows), pd.DataFrame(binds), check, M, Wb
 
 
 def summarise(E, B):
@@ -121,17 +128,19 @@ def summarise(E, B):
 
 
 def main(run, out, prefix):
-    plan, E, B, check, M = collect(run)
+    plan, E, B, check, M, Wb = collect(run)
     S, tr = summarise(E, B)
     S.to_csv(os.path.join(out, f"{prefix}_fallback_by_cause.csv"), index=False, lineterminator="\n", float_format="%.6g")
     tr.to_csv(os.path.join(out, f"{prefix}_fallback_by_trace.csv"), index=False, lineterminator="\n", float_format="%.6g")
     B.to_csv(os.path.join(out, f"{prefix}_screen_binds.csv"), index=False, lineterminator="\n", float_format="%.6g")
     M.to_csv(os.path.join(out, f"{prefix}_memory_by_cause.csv"), index=False, lineterminator="\n", float_format="%.6g")
+    Wb.to_csv(os.path.join(out, f"{prefix}_warm_bounds.csv"), index=False, lineterminator="\n", float_format="%.6g")
     pd.set_option("display.width", 250, "display.max_columns", 40)
     print(S[["deadline_s", "family", "traces", "epochs", "feasible_pct", "latency_pct", "latency_lo", "latency_hi", "concurrency_pct", "latency_epochs", "latency_escalated",
              "concurrency_epochs", "concurrency_escalated", "mean_P_feasible", "mean_P_latency", "mean_P_concurrency", "charge_latency_pct"]].round(3).to_string(index=False))
     print(B.to_string(index=False))
     print(M.to_string(index=False))
+    print(Wb.to_string(index=False))
     print(f"largest difference between these cause shares and the driver's recorded shares: {check:.3g}")
     return 0 if check < 1e-9 else 1
 
