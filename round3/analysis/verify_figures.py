@@ -9,7 +9,8 @@ sweep_figures.py; it reads only the tables and the figure CSVs.
   R3-F3  reliability bins <- R3-D_reliability (every bin except one spanning the whole range)
   R3-F4  stage-correlation sweep <- R3-T15_means (kind 'selected', the methods drawn)
   R3-F5  start-up sweep <- R3-T16_means (kind 'selected' and 'reference', the methods drawn)
-Figure CSVs keep six significant digits, so numbers must agree within a relative 1e-5 (of max(1, |value|)).
+Figure CSVs keep six significant digits, so numbers must agree within a relative 1e-5 of the value itself (floor 1e-6 for values near zero;
+R3-F3 holds probabilities, for which a tolerance relative to max(1, |value|), used until the end of cycle 2, is an absolute one).
   python verify_figures.py <figures dir> <tables dir>"""
 import os
 import sys
@@ -37,7 +38,7 @@ def main(F, T):
             if str(got) != str(want):
                 bad.append(f"{where}: {got!r} against {want!r}")
             return
-        d = abs(float(got) - float(want)) / max(1.0, abs(float(want)))
+        d = abs(float(got) - float(want)) / max(abs(float(want)), 1e-6)   # relative; the floor only for values near zero
         stats["worst"] = max(stats["worst"], d)
         if d > TOL:
             bad.append(f"{where}: relative difference {d:.2e}")

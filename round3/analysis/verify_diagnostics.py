@@ -8,7 +8,9 @@ Poisson-binomial counts of cold stages, the window causes and the trace-resample
 model inputs, not recomputed: the configuration of the plan (driver.plan_cfg), the stage means per memory size (latency.stage_means), the warm and
 cold miss probabilities per size (latency.miss_table) and the forecast quantile function (forecast.quantile_function).
   python verify_diagnostics.py <run dir> <tables dir> [--prefix=R3-D] [--forecasts=<dir>]
-Compares every number of the eleven <prefix>_*.csv tables; they carry six significant digits, so agreement means a relative difference below 1e-5."""
+Compares every number of the eleven <prefix>_*.csv tables; they carry six significant digits, so agreement means a relative difference below 1e-5,
+relative to the value itself (floor 1e-6 for values near zero). Until the end of cycle 2 the difference was divided by max(1, |value|), which is an
+absolute tolerance for the many values below 1 here (probabilities); its self-test missed a change of 0.1% to a value of 0.0015."""
 import csv
 import json
 import os
@@ -311,7 +313,7 @@ if __name__ == "__main__":
             for f, v in vals.items():
                 if r.get(f, "") == "" and (v is None or (isinstance(v, float) and np.isnan(v))):
                     continue
-                e = abs(float(r[f]) - float(v)) / max(1.0, abs(float(v)))
+                e = abs(float(r[f]) - float(v)) / max(abs(float(v)), 1e-6)   # relative; the floor only for values near zero (most values here are probabilities)
                 tw, tn = max(tw, e), tn + 1
                 if e > 1e-5:
                     bad += 1
