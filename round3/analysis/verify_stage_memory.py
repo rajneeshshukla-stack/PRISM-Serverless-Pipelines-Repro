@@ -9,7 +9,7 @@ the stored MemAdapt-q90 runs (imports neither stage_memory.py nor confirmatory.p
 2. The arms' sizes follow the stated rule in R3-T13a: shared = the smallest size held by all four stages whose warm miss probability is at most
    0.5% at that deadline; per stage = among assignments with at most 0.5%, the lowest GB-s per record (ties by warm miss probability).
 3. Reported, not required: where the shared arm's tuned scale equals dev_B's MemAdapt-q90 selection (same rule, same size), the share of test weeks
-   whose violating windows are identical and the largest relative cost difference (the stage study bills with its own implementation of the
+   whose violating windows agree (relative 1e-5, the table's six significant digits) and the largest relative cost difference (the stage study bills with its own implementation of the
    extended model).
 Exit 0 only if 1 and 2 hold."""
 import csv
@@ -91,10 +91,11 @@ def main(tables, devb):
         J = json.load(open(os.path.join(devb, sd, f"test_{r['scenario']}.json"), encoding="utf-8"))
         st = next(x for x in J["runs"] if f"selected|MemAdapt-q90|{D:g}" in x["roles"])
         total += 1
-        same += abs(float(r["violating_pct"]) - 100 * st["outcome"][f"{D:g}"]["violating_window_rate"]) < 1e-6
+        w = 100 * st["outcome"][f"{D:g}"]["violating_window_rate"]
+        same += abs(float(r["violating_pct"]) - w) <= 1e-5 * max(1.0, abs(w))   # R3-T13b keeps six significant digits
         worst_cost = max(worst_cost, abs(float(r["cost"]) / st["cost_ext"]["central"] - 1))
     print(f"{n} numbers and settings compared with R3-T13c and the rule of R3-T13a; largest relative difference {worst:.2e}; {bad} above tolerance or missing")
-    print(f"shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: {same} of {total} test weeks with identical violating windows; "
+    print(f"shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: {same} of {total} test weeks with the same violating windows; "
           f"largest relative cost difference {worst_cost:.2e} (reported, not required)")
     return 0 if bad == 0 else 1
 
