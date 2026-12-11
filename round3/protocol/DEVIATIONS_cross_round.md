@@ -46,3 +46,8 @@ Recorded on the local branch round3-cross-round-regression. PROTOCOL_v3, its fre
   completed weeks untouched. The simulation is deterministic, so the resumed weeks are those an uninterrupted run would have written.
 - **Checks.** SHA-256 of every output file before the resumption (runs/SHA256SUMS_dev_B_untruncated_before_resume.txt) compared after it: every
   earlier file must be unchanged; completeness (5 traces x 4 test weeks) and an empty failures.json are required before the tables are computed.
+- **Correction (independent audit, pass 2, XA-19).** The two checkpoint folders (104/partial_test_new_spike, 105/partial_test_stationary) held no file
+  at the interruption: the checkpoint record (runs/partial_checkpoints_before_resume.txt) is the SHA-256 of empty input, because the listing found no
+  file. Both weeks had started seconds before the host ended (08:09:25-29Z) and none of their runs had completed, so the resumed driver computed both
+  weeks in full; it reused only the three completed test weeks of trace 104 (whole-week files, byte-unchanged). The statement above that the
+  checkpoints "held the runs completed within the unfinished weeks" is therefore corrected: they held none.
