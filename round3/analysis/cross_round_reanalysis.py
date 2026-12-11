@@ -186,7 +186,7 @@ def ra3(root, out):
             v = np.array([val[e][s] for s in seeds])
             n = len(v)
             half = float(stats.t.ppf(0.975, n - 1) * v.std(ddof=1) * math.sqrt(1 + 1 / n))
-            lo, hi = max(0.0, float(v.mean()) - half), float(v.mean()) + half
+            lo, hi = max(0.0, float(v.mean()) - half), min(1.0, float(v.mean()) + half)    # a rate lies in [0, 1] (upper cap: audit XA-03)
             tw = np.array([w for s in seeds for w in test[e][s]])
             inside = float(np.mean((tw >= lo - 1e-12) & (tw <= hi + 1e-12)))
             if hi <= TARGET + 1e-12:
@@ -196,14 +196,19 @@ def ra3(root, out):
                              test_inside_pi_pct=100 * inside, test_weeks_above_target=int(np.sum(tw > TARGET + 1e-12)),
                              test_weeks_below_pi=int(np.sum(tw < lo - 1e-12)), test_weeks_above_pi=int(np.sum(tw > hi + 1e-12)),  # post hoc split
                              upper_bound_within_target=hi <= TARGET + 1e-12))
-        # transfer at the selected eps
+        # transfer at the selected eps: every trace's validation-selected run (role selected|PRISM|D), its test weeks' violating-window rates from
+        # the per-window arrays. (The first version took the frontier-role runs, which exist only for eps on the frontier grid, and so dropped the
+        # three traces selected at 0.1 at 12 s: independent audit, pass 1, XA-03.)
         n_ok, n_bad, n_tr = 0, 0, 0
         for s, e in chosen.items():
-            if val.get(e, {}).get(s) is not None and val[e][s] <= TARGET + 1e-12 and s in test.get(e, {}):
-                n_tr += 1
-                for w in test[e][s]:
-                    n_ok += 1
-                    n_bad += w > TARGET + 1e-12
+            if val.get(e, {}).get(s) is None or val[e][s] > TARGET + 1e-12:
+                continue
+            n_tr += 1
+            for sc, J, Z in weeks(path, s):
+                r = selected(J, "PRISM", D)
+                w = float(np.mean(Z[r["run"] + f"|att_{D:g}"].astype(float) < THR - 1e-12))
+                n_ok += 1
+                n_bad += w > TARGET + 1e-12
         sel_rows.append(dict(deadline_s=D, traces_selected_compliant_on_validation=n_tr, test_weeks=n_ok, test_weeks_above_target=n_bad,
                              share_above_pct=100 * n_bad / n_ok if n_ok else float("nan"), largest_eps_upper_bound_within_target=best,
                              selected_eps=" ".join(f"{k}:{v}" for k, v in sorted(dict((str(e), sum(1 for x in chosen.values() if x == e)) for e in set(chosen.values())).items()))))

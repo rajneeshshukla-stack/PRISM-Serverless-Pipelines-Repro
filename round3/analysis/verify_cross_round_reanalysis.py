@@ -204,7 +204,7 @@ def main(root, tables):
             m = sum(v) / n
             sd = math.sqrt(sum((x - m) ** 2 for x in v) / (n - 1))
             h = T.ppf(0.975, n - 1) * sd * math.sqrt(1 + 1 / n)
-            lo, hi = max(0.0, m - h), m + h
+            lo, hi = max(0.0, m - h), min(1.0, m + h)
             tw = [w for s in ss for w in test[e][s]]
             ins = sum(1 for w in tw if lo - 1e-12 <= w <= hi + 1e-12) / len(tw)
             if hi <= 0.02 + 1e-12:
@@ -215,12 +215,14 @@ def main(root, tables):
                                             test_weeks_below_pi=str(sum(1 for w in tw if w < lo - 1e-12)),
                                             test_weeks_above_pi=str(sum(1 for w in tw if w > hi + 1e-12)),
                                             upper_bound_within_target=str(hi <= 0.02 + 1e-12))
-        n_w = n_b = n_t = 0
+        n_w = n_b = n_t = 0                                  # every trace's selected run, from the test JSON outcome (the producer uses the NPZ windows)
         for s, e in chosen.items():
-            if s in val.get(e, {}) and val[e][s] <= 0.02 + 1e-12 and s in test.get(e, {}):
+            if s in val.get(e, {}) and val[e][s] <= 0.02 + 1e-12:
                 n_t += 1
-                n_w += len(test[e][s])
-                n_b += sum(1 for w in test[e][s] if w > 0.02 + 1e-12)
+                for f in test_files(run, s):
+                    w = sel(json.load(open(f, encoding="utf-8")), "PRISM", D)["outcome"][f"{D:g}"]["violating_window_rate"]
+                    n_w += 1
+                    n_b += w > 0.02 + 1e-12
         e3s[(f"{D:g}",)] = dict(traces_selected_compliant_on_validation=str(n_t), test_weeks=str(n_w), test_weeks_above_target=str(n_b),
                                 share_above_pct=100 * n_b / n_w if n_w else float("nan"),
                                 largest_eps_upper_bound_within_target=(f"{best:g}" if best is not None else None))
