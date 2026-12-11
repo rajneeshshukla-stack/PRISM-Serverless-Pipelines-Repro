@@ -212,6 +212,8 @@ def main(root, tables):
             e3[(f"{D:g}", f"{e:g}")] = dict(traces=str(n), validation_mean_pct=100 * m, validation_sd_pct=100 * sd, pi_lo_pct=100 * lo, pi_hi_pct=100 * hi,
                                             test_weeks=str(len(tw)), test_mean_pct=100 * sum(tw) / len(tw), test_inside_pi_pct=100 * ins,
                                             test_weeks_above_target=str(sum(1 for w in tw if w > 0.02 + 1e-12)),
+                                            test_weeks_below_pi=str(sum(1 for w in tw if w < lo - 1e-12)),
+                                            test_weeks_above_pi=str(sum(1 for w in tw if w > hi + 1e-12)),
                                             upper_bound_within_target=str(hi <= 0.02 + 1e-12))
         n_w = n_b = n_t = 0
         for s, e in chosen.items():

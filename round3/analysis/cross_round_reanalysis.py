@@ -194,6 +194,7 @@ def ra3(root, out):
             rows.append(dict(deadline_s=D, eps=e, traces=n, validation_mean_pct=100 * v.mean(), validation_sd_pct=100 * v.std(ddof=1),
                              pi_lo_pct=100 * lo, pi_hi_pct=100 * hi, test_weeks=len(tw), test_mean_pct=100 * tw.mean(),
                              test_inside_pi_pct=100 * inside, test_weeks_above_target=int(np.sum(tw > TARGET + 1e-12)),
+                             test_weeks_below_pi=int(np.sum(tw < lo - 1e-12)), test_weeks_above_pi=int(np.sum(tw > hi + 1e-12)),  # post hoc split
                              upper_bound_within_target=hi <= TARGET + 1e-12))
         # transfer at the selected eps
         n_ok, n_bad, n_tr = 0, 0, 0
