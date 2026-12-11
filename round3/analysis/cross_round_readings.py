@@ -7,8 +7,11 @@ verify_cross_level.py (with their self-test) before this script is run.
 Rule (1) of the start-up reading (comparable compliance) is classify() of startup_reading.py, imported unchanged: PRISM minus family <= +0.5 points
 of violating windows (mean over traces). For (T2) the compliance class has three values: 'PRISM more' if PRISM minus family > +0.5 points,
 'PRISM fewer' if < -0.5 points, 'comparable' otherwise; the cost class is 'below 0' / 'above 0' / 'includes 0' by the 95% interval.
-  python cross_round_readings.py <tables dir>      (reads R3X-T01_{means,paired,cross_level}.csv and R3X-T02_{...}.csv; writes
-                                                    R3X-T01r_regime_rows.csv and R3X-T01_T02_readings.md)"""
+Addendum 1 (reading_rules_cross_round_addendum_1.md, committed with this change, before any table): (L6') the value region per deadline, as rule (3)
+of the R3-T16 reading (the both-deadline region is printed as a description); (L9) the conformal offset by lag from R3X-T01o_offset_by_lag.csv;
+(L10) memory by lag from the means table; (L11) no matched-compliance cost (no frontier in the development plans).
+  python cross_round_readings.py <tables dir>      (reads R3X-T01_{means,paired,cross_level}.csv, R3X-T01o_offset_by_lag.csv and R3X-T02_{...}.csv;
+                                                    writes R3X-T01r_regime_rows.csv and R3X-T01_T02_readings.md)"""
 import csv
 import os
 import sys
@@ -90,16 +93,46 @@ def lag(t, out):
     for r in own:
         o.append(f"   {r[f]} min, {float(r['deadline_s']):g} s: {fmt(float(r['cost_change_pct']), float(r['cost_lo']), float(r['cost_hi']))}, "
                  f"{pts(float(r['viol_change_points']))} [{float(r['viol_lo']):+.2f}, {float(r['viol_hi']):+.2f}]; weeks meeting the target {r['weeks_met']} (2 min: {r['weeks_met_base']}) of {r['weeks']}")
-    # (L6)
-    region = []
-    for lv in levels:
-        if all((r := pair(P, f, lv, D, fam)) is not None and float(r["cost_hi"]) < 0 and float(r["viol_points"]) <= MARGIN for fam in TUNED for D in D2):
-            region.append(lv)
-    o.append("(L6) value region (cheaper than each tuned family at comparable compliance, both deadlines): " + (", ".join(f"{x} min" for x in region) if region else "none")
-             + ("; ER-608's conclusion changes" if region else "; ER-608's conclusion does not change"))
+    # (L6') per deadline, as rule (3) of the R3-T16 reading; the both-deadline region only as a description
+    def adds(lv, D):
+        return all((r := pair(P, f, lv, D, fam)) is not None and float(r["cost_hi"]) < 0 and float(r["viol_points"]) <= MARGIN for fam in TUNED)
+    reg_d = {D: [lv for lv in levels if adds(lv, D)] for D in D2}
+    for D in D2:
+        o.append(f"(L6') value region at {D:g} s (cheaper than each tuned family at comparable compliance): "
+                 + (", ".join(f"{x} min" for x in reg_d[D]) if reg_d[D] else "none"))
+    both = [lv for lv in levels if all(adds(lv, D) for D in D2)]
+    o.append("(L6') at both deadlines together (description only): " + (", ".join(f"{x} min" for x in both) if both else "none")
+             + ("; ER-608's conclusion changes" if any(reg_d.values()) else "; ER-608's conclusion does not change"))
     for lv in levels:
         for D in D2:
             o.append(f"   {lv} min, {D:g} s: " + "; ".join(f"{fam}: {classify(pair(P, f, lv, D, fam), MARGIN)[1]}" for fam in TUNED if pair(P, f, lv, D, fam)))
+    # (L9) conformal offset by lag (addendum 1)
+    ofp = os.path.join(t, "R3X-T01o_offset_by_lag.csv")
+    if os.path.exists(ofp):
+        O = rows(ofp)
+        last = [r for r in O if r.get("diff_from_base")]
+        r10 = max(last, key=lambda r: float(r["level"])) if last else None
+        cls = ("more conservative at longer lags" if r10 and float(r10["diff_lo"]) > 0 else "less conservative at longer lags" if r10 and float(r10["diff_hi"]) < 0
+               else "no change shown")
+        o.append(f"(L9) conformal offset of the test weeks by lag: {cls}")
+        for r in O:
+            o.append(f"   {r['level']} min: {float(r['offset_mean']):.3f} [{float(r['offset_lo']):.3f}, {float(r['offset_hi']):.3f}]"
+                     + (f"; difference from 2 min {float(r['diff_from_base']):+.3f} [{float(r['diff_lo']):+.3f}, {float(r['diff_hi']):+.3f}]" if r.get("diff_from_base") else ""))
+    else:
+        o.append("(L9) R3X-T01o_offset_by_lag.csv missing")
+    # (L10) memory by lag (addendum 1)
+    for D in D2:
+        p0 = mean(M, f, levels[0], D, "PRISM")
+        for lv in levels:
+            pr, ma, qp = mean(M, f, lv, D, "PRISM"), mean(M, f, lv, D, "MemAdapt-q90"), mean(M, f, lv, D, "QuantProv-q90")
+            same = (pr and p0 and abs(float(pr["memory_2048_or_more_pct"]) - float(p0["memory_2048_or_more_pct"])) <= 1.0
+                    and all(mean(M, f, lv, D, fam) and mean(M, f, levels[0], D, fam)
+                            and [x.split("@")[-1] for x in mean(M, f, lv, D, fam)["selected"].split()] == [x.split("@")[-1] for x in mean(M, f, levels[0], D, fam)["selected"].split()]
+                            for fam in ("MemAdapt-q90", "QuantProv-q90")))
+            o.append(f"(L10) {D:g} s, {lv} min: PRISM at 2048 MB or more in {float(pr['memory_2048_or_more_pct']):.2f}% of epochs; MemAdapt-q90 selected "
+                     f"{ma['selected'] if ma else '-'}; QuantProv-q90 selected {qp['selected'] if qp else '-'}" + ("" if lv == levels[0] else
+                     ("  -> RQ4 unchanged" if same else "  -> changed")))
+    o.append("(L11) cost at matched compliance by lag: not computable (the development plans run no frontier); the selected-setting comparisons above stand in")
     # (L8) regime rows, as the R3-T27b rows
     reg = []
     for lv in levels:

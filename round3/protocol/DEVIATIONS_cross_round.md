@@ -17,3 +17,20 @@ Recorded on the local branch round3-cross-round-regression. PROTOCOL_v3, its fre
   byte-identical to d907af0's (SHA-256 28b0cca7f42c135d…, 39723301d966c028…, 44ccdcb2ace4d3be…, as listed in the reading rules and recorded by
   the runs at their start). After the correction `freeze.py verify` reports only `confirmatory.py` (D-1), as on the research branch.
 - **Found by** the implementing agent while preparing the protocol-integrity gate (Phase M), before the readings of the sweeps.
+
+## X-2. Rule L6 evaluated over both deadlines at once; two Round-1 requests not covered by L1-L8 (found by the independent audit, pass 1, XA-04 and XA-08; corrected before any sweep table existed)
+
+- **What happened.** The mechanical readings (0abdf20) put a lag in L6's value region only if PRISM added value at both deadlines, whereas rule (3)
+  of the R3-T16 reading, to which L6 refers, is evaluated per deadline. Rules L1-L8 did not cover Round-1 R1.3(b) [reviewer text removed] or the RQ3 and RQ4 parts of R5.M2, which the phase says E1 answers.
+- **Correction.** `reading_rules_cross_round_addendum_1.md` (L6' per deadline; L9 offset by lag; L10 memory by lag; L11 matched-compliance cost not
+  computable from development plans), `offset_by_lag.py` with an independent `verify_offset_by_lag.py`, and the readings script updated, all
+  committed before any R3X-T01 or R3X-T02 table was computed. 0abdf20 itself was committed when 19 of the 20 dev_B_lag_05 test weeks existed;
+  their outcome values had not been read (the run logs report run counts and durations only).
+
+## X-3. One statement of the reading rules is inaccurate for RA-5 (found by the independent audit, pass 1, XA-10)
+
+- The rules say the values of RA-1 to RA-5 "were not known when these rules were written". RA-5's Configuration B shares were known in cycle 4
+  (R3-D2_prism_frontier_summary.csv: budget binding 0.00124% and smoothing 57.35% at 14.5 s; ER-605 "0.02% of held-out epochs"), and the development
+  value of the cold-hit estimate (0.133, at the floor 59.6%) was in note R2-Maj-25_cold_hit_floor.md. RA-5 under Configuration B therefore recomputes
+  known values independently (from the NPZ arrays); RA-1's held-out values and RA-5's Configuration A values were new. The text rules of RA-1 and
+  RA-5 do not depend on the values, so no reading changes.
