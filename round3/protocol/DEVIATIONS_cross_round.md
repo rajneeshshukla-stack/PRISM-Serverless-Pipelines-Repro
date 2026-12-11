@@ -34,3 +34,15 @@ Recorded on the local branch round3-cross-round-regression. PROTOCOL_v3, its fre
   value of the cold-hit estimate (0.133, at the floor 59.6%) was in note R2-Maj-25_cold_hit_floor.md. RA-5 under Configuration B therefore recomputes
   known values independently (from the NPZ arrays); RA-1's held-out values and RA-5's Configuration A values were new. The text rules of RA-1 and
   RA-5 do not depend on the values, so no reading changes.
+
+## X-4. The untruncated sweep was interrupted by the host and resumed (2026-12-11; recorded before any of its outputs was read)
+
+- **What happened.** The session that ran the sweeps ended at about 08:09:35Z, while dev_B_untruncated was in its test stage; the supervisor and
+  the driver stopped with it (no Python process remained). At that point traces 101-103 had all four test weeks, trace 104 three, trace 105 none;
+  validation, selections and the selection lock existed for all five traces. The driver had written no failure; its per-run checkpoints
+  (104/partial_test_new_spike, 105/partial_test_stationary) held the runs completed within the unfinished weeks.
+- **Resumption.** The same plan file (SHA-256 44ccdcb2…), the same frozen runner (r3_runner at 460e662, clean), the same output folder and the same
+  guard (supervise.py, 2 workers) — the driver's own resume path, which reuses a checkpointed run only if plan and code hashes match and leaves
+  completed weeks untouched. The simulation is deterministic, so the resumed weeks are those an uninterrupted run would have written.
+- **Checks.** SHA-256 of every output file before the resumption (runs/SHA256SUMS_dev_B_untruncated_before_resume.txt) compared after it: every
+  earlier file must be unchanged; completeness (5 traces x 4 test weeks) and an empty failures.json are required before the tables are computed.
