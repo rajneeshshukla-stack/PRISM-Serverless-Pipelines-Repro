@@ -1,0 +1,55 @@
+# 2026-12-10T02:29:25Z recalibration_study.py sweeps/dev_B_recalibration 04_results/tables R3-T18 (C2; R2-Maj-09): PRISM and PRISM without recalibration (use_conformal False), each tuned by the same rule, with test frontiers over eps 0.001-0.08 at 14.5 and 12 s; Configuration B; repository at 56fd2f0 (clean: 0 changes); development traces 101-105; development (exploratory) evidence; reading rule CYCLE_LOG.md 01:27Z
+                variant  deadline   eps  traces     cost    viol  viol_sd
+                  PRISM      12.0 0.001       5 3206.067   0.097    0.122
+                  PRISM      12.0 0.002       5 2535.167   0.171    0.157
+                  PRISM      12.0 0.003       5 2368.194   0.223    0.132
+                  PRISM      12.0 0.005       5 2189.876   0.268    0.122
+                  PRISM      12.0 0.010       5 1970.827   0.387    0.168
+                  PRISM      12.0 0.020       5 1768.771   0.573    0.286
+                  PRISM      12.0 0.030       5 1638.713   0.945    0.260
+                  PRISM      12.0 0.050       5 1434.539   1.815    0.189
+                  PRISM      12.0 0.080       5 1392.905   2.001    0.150
+                  PRISM      14.5 0.001       5 2179.119   0.074    0.095
+                  PRISM      14.5 0.002       5 1980.183   0.074    0.105
+                  PRISM      14.5 0.003       5 1862.767   0.097    0.101
+                  PRISM      14.5 0.005       5 1721.209   0.126    0.090
+                  PRISM      14.5 0.010       5 1458.382   0.350    0.122
+                  PRISM      14.5 0.020       5 1392.857   0.432    0.143
+                  PRISM      14.5 0.030       5 1392.856   0.432    0.143
+                  PRISM      14.5 0.050       5 1546.680  97.984    0.860
+                  PRISM      14.5 0.080       5 1445.730 100.000    0.000
+PRISM, no recalibration      12.0 0.001       5 2385.534   0.796    0.381
+PRISM, no recalibration      12.0 0.002       5 2030.516   0.997    0.314
+PRISM, no recalibration      12.0 0.003       5 1821.107   1.220    0.291
+PRISM, no recalibration      12.0 0.005       5 1555.918   1.629    0.256
+PRISM, no recalibration      12.0 0.010       5 1380.269   2.292    0.289
+PRISM, no recalibration      12.0 0.020       5 1291.954   2.850    0.521
+PRISM, no recalibration      12.0 0.030       5 1267.322   3.036    0.554
+PRISM, no recalibration      12.0 0.050       5 1259.213   3.051    0.570
+PRISM, no recalibration      12.0 0.080       5 1258.761   3.058    0.558
+PRISM, no recalibration      14.5 0.001       5 1544.294   0.379    0.127
+PRISM, no recalibration      14.5 0.002       5 1383.775   0.499    0.170
+PRISM, no recalibration      14.5 0.003       5 1329.916   0.610    0.198
+PRISM, no recalibration      14.5 0.005       5 1278.707   0.707    0.176
+PRISM, no recalibration      14.5 0.010       5 1259.483   0.714    0.183
+PRISM, no recalibration      14.5 0.020       5 1258.761   0.714    0.183
+PRISM, no recalibration      14.5 0.030       5 1258.761   0.714    0.183
+PRISM, no recalibration      14.5 0.050       5 1152.385  99.747    0.347
+PRISM, no recalibration      14.5 0.080       5 1067.693 100.000    0.000 
+  deadline_s  target_viol_pct  traces  both_reach  recalibrated_minus_not_pct     lo    hi  recalibrated_cost  not_recalibrated_cost
+       12.0             0.25       5           0                         NaN    NaN   NaN                NaN                    NaN
+       12.0             0.50       5           1                         NaN    NaN   NaN                NaN                    NaN
+       12.0             1.00       5           4                      -15.92 -24.34 -7.50            1609.35                1918.64
+       12.0             1.50       5           5                       -9.14 -17.97 -0.32            1504.57                1667.87
+       12.0             2.00       5           5                       -3.39  -4.99 -1.80            1407.52                1457.61
+       12.0             3.00       5           5                        8.32   6.71  9.92            1392.91                1285.71
+       14.5             0.25       5           0                         NaN    NaN   NaN                NaN                    NaN
+       14.5             0.50       5           4                        3.21  -4.72 11.14            1387.41                1346.82
+       14.5             1.00       5           5                       10.74   4.71 16.77            1392.86                1258.27
+       14.5             1.50       5           5                       10.81   4.79 16.82            1392.86                1257.49
+       14.5             2.00       5           5                       10.87   4.87 16.88            1392.86                1256.70
+       14.5             3.00       5           5                       11.01   5.04 16.99            1392.86                1255.13 
+  deadline_s  prism_cost  comparator_cost  cost_pct  cost_lo  cost_hi  prism_viol  comparator_viol  viol_points  viol_lo  viol_hi
+       14.5     1392.86          1258.76     10.69     4.65    16.74        0.43             0.71        -0.28    -0.45    -0.11
+       12.0     1392.84          1258.76     10.69     4.65    16.74        2.00             3.06        -1.06    -1.63    -0.48
+exit 0

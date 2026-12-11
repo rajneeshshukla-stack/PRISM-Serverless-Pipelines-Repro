@@ -1,0 +1,7 @@
+comparison,deadline_s,cost_p,viol_p,cost_equivalence_p,viol_equivalence_p,cost_p_holm,viol_p_holm,cost_equivalence_p_holm,viol_equivalence_p_holm,cost_p_holm_both_endpoints,viol_p_holm_both_endpoints,cost_difference_shown,cost_difference_shown_holm,cost_difference_shown_holm_both_endpoints,cost_equivalence_shown,cost_equivalence_shown_holm,cost_decision_changes_with_holm,viol_difference_shown,viol_difference_shown_holm,viol_difference_shown_holm_both_endpoints,viol_equivalence_shown,viol_equivalence_shown_holm,viol_decision_changes_with_holm
+C1',14.5,1.0017e-25,1.21539e-24,1,1,4.0068e-25,7.29234e-24,1,1,1.0017e-24,9.72312e-24,True,True,True,False,False,False,True,True,True,False,False,False
+C2',14.5,1.50134e-28,6.02849e-18,1,1,7.50669e-28,2.4114e-17,1,1,1.65147e-27,3.6171e-17,True,True,True,False,False,False,True,True,True,False,False,False
+C3',14.5,1.0017e-25,1.21539e-24,1,1,4.0068e-25,7.29234e-24,1,1,1.0017e-24,9.72312e-24,True,True,True,False,False,False,True,True,True,False,False,False
+C1',12,7.69955e-09,4.0564e-09,1,0.999993,1.53991e-08,1.21692e-08,1,1,2.30987e-08,2.0282e-08,True,True,True,False,False,False,True,True,True,False,False,False
+C2',12,1.15407e-37,0.33083,1,0.00130406,6.92439e-37,0.33083,1,0.00782437,1.38488e-36,0.33083,True,True,True,False,False,False,False,False,False,True,True,False
+C3',12,7.69955e-09,4.0564e-09,1,0.999993,1.53991e-08,1.21692e-08,1,1,2.30987e-08,2.0282e-08,True,True,True,False,False,False,True,True,True,False,False,False

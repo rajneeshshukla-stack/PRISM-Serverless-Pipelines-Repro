@@ -1,0 +1,15 @@
+# 2026-12-10T12:43:13Z verify_bursts.py (repository at 9424dd9, clean: 0 changes; verify_bursts.py as at 8c3ce6c, committed before the Configuration A burst runs existed) on R3-T19A_a and R3-T19A_b, before the tables are read
+## self-test on a copy with four planted errors (one method's violating windows +0.05 points; one method's cost +1 USD; one comparison's traces with fewer violating windows changed by 1; a 0.1% relative error on the smallest paired violating-window difference in [0.1, 1) points): expected 4 differences, exit 1
+planted R3-T19A_a_bursts_means.csv {'workload': 'six_hourly', 'scenario': 'after_60', 'deadline_s': '14.5', 'method': 'QuantProv-q90'} violating_pct +0.05 points
+planted R3-T19A_a_bursts_means.csv {'workload': 'six_hourly', 'scenario': 'irregular', 'deadline_s': '14.5', 'method': 'Reactive'} cost +1 USD
+planted R3-T19A_b_bursts_paired.csv {'workload': 'six_hourly', 'scenario': 'after_120', 'deadline_s': '14.5', 'comparison': 'PRISM vs PredHead'} traces_fewer changed by 1
+planted R3-T19A_b_bursts_paired.csv {'workload': 'six_hourly', 'scenario': 'none', 'deadline_s': '14.5', 'comparison': 'PRISM vs PredHead'} viol_points x 1.001 (0.1% relative error on the smallest paired difference in [0.1, 1) points)
+DIFFERENCE R3-T19A_a_bursts_means.csv ('six_hourly', 'after_60', '14.5', 'QuantProv-q90') violating_pct 1.83571 1.7857142857142858
+DIFFERENCE R3-T19A_a_bursts_means.csv ('six_hourly', 'irregular', '14.5', 'Reactive') cost 1634.85 1633.8522983773312
+DIFFERENCE R3-T19A_b_bursts_paired.csv ('six_hourly', 'none', '14.5', 'PRISM vs PredHead') viol_points 0.119167 0.11904761904761903
+DIFFERENCE R3-T19A_b_bursts_paired.csv ('six_hourly', 'after_120', '14.5', 'PRISM vs PredHead') traces_fewer 3 2
+1080 numbers compared with R3-T19A_a_bursts_means.csv and R3-T19A_b_bursts_paired.csv (63 and 72 rows recomputed); largest relative difference 2.80e-02; 4 above tolerance or missing
+self-test exit 1
+## the tables as written
+1080 numbers compared with R3-T19A_a_bursts_means.csv and R3-T19A_b_bursts_paired.csv (63 and 72 rows recomputed); largest relative difference 4.65e-06; 0 above tolerance or missing
+exit 0

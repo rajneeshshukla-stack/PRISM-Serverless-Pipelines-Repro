@@ -1,0 +1,31 @@
+# 2026-12-10T13:20:50Z evidence_map.py 04_results/tables (B7, cycle 3; R2-Min-21, R4-Q3, R2-Maj-20): the rows of four development studies cite their Configuration A tables (R3-T16A, R3-T18A, R3-T19A, R3-T21A); repository at b1fbcf8 (clean: 0 changes). Replaces the version of cycle 2 (as audited): R3-T20_evidence_map.csv SHA-256 70ea82dcb103874b878457c0dd0640a3a0436ef25804efaad822847d1baba7ef, R3-T20b_fast_simulator_only.csv SHA-256 6fd5163fde92f13d084ef6f2397bd7be736d1f09acdb9c4bf4cac26cb4426966
+63 {'exploratory': 25, 'development': 18, 'post hoc': 8, 'prespecified': 3, 'platform measurement': 3, 'prespecified (secondary)': 2, 'exploratory; fixed sizes post hoc': 1, 'exploratory; 25% step post hoc': 1, 'post hoc (prespecified runs)': 1, 'prespecified comparisons, historical reanalysis': 1}
+26 experiments rest on the fast simulator only
+exit 0
+## rows changed against the cycle-2 version (old, then new)
+51c51
+< 50,"new [R3-T16, R3-T06]",Start-up time from 0.5 to 8 s,"event level, closed loop","synthetic, 4 scenarios","B, start-up varied (A planned for a later cycle, D-023)",as above,5 development traces,development,operating region of provisioned capacity
+---
+> 50,"new [R3-T16, R3-T16A, R3-T06]",Start-up time from 0.5 to 8 s,"event level, closed loop","synthetic, 4 scenarios","B and A, start-up varied (A at 14.5 s)",as above,5 development traces,development,operating region of provisioned capacity under both configurations
+53,55c53,55
+< 52,new [R3-T18],Recalibration on and off: frontiers,"event level, closed loop","synthetic, 4 scenarios","B (A planned for a later cycle, D-023)",each variant tuned,5 development traces,development,what recalibration contributes
+< 53,new [R3-T19],Unseen bursts by distance; other days; irregular bursts,"event level, closed loop","synthetic, burst workloads","B (A planned for a later cycle, D-023)",as above,5 development traces,development,adaptation against retained capacity
+< 54,new [R3-T21],Huawei Private 2023 arrivals in closed loop,"event level, closed loop","real arrivals (5 functions), simulated execution","B (A planned for a later cycle, D-023)",as above,5 traces,post hoc,arrival-pattern handling
+---
+> 52,"new [R3-T18, R3-T18A]",Recalibration on and off: frontiers; under A also at PRISM's selected budget,"event level, closed loop","synthetic, 4 scenarios",B and A (A at 14.5 s),each variant tuned,5 development traces,development,what recalibration contributes; the submitted ablation in closed loop
+> 53,"new [R3-T19, R3-T19A]",Unseen bursts by distance; other days; irregular bursts,"event level, closed loop","synthetic, burst workloads",B and A (A at 14.5 s),as above,5 development traces,development,adaptation against retained capacity; smoothing in closed loop
+> 54,"new [R3-T21, R3-T21A]",Huawei Private 2023 arrivals in closed loop,"event level, closed loop","real arrivals (5 functions), simulated execution",B and A,as above,5 traces,post hoc,arrival-pattern handling
+## R3-T20b against the cycle-2 version
+byte-identical
+
+# 2026-12-10T14:38:48Z rerun at f69d808 (clean: 0 changes) after verification round 1 of the audit of cycle 3 (C3-14): the row of the closed-loop retuning study names R3-T03f
+63 {'exploratory': 25, 'development': 18, 'post hoc': 8, 'prespecified': 3, 'platform measurement': 3, 'prespecified (secondary)': 2, 'exploratory; fixed sizes post hoc': 1, 'exploratory; 25% step post hoc': 1, 'post hoc (prespecified runs)': 1, 'prespecified comparisons, historical reanalysis': 1}
+26 experiments rest on the fast simulator only
+exit 0
+## rows changed against the previous version (old, then new)
+29c29
+< 28,Table S34,All families retuned in closed loop,"event level, closed loop",synthetic,A,see the row,see the row,exploratory,gets its own section: R3-T03a-e; violating windows under the unseen spike: R3-T04a
+---
+> 28,Table S34,All families retuned in closed loop,"event level, closed loop",synthetic,A,see the row,see the row,exploratory,"gets its own section: R3-T03a-e; violating windows under the unseen spike: R3-T04a; smoothed against unsmoothed headroom: R3-T03f (post hoc, cycle 3)"
+## R3-T20b against the previous version
+byte-identical

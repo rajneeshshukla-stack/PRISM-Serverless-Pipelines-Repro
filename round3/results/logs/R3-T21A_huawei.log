@@ -1,0 +1,46 @@
+# 2026-12-10T11:00:46Z summarise_sweep.py 04_results/tables R3-T21A workload huawei=sweeps/huawei_A (C6A; R2-Maj-19): the five production arrival series of Huawei Private 2023 (seeds 201-205, one test week each) in the closed-loop event-level simulator under Configuration A, every family tuned by the common rule; only the arrivals are real; repository at 12ca2c6 (clean: 0 changes; summarise_sweep.py unchanged since 19b594e); development (post hoc) evidence; reading rules R3-T21A of round3/protocol/reading_rules_cycle3.md (a2f1816), read with family_reading.py (12ca2c6) and configuration_dependence.py (f273add), both committed before this table existed
+workload  deadline_s             method      kind    cost  violating_pct  weeks_met  weeks  memory_2048_or_more_pct                                     selected
+  huawei        12.0 On demand, 1024 MB reference  900.91         100.00          0      5                     0.00                                             
+  huawei        14.5 On demand, 1024 MB reference  900.91          11.49          2      5                     0.00                                             
+  huawei        12.0 On demand, 2048 MB reference 1347.48           7.53          3      5                   100.00                                             
+  huawei        14.5 On demand, 2048 MB reference 1347.48           5.18          3      5                   100.00                                             
+  huawei        12.0       MemAdapt-q90  selected 1352.18           0.60          5      5                   100.00   0.8@2048 0.7@2048 0.5@2048 1@2048 0.6@2048
+  huawei        14.5       MemAdapt-q90  selected  960.75           0.77          5      5                     0.00 0.8@1024 0.7@1024 0.8@1024 1.4@1024 0.6@1024
+  huawei        12.0              PRISM  selected 1395.63           0.33          5      5                   100.00                     0.03 0.03 0.03 0.03 0.03
+  huawei        14.5              PRISM  selected  946.65           0.71          5      5                     2.14                         0.1 0.2 0.1 0.01 0.2
+  huawei        12.0       PRISM+screen  selected 1385.00           0.36          5      5                   100.00                     0.08 0.15 0.08 0.03 0.15
+  huawei        14.5       PRISM+screen  selected  946.65           0.71          5      5                     2.14                         0.1 0.2 0.1 0.01 0.2
+  huawei        12.0         PredHead+S  selected 1352.90           0.57          5      5                   100.00 0.9@2048 0.8@2048 0.6@2048 1.2@2048 0.9@2048
+  huawei        14.5         PredHead+S  selected  942.15           0.95          4      5                     0.00   0.9@1024 0.8@1024 1@1024 1.5@1024 0.9@1024
+  huawei        12.0      QuantProv-q90  selected 1352.18           0.60          5      5                   100.00   0.8@2048 0.7@2048 0.5@2048 1@2048 0.6@2048
+  huawei        14.5      QuantProv-q90  selected  960.75           0.77          5      5                     0.00 0.8@1024 0.7@1024 0.8@1024 1.4@1024 0.6@1024
+  huawei        12.0           Reactive  selected 2512.32           0.77          5      5                   100.00   2@2048 1.4@2048 0.7@2048 0.3@2048 3.4@2048
+  huawei        14.5           Reactive  selected 1708.98           1.37          5      5                     0.00 1.6@1024 0.7@1024 0.6@1024 0.3@1024 3.1@1024
+  huawei        12.0          Scheduled  selected 1758.07           1.52          4      5                   100.00   0.6@2048 0.6@2048 0.6@3008 3@3008 0.2@2048
+  huawei        14.5          Scheduled  selected 1450.58           1.37          4      5                    20.00   0.6@1024 1.2@1024 1.6@1024 3@3008 0.2@1024
+  huawei        12.0             Static  selected 2089.98           0.89          5      5                   100.00    30@2048 30@2048 90@3008 99.9@2048 40@2048
+  huawei        14.5             Static  selected 1384.87           1.37          3      5                    20.00    30@1024 40@1024 30@2048 99.9@1024 40@1024
+workload  deadline_s         comparator  cost_pct  cost_lo  cost_hi  viol_points  viol_lo  viol_hi  base_weeks_met  comparator_weeks_met
+  huawei        12.0       MemAdapt-q90      3.76    -1.42     8.94        -0.27    -0.83     0.29               5                     5
+  huawei        12.0       PRISM+screen      0.80     0.05     1.56        -0.03    -0.11     0.05               5                     5
+  huawei        12.0         PredHead+S      3.85    -2.11     9.81        -0.24    -1.03     0.55               5                     5
+  huawei        12.0      QuantProv-q90      3.76    -1.42     8.94        -0.27    -0.83     0.29               5                     5
+  huawei        12.0           Reactive    -22.35   -62.08    17.38        -0.45    -1.52     0.62               5                     5
+  huawei        12.0          Scheduled    -11.95   -38.43    14.53        -1.19    -3.12     0.74               5                     4
+  huawei        12.0             Static    -18.86   -52.41    14.69        -0.57    -1.90     0.77               5                     5
+  huawei        12.0 On demand, 1024 MB     55.15    23.47    86.84       -99.67  -100.58   -98.76               5                     0
+  huawei        12.0 On demand, 2048 MB      3.76   -17.70    25.23        -7.20   -22.45     8.04               5                     3
+  huawei        14.5       MemAdapt-q90     -0.09    -6.81     6.63        -0.06    -0.40     0.28               5                     5
+  huawei        14.5       PRISM+screen      0.00     0.00     0.00         0.00     0.00     0.00               5                     5
+  huawei        14.5         PredHead+S      1.24    -2.99     5.46        -0.24    -0.62     0.15               5                     4
+  huawei        14.5      QuantProv-q90     -0.09    -6.81     6.63        -0.06    -0.40     0.28               5                     5
+  huawei        14.5           Reactive    -27.66   -63.14     7.82        -0.65    -1.45     0.14               5                     5
+  huawei        14.5          Scheduled    -21.07   -51.40     9.27        -0.65    -1.96     0.65               5                     4
+  huawei        14.5             Static    -19.03   -48.76    10.70        -0.65    -1.93     0.62               5                     3
+  huawei        14.5 On demand, 1024 MB      5.26   -25.92    36.44       -10.77   -30.18     8.63               5                     2
+  huawei        14.5 On demand, 2048 MB    -29.60   -50.65    -8.54        -4.46   -16.15     7.22               5                     3
+exit 0
+## 2026-12-10T11:01:43Z per-series values (C6 rule (1)): per_trace_table.py (repository at 12ca2c6, clean) -> R3-T21Ac_per_series.csv, its means over the five series checked against the verified R3-T21A_means.csv
+100 rows written to 04_results/tables/R3-T21Ac_per_series.csv
+means over traces compared with R3-T21A_means.csv (huawei): 60 numbers, 0 differences
+exit 0

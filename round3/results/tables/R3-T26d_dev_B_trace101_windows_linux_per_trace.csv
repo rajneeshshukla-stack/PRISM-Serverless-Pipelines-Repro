@@ -1,0 +1,7 @@
+comparison,comparator,deadline_s,trace,cost_pct_1,cost_pct_2,viol_points_1,viol_points_2,cost_moved_points,viol_moved_points,within_tolerance
+C1',QuantProv-q90,14.5,101,24.6234,24.6234,-1.04167,-1.04167,0,0,True
+C1',QuantProv-q90,12,101,15.9294,15.9294,-2.49256,-2.49256,0,0,True
+C2',Reactive,14.5,101,-31.4533,-31.4533,-1.6369,-1.6369,0,0,True
+C2',Reactive,12,101,-38.1495,-38.1495,0.297619,0.297619,0,0,True
+C3',MemAdapt-q90,14.5,101,24.6234,24.6234,-1.04167,-1.04167,0,0,True
+C3',MemAdapt-q90,12,101,15.9294,15.9294,-2.49256,-2.49256,0,0,True

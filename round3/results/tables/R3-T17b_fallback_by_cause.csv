@@ -1,0 +1,7 @@
+deadline_s,family,traces,epochs,feasible_pct,feasible_lo,feasible_hi,feasible_epochs,feasible_escalated,latency_pct,latency_lo,latency_hi,latency_epochs,latency_escalated,concurrency_pct,concurrency_lo,concurrency_hi,concurrency_epochs,concurrency_escalated,mean_P_feasible,mean_P_latency,mean_P_concurrency,charge_feasible_pct,charge_latency_pct,charge_concurrency_pct,selected,traces_same_setting,epochs_with_different_decisions
+8,PRISM,5,40320,100,100,100,40320,4,0,0,0,0,0,0,0,0,0,0,133.284,,,100,0,0,0.3 0.3 0.3 0.3 0.3,0,40320
+8,PRISM+screen,5,40320,0,0,0,0,0,100,100,100,40320,0,0,0,0,0,0,,133.636,,0,100,0,0.001 0.001 0.001 0.001 0.001,0,40320
+9,PRISM,5,40320,99.995,99.9813,100.009,40318,6235,0,0,0,0,0,0.00496032,-0.00881173,0.0187324,2,2,161.091,,146.5,99.9973,0,0.00274851,0.2 0.2 0.2 0.3 0.5,0,40320
+9,PRISM+screen,5,40320,0,0,0,0,0,100,100,100,40320,0,0,0,0,0,0,,133.636,,0,100,0,0.001 0.001 0.001 0.001 0.001,0,40320
+10,PRISM,5,40320,14.122,-25.087,53.331,5694,5694,80,24.4711,135.529,32256,32228,5.87798,-10.4419,22.1979,2370,2362,258.728,299.324,202.905,14.574,80,5.42604,0.001 0.001 0.001 0.001 0.01,1,22465
+10,PRISM+screen,5,40320,69.0898,59.8195,78.3601,27857,27857,0,0,0,0,0,30.9102,21.6399,40.1805,12463,12426,263.66,,229.408,70.0454,0,29.9546,0.01 0.01 0.01 0.01 0.01,1,22465

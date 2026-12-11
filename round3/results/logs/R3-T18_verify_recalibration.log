@@ -1,0 +1,10 @@
+# 2026-12-10T02:29:55Z verify_recalibration.py (repository at 56fd2f0, clean: 0 changes; written and committed in fefa88f before the run's tables existed) on R3-T18a/b/c
+## the tables as written
+268 numbers and settings compared with R3-T18a_recalibration_frontiers.csv, R3-T18b_recalibration_matched.csv and R3-T18c_recalibration_selected.csv; largest relative difference 4.59e-06; 0 above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)
+exit 0
+## self-test on a copy with three planted errors (a frontier cost +1 USD; both_reach of one matched rate +1; PRISM's weeks met at one deadline -1): expected 3 differences, exit 1
+DIFFERENCE ('a', 'PRISM', '12', 0.02) cost 1769.77 1768.770518933436
+DIFFERENCE ('b', '12', 1.0) both_reach 5 4
+DIFFERENCE ('c', '14.5') prism_weeks_met 19 20
+268 numbers and settings compared with R3-T18a_recalibration_frontiers.csv, R3-T18b_recalibration_matched.csv and R3-T18c_recalibration_selected.csv; largest relative difference 5.65e-04; 3 above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)
+self-test exit 1

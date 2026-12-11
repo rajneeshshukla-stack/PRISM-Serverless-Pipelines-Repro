@@ -1,0 +1,3 @@
+# 2026-12-09T19:45:36Z verify_matched.py <confirmatory_B> 04_results/tables --prefix=R3-A1, repository at b1eea6c (clean: 0 changes); independent recomputation of the matched-compliance and frontier-mean tables (deviation D-1)
+40 traces; 1398 numbers (24 rows at PRISM's rate, 120 at fixed rates, 106 frontier means) compared with R3-A1_*.csv; largest relative difference 4.45e-06; 144 labels compared, 0 differ
+# exit 0 at 2026-12-09T19:45:40Z

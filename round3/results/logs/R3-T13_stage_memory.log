@@ -1,0 +1,18 @@
+# 2026-12-10T05:01:27Z stage_memory.py 03_runs/dev_B/forecasts 04_results/tables --workers=2 (C4; R2-Maj-11): the quantile rule with PRISM's smoothing, one shared size against a size per stage, each tuned; Configuration B; repository at 2a1213e (clean: 0 changes); development traces 101-105; development evidence; reading rule CYCLE_LOG.md 02:38Z
+14.5 (2048, 2048, 2048, 2048) (1024, 2048, 1024, 1024) 62 assignments qualify
+12.0 (2048, 2048, 2048, 2048) (2048, 2048, 2048, 1024) 32 assignments qualify
+                                             0                          1
+deadline_s                                12.0                       14.5
+per_stage            2048 / 2048 / 2048 / 1024  1024 / 2048 / 1024 / 1024
+shared               2048 / 2048 / 2048 / 2048  2048 / 2048 / 2048 / 2048
+cost_per_stage                     1483.117832                1491.348191
+cost_shared                        1180.709157                1088.225341
+cost_pct                              25.71578                  37.062135
+cost_lo                              13.636701                  22.449377
+cost_hi                              37.794859                  51.674894
+violating_per_stage                   3.154762                   2.604167
+violating_shared                      4.389881                    1.41369
+points                               -1.235119                   1.190476
+points_lo                            -2.824382                  -0.342612
+points_hi                             0.354143                   2.723564
+exit 0

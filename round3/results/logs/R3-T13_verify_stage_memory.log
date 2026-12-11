@@ -1,0 +1,51 @@
+# 2026-12-10T05:11:40Z verify_stage_memory.py (repository at 93a1b52, clean: 0 changes; written in 9ffc3b5 before the study ran) on R3-T13a/b/c
+## self-test on a copy with two planted errors (the summary's shared cost x1.001; one run's violating windows +0.5 points, which moves the summary): expected at least 2 differences, exit 1
+DIFFERENCE 12.0 cost_shared (values not shown)
+DIFFERENCE 14.5 violating_per_stage (values not shown)
+DIFFERENCE 14.5 points (values not shown)
+DIFFERENCE 14.5 points_lo (values not shown)
+DIFFERENCE 14.5 points_hi (values not shown)
+28 numbers and settings compared with R3-T13c and the rule of R3-T13a; largest relative difference 4.58e-02; 5 above tolerance or missing
+shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: 9 of 40 test weeks with identical violating windows; largest relative cost difference 4.71e-06 (reported, not required)
+self-test exit 1
+## the tables as written
+28 numbers and settings compared with R3-T13c and the rule of R3-T13a; largest relative difference 4.23e-06; 0 above tolerance or missing
+shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: 9 of 40 test weeks with identical violating windows; largest relative cost difference 4.71e-06 (reported, not required)
+exit 0
+
+# 2026-12-10T05:12:30Z rerun at 9cae005: the report '9 of 40 test weeks with identical violating windows' above was a tolerance artifact (absolute 1e-6 on a value kept to six significant digits); a direct comparison gave differences of 0.000 points at both deadlines
+## the tables as written
+28 numbers and settings compared with R3-T13c and the rule of R3-T13a; largest relative difference 4.23e-06; 0 above tolerance or missing
+shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: 40 of 40 test weeks with the same violating windows; largest relative cost difference 4.71e-06 (reported, not required)
+exit 0
+
+# 2026-12-10T07:08:47Z rerun after the audit of cycle 2 (C2-11; repository at 790c7bd, clean: 0 changes): relative differences against the value itself, and the largest absolute difference reported for the columns with an absolute tolerance
+## self-test on a copy with two planted errors (the summary's shared cost x1.001; one run's violating windows +0.5 points): expected at least 2 differences, exit 1
+DIFFERENCE 12.0 cost_shared (values not shown)
+DIFFERENCE 14.5 violating_per_stage (values not shown)
+DIFFERENCE 14.5 points (values not shown)
+DIFFERENCE 14.5 points_lo (values not shown)
+DIFFERENCE 14.5 points_hi (values not shown)
+28 numbers and settings compared with R3-T13c and the rule of R3-T13a; largest absolute difference 2.52e-04 over the columns checked to an absolute tolerance; largest relative difference 1.54e-01; 5 above tolerance or missing
+shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: 40 of 40 test weeks with the same violating windows; largest relative cost difference 4.71e-06 (reported, not required)
+self-test exit 1
+## the tables as written
+28 numbers and settings compared with R3-T13c and the rule of R3-T13a; largest absolute difference 2.52e-04 over the columns checked to an absolute tolerance; largest relative difference 4.23e-06; 0 above tolerance or missing
+shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: 40 of 40 test weeks with the same violating windows; largest relative cost difference 4.71e-06 (reported, not required)
+exit 0
+# 2026-12-10T07:09:34Z the rerun above used a relative-to-value metric as a trial; it flagged R3-T14b's points_lo -0.019976 against -0.019974 recomputed (2e-6 points: differences of percentages carry their inputs' absolute rounding). The unit-appropriate max(1, |value|) metric is restored (dd8ec18) and the reports keep the largest absolute difference; rerun below
+
+# 2026-12-10T07:09:35Z rerun after the audit of cycle 2 (C2-11, final metric; repository at dd8ec18, clean: 0 changes): differences divided by max(1, |value|), the largest absolute difference reported for the columns with an absolute tolerance
+## self-test on a copy with two planted errors (the summary's shared cost x1.001; one run's violating windows +0.5 points): expected at least 2 differences, exit 1
+DIFFERENCE 12.0 cost_shared (values not shown)
+DIFFERENCE 14.5 violating_per_stage (values not shown)
+DIFFERENCE 14.5 points (values not shown)
+DIFFERENCE 14.5 points_lo (values not shown)
+DIFFERENCE 14.5 points_hi (values not shown)
+28 numbers and settings compared with R3-T13c and the rule of R3-T13a; largest absolute difference 2.52e-04 over the columns checked to an absolute tolerance; largest relative difference 4.58e-02; 5 above tolerance or missing
+shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: 40 of 40 test weeks with the same violating windows; largest relative cost difference 4.71e-06 (reported, not required)
+self-test exit 1
+## the tables as written
+28 numbers and settings compared with R3-T13c and the rule of R3-T13a; largest absolute difference 2.52e-04 over the columns checked to an absolute tolerance; largest relative difference 4.23e-06; 0 above tolerance or missing
+shared arm against dev_B's MemAdapt-q90 where the tuned scale agrees: 40 of 40 test weeks with the same violating windows; largest relative cost difference 4.71e-06 (reported, not required)
+exit 0

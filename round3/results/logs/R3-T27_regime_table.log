@@ -1,0 +1,11 @@
+# 2026-12-10T05:32:11Z regime_table.py 04_results/tables 04_results/tables/R3-T27_regime_table.csv (C8; R2-Maj-25): one row per condition varied, from the verified tables; repository at 127bff9 (clean: 0 changes)
+15 rows written to <V38>/04_results/tables/R3-T27_regime_table.csv; pending: 0
+exit 0
+
+# 2026-12-10T05:34:35Z rerun at 3cc8d85 (clean: 0 changes): the start-up row's post hoc clause is now computed from R3-T16q (b04342d)
+15 rows written to <V38>/04_results/tables/R3-T27_regime_table.csv; pending: 0
+exit 0
+
+# 2026-12-10T07:10:35Z rerun after the audit of cycle 2 (C2-02, C2-13) at 2e0f2b0 (clean: 0 changes)
+16 rows written to <V38>/04_results/tables/R3-T27_regime_table.csv; pending: 0
+exit 0

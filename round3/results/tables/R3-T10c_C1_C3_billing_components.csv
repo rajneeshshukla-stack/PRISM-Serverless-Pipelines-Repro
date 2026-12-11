@@ -1,0 +1,6 @@
+set,name,activation_lower_pct,init_lower_pct,recycling_lower_pct,rounding_lower_pct,activation_central_pct,init_central_pct,recycling_central_pct,rounding_central_pct,activation_upper_pct,init_upper_pct,recycling_upper_pct,rounding_upper_pct,total_lower_pct,total_central_pct,total_upper_pct,environments_added,memory_switches_per_week,orchestration_usd,orchestration_pct_of_base
+C1C2,PRISM,1.407,0.324,0,0,2.814,0.5554,0.04884,0.00986,7.036,0.5554,0.1954,0.01972,1.731,3.428,7.806,7.837e+04,16,70.84,4.864
+C1C2,QuantProv-q90,1.466,0.342,0,0,2.931,0.5863,0.05006,0.009294,7.329,0.5863,0.2002,0.01859,1.808,3.577,8.134,8.528e+04,0,71.57,4.92
+C1C2,Reactive,0.8195,0.1912,0,0,1.639,0.3278,0.05896,0.006803,4.097,0.3278,0.2358,0.01361,1.011,2.032,4.675,6.5e+04,0,71.57,3.609
+C3,MemAdapt-q90,1.197,0.2374,0,0,2.394,0.407,0.03401,0.01621,5.985,0.407,0.136,0.03242,1.435,2.851,6.561,3.562e+04,0,49.04,3.296
+C3,PRISM,1.264,0.2506,0,0,2.528,0.4296,0.0386,0.01418,6.321,0.4296,0.1544,0.02836,1.515,3.011,6.933,4.219e+04,1.44,48.97,2.927

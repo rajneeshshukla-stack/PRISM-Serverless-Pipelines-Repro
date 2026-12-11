@@ -1,0 +1,15 @@
+deadline,scenario,why,windows,share_pct
+12,bursty,"cold starts, demand above the level the constraint covers",531,99.2523
+12,bursty,"cold starts, demand within that level",4,0.747664
+12,growth,"cold starts, demand above the level the constraint covers",341,99.7076
+12,growth,"cold starts, demand within that level",1,0.292398
+12,new_spike,"cold starts, demand above the level the constraint covers",665,97.3646
+12,new_spike,"cold starts, demand within that level",18,2.63543
+12,stationary,"cold starts, demand above the level the constraint covers",311,98.4177
+12,stationary,"cold starts, demand within that level",5,1.58228
+14.5,bursty,"cold starts, demand above the level the constraint covers",165,99.3976
+14.5,bursty,"cold starts, demand within that level",1,0.60241
+14.5,growth,"cold starts, demand above the level the constraint covers",128,100
+14.5,new_spike,"cold starts, demand above the level the constraint covers",119,99.1667
+14.5,new_spike,"cold starts, demand within that level",1,0.833333
+14.5,stationary,"cold starts, demand above the level the constraint covers",105,100

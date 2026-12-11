@@ -1,0 +1,6 @@
+# 2026-12-10T14:11:14Z s31_smoothing_pairs.py 04_results/tables/R3-T03f_headroom_smoothing_pairs.csv (audit of cycle 3, C3-05; C2-18; R2-Maj-18, R4-Maj-03): smoothed minus unsmoothed headroom per scenario in the closed-loop retuning study of Section S31 (Configuration A, development traces 101-105, stored Round-2 week files); post hoc, added after the difference was cited; repository at 0a7ef68 (clean: 0 changes)
+stationary: violating windows -0.39 [-1.24, +0.47] points, cost +5.88% [-9.55, +21.32], fewer on 3 of 5 traces
+growth: violating windows -0.21 [-1.16, +0.74] points, cost +6.09% [-9.25, +21.43], fewer on 2 of 5 traces
+bursty: violating windows -0.63 [-2.29, +1.04] points, cost +5.96% [-9.17, +21.09], fewer on 3 of 5 traces
+new_spike: violating windows -6.46 [-13.49, +0.58] points, cost +5.22% [-9.50, +19.94], fewer on 4 of 5 traces
+exit 0

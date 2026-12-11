@@ -1,0 +1,9 @@
+git: c10e2b3; figures.py from 4b1c80d; start 13:59:16Z
+written to <V38>/04_results/figures
+exit 0
+
+# 2026-12-10T14:42:43Z reproduction check of R3-F1 to R3-F3 (audit of cycle 3, C3-12): the files in 04_results/figures were written at 14:36:22-14:36:25Z on 2026-12-09, 11-14 s before figures.py's presentation change was committed as 5a50974 (14:36:36Z), that is, from a working tree whose change was not yet committed. figures.py is unchanged since 5a50974. Redrawn into a scratch folder from a clean checkout of f69d808 (no change to 04_results/figures), with the same note ('Held-out evaluation, Configuration B: 40 traces, 4 test weeks each'):
+R3-F1, R3-F2, R3-F3: CSV and PNG byte-identical to the files in 04_results/figures; each PDF differs only in its /CreationDate (5-6 bytes). The figures are therefore what figures.py as committed in 5a50974 produces.
+# 2026-12-10T14:52:01Z correction to the record above (audit of cycle 3, C3-15): the reproduction took two scratch redraws. The first (scratch folder f123_redraw, 14:41Z) ran figures.py without the --note argument: its CSVs were byte-identical, but its PNGs and PDFs differed (no note line under the titles; 187,201 against 201,836 bytes for R3-F1's PNG). The note of the figures in 04_results/figures was read from their PNGs and the second redraw (f123_redraw2, 14:42Z) used it. Full command of the second redraw, from V38, with the sci environment and a clean checkout of f69d808:
+#   python <repository>/round3/analysis/figures.py 04_results/tables <scratch>/f123_redraw2 "--note=Held-out evaluation, Configuration B: 40 traces, 4 test weeks each"
+# The original command's note is known only through this reconstruction (the cycle-1 header above does not give the command line); the reconstruction reproduces the CSVs and PNGs byte for byte.

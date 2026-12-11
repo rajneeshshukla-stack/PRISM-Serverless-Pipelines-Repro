@@ -1,0 +1,13 @@
+deadlines,deadline_s,base,comparator,traces,cost_pct,cost_lo,cost_hi,viol_points,viol_lo,viol_hi,traces_cheaper,traces_fewer,base_weeks_met,comparator_weeks_met,weeks
+tight,8,PRISM,MemAdapt-q90,5,-12.5402,-17.2895,-7.79089,0,0,0,5,0,0,0,20
+tight,8,PRISM,PRISM+screen,5,-31.8561,-32.1026,-31.6096,0,0,0,5,0,0,0,20
+tight,8,PRISM,"On demand, 1024 MB",5,38.7612,31.4746,46.0478,0,0,0,0,0,0,0,20
+tight,8,PRISM,"On demand, 2048 MB",5,20.7338,14.3902,27.0773,0,0,0,0,0,0,0,20
+tight,9,PRISM,MemAdapt-q90,5,-13.2782,-19.1953,-7.36106,0,0,0,5,0,0,0,20
+tight,9,PRISM,PRISM+screen,5,-32.4514,-34.0767,-30.8262,0,0,0,5,0,0,0,20
+tight,9,PRISM,"On demand, 1024 MB",5,37.5914,28.3751,46.8076,0,0,0,0,0,0,0,20
+tight,9,PRISM,"On demand, 2048 MB",5,19.7158,11.696,27.7357,0,0,0,0,0,0,0,20
+tight,10,PRISM,MemAdapt-q90,5,-28.6613,-36.6742,-20.6484,1.875,1.49046,2.25954,5,0,0,4,20
+tight,10,PRISM,PRISM+screen,5,23.0943,6.58582,39.6028,-1.12351,-2.07994,-0.167085,0,4,0,0,20
+tight,10,PRISM,"On demand, 1024 MB",5,206.183,159.031,253.335,-95.3795,-95.8963,-94.8626,0,5,0,0,20
+tight,10,PRISM,"On demand, 2048 MB",5,166.404,125.387,207.42,-54.3676,-54.8614,-53.8737,0,5,0,0,20

@@ -1,0 +1,4 @@
+comparison,comparator,deadline_s,traces,selections_that_would_change,alternatives_with_test_data,cost_pct_locked,lo_locked,hi_locked,cost_pct_with_alternatives,lo_with_alternatives,hi_with_alternatives,viol_points_locked,viol_points_with_alternatives
+C1',QuantProv-q90,12,40,1,1,11.6872,8.46001,14.9144,11.9994,8.79481,15.204,-1.47228,-1.52995
+C3',MemAdapt-q90,12,40,1,1,11.6872,8.46001,14.9144,11.9994,8.79481,15.204,-1.47228,-1.52995
+S2,PredHead+S,12,40,3,1,17.8613,14.6973,21.0253,18.1935,15.0973,21.2897,-2.17076,-2.23493

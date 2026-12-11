@@ -1,0 +1,13 @@
+# 2026-12-10T11:01:02Z verify_sweep.py (repository at 12ca2c6, clean: 0 changes; verify_sweep.py unchanged since 19b594e) on R3-T21A_means.csv and R3-T21A_paired.csv; level as in R3-T21A_huawei.log
+## self-test on a copy with three planted errors (Static's cost at 14.5 s +1 USD; PRISM's weeks met against Scheduled at 12 s changed by 1; a 0.1% relative error on the smallest paired violating-window difference in [0.1, 1) points, chosen by the planting code): expected 3 differences, exit 1
+planted R3-T21A_means.csv {'workload': 'huawei', 'deadline_s': '14.5', 'method': 'Static'} cost +1 USD
+planted R3-T21A_paired.csv {'workload': 'huawei', 'deadline_s': '12', 'comparator': 'Scheduled'} base_weeks_met changed by 1
+planted R3-T21A_paired.csv {'workload': 'huawei', 'deadline_s': '12', 'comparator': 'PredHead+S'} viol_points x 1.001 (0.1% relative error on the smallest such value in [0.1, 1) points)
+DIFFERENCE means ('huawei', 14.5, 'Static') cost 1385.87 1384.8741686441485
+DIFFERENCE paired ('huawei', 12.0, 'PredHead+S') viol_points -0.238333 -0.238095238095238
+DIFFERENCE paired ('huawei', 12.0, 'Scheduled') base_weeks_met 4 5
+1 levels; 554 numbers and settings compared with R3-T21A_means.csv and R3-T21A_paired.csv; largest relative difference 7.19e-04; 3 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+self-test exit 1
+## the tables as written
+1 levels; 554 numbers and settings compared with R3-T21A_means.csv and R3-T21A_paired.csv; largest relative difference 4.37e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0

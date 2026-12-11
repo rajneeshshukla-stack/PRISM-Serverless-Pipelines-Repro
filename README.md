@@ -40,8 +40,25 @@ independent proof of chronology. The original history is kept by the authors as 
 - **Not public:** raw AWS logs and billing exports and account-level records; the outputs of the Linux
   integer-search run behind the reported 1.92% (a Windows reconstruction, 1.88%, is public); the function
   identifiers of the Huawei selection.
-- **Partially available:** the cold-hit sensitivity (26 of 40 planned weeks); the held-out comparisons with the
-  measured constants were not run; the final AWS charges are not yet available.
+- **Partially available:** the cold-hit sensitivity (26 of 40 planned weeks); the final AWS charges are not yet
+  available. (Round 2 did not run held-out comparisons under the AWS-informed execution model; Round 3 did: see below.)
+
+## Round 3 (revision, December 2026)
+The folder `round3/` holds the work of the third round of review, on the branch `round3-reviewer-fixes`.
+- **Protocol:** `round3/protocol/PROTOCOL_v3.md`, fixed before any held-out trace of Round 3 existed, at the commit tagged `protocol-v3-frozen`
+  (460e662). The freeze manifest, its RFC 3161 time stamp and the steps to verify them are in `round3/protocol/freeze_timestamp`; deviations are
+  in `round3/protocol/DEVIATIONS_v3.md`, and the reading rules of the development studies in `round3/protocol/reading_rules_cycle3.md`.
+- **Configurations:** Configuration A (assumed constants, independent stage times) and Configuration B (correlated stage times, execution scaling
+  measured on AWS Lambda, declared 6 s start-up). The held-out evaluation of Round 3 uses Configuration B.
+- **Code:** the run driver and policies (`round3/prism_r3`), the event engine (`round3/native`), the run plans (`round3/plans`), the analyses and
+  their independent checks (`round3/analysis`), and the tests (`round3/tests`).
+- **Results:** `round3/results` holds every table, figure, note and log of Round 3, with a provenance manifest that gives each table and figure
+  its SHA-256, script, commit, configuration, inputs and command; `round3/PROVENANCE.md` maps the principal results to their commands.
+- **AWS measurements:** sanitized invocation-level records and billing summaries in `round3/data/aws_sanitized`, without account identifiers,
+  request identifiers and resource names; the raw logs and billing exports are withheld because they contain these identifiers.
+- **Not in the repository:** the raw outputs of the Round-3 runs (about 0.9 GB), which the commands in `round3/PROVENANCE.md` regenerate; their
+  checksums are in `round3/results/run_checksums`.
+- **Licence:** none has been chosen yet (see "Access and license").
 
 ## Builds named in the article
 | Role | Commit (original identifier) |
@@ -50,10 +67,11 @@ independent proof of chronology. The original history is kept by the authors as 
 | Reporting build (Windows 11, pinned versions) | e00bc4e (fd8b01a) |
 | Frozen prespecification (21 Nov 2026) | 110ae1b (d16fbea) |
 | Closed-loop development runs (Linux) | 8030df7 (3edc386) |
-| Calibrated build of Table VIII (Linux, with the published patch) | 25e4b66 (92e3e68) |
+| Build of Table VIII: development runs under Configuration B (Linux, with the published patch) | 25e4b66 (92e3e68) |
 | Reproducibility index | c875932 (2c13534) |
 | Sanitized evidence summaries | 3c82c4c (bfe273c) |
-| Per-week outputs of the calibrated development runs | 7c38c5a (7c522ec) |
+| Per-week outputs of the development runs under Configuration B | 7c38c5a (7c522ec) |
+| Frozen protocol of Round 3 (9 Dec 2026) | 460e662, tag `protocol-v3-frozen` (no original identifier) |
 
 Reproduction: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) and `prism-repro/REPRODUCE.md`. Stored records cite
 original commit identifiers; translate them with `PROVENANCE_MAP.md`. Known limitations:

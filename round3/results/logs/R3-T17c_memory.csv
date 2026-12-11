@@ -1,0 +1,4 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-10T01:35:13Z,6.68,5.88,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/summarise_sweep.py <V38>/04_results/tables R3-T17c offset warm=<V38>/03_runs/dev_B cold=<V38>/03_runs/sweeps/dev_B_cold_offset
+2026-12-10T01:35:28Z,6.52,5.72,10,0.92,2.05,
+2026-12-10T01:35:28Z,,,,,,command exited with code 0

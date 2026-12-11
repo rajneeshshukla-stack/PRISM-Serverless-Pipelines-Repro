@@ -1,0 +1,47 @@
+# 2026-12-10T12:42:38Z bursts_study.py 04_results/tables R3-T19A_ sweeps/dev_A_bursts_six_hourly sweeps/dev_A_bursts_early_week (C5A; R2-Maj-18): unseen bursts 15-240 min after a known spike, irregular, and on another day, every rule with and without the same smoothing; Configuration A; repository at 9424dd9 (clean: 0 changes; bursts_study.py unchanged since the cycle-2 run, 38e515c); development traces 101-105; development (exploratory) evidence; reading rules R3-T19A of round3/protocol/reading_rules_cycle3.md (a2f1816), applied by bursts_reading.py (cf02819) and configuration_dependence.py (f273add)
+  workload  scenario  deadline_s                                   comparison  traces  cost_pct  cost_lo  cost_hi  viol_points  viol_lo  viol_hi  traces_fewer
+six_hourly      none        14.5                 PRISM vs PRISM, no smoothing       5      2.27    -1.30     5.84        -0.00    -0.23     0.23             2
+six_hourly      none        14.5                            PRISM vs PredHead       5     11.06    -0.43    22.55         0.12    -0.98     1.22             1
+six_hourly      none        14.5         PRISM vs QuantProv-q90, no smoothing       5      8.82    -0.12    17.76         0.21    -0.44     0.86             2
+six_hourly      none        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      4.27    -0.66     9.20         0.15    -0.78     1.08             1
+six_hourly      none        14.5                       PredHead+S vs PredHead       5      1.43    -1.19     4.04        -0.18    -0.67     0.32             1
+six_hourly  after_15        14.5                 PRISM vs PRISM, no smoothing       5      2.75    -0.59     6.10        -0.03    -0.27     0.21             3
+six_hourly  after_15        14.5                            PRISM vs PredHead       5     11.56    -0.49    23.61        -0.09    -1.28     1.10             1
+six_hourly  after_15        14.5         PRISM vs QuantProv-q90, no smoothing       5      8.57    -0.13    17.27         0.00    -0.51     0.51             2
+six_hourly  after_15        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      4.05    -0.67     8.77         0.06    -0.59     0.71             1
+six_hourly  after_15        14.5                       PredHead+S vs PredHead       5      1.39    -1.19     3.96         0.12    -0.64     0.87             1
+six_hourly  after_30        14.5                 PRISM vs PRISM, no smoothing       5      2.39    -1.43     6.21        -0.09    -0.40     0.22             3
+six_hourly  after_30        14.5                            PRISM vs PredHead       5     11.59     0.07    23.10        -0.12    -1.66     1.42             2
+six_hourly  after_30        14.5         PRISM vs QuantProv-q90, no smoothing       5      7.87     0.73    15.01        -0.03    -0.86     0.80             2
+six_hourly  after_30        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      3.92    -0.80     8.64        -0.12    -1.19     0.95             2
+six_hourly  after_30        14.5                       PredHead+S vs PredHead       5      1.42    -1.16     3.99        -0.09    -0.45     0.27             1
+six_hourly  after_60        14.5                 PRISM vs PRISM, no smoothing       5      3.09    -1.19     7.36        -0.06    -0.37     0.25             2
+six_hourly  after_60        14.5                            PRISM vs PredHead       5     14.07     2.53    25.62         0.18    -0.77     1.12             1
+six_hourly  after_60        14.5         PRISM vs QuantProv-q90, no smoothing       5     11.16     1.10    21.23         0.09    -0.67     0.85             2
+six_hourly  after_60        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      4.50    -1.39    10.40        -0.03    -0.95     0.89             2
+six_hourly  after_60        14.5                       PredHead+S vs PredHead       5      1.49    -1.23     4.22        -0.09    -0.34     0.16             1
+six_hourly after_120        14.5                 PRISM vs PRISM, no smoothing       5      3.02    -1.03     7.07        -0.24    -0.70     0.23             4
+six_hourly after_120        14.5                            PRISM vs PredHead       5     14.01     2.06    25.96         0.06    -0.99     1.11             2
+six_hourly after_120        14.5         PRISM vs QuantProv-q90, no smoothing       5     11.03     0.62    21.44         0.00    -1.00     1.00             3
+six_hourly after_120        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      4.94    -2.28    12.16        -0.06    -1.04     0.92             2
+six_hourly after_120        14.5                       PredHead+S vs PredHead       5      1.48    -1.24     4.20        -0.09    -0.45     0.27             1
+six_hourly after_240        14.5                 PRISM vs PRISM, no smoothing       5      2.83    -1.91     7.57         0.09    -0.37     0.55             2
+six_hourly after_240        14.5                            PRISM vs PredHead       5     13.16     2.11    24.21         0.21    -0.85     1.27             1
+six_hourly after_240        14.5         PRISM vs QuantProv-q90, no smoothing       5     10.45     2.13    18.77         0.27    -0.46     1.00             2
+six_hourly after_240        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      4.76    -1.22    10.74         0.18    -0.79     1.15             2
+six_hourly after_240        14.5                       PredHead+S vs PredHead       5      1.49    -1.27     4.26        -0.18    -0.67     0.32             1
+six_hourly irregular        14.5                 PRISM vs PRISM, no smoothing       5      5.56     1.02    10.10        -0.27    -1.16     0.62             3
+six_hourly irregular        14.5                            PRISM vs PredHead       5     24.25    13.25    35.25        -1.46    -4.58     1.66             3
+six_hourly irregular        14.5         PRISM vs QuantProv-q90, no smoothing       5     12.22    -0.86    25.29        -0.60    -1.87     0.68             3
+six_hourly irregular        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      5.05   -10.44    20.55        -0.42    -1.30     0.46             3
+six_hourly irregular        14.5                       PredHead+S vs PredHead       5      2.11    -1.44     5.65        -0.21    -0.83     0.41             3
+early_week      none        14.5                 PRISM vs PRISM, no smoothing       5      2.47     1.69     3.25        -0.09    -0.25     0.08             2
+early_week      none        14.5                            PRISM vs PredHead       5      7.20    -0.93    15.32         0.54    -0.13     1.20             1
+early_week      none        14.5         PRISM vs QuantProv-q90, no smoothing       5      7.47     2.80    12.14         0.39    -0.23     1.01             2
+early_week      none        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      0.93    -1.25     3.10         0.03    -0.05     0.11             0
+early_week      none        14.5                       PredHead+S vs PredHead       5      0.38     0.03     0.74         0.06    -0.04     0.16             0
+early_week other_day        14.5                 PRISM vs PRISM, no smoothing       5      2.52     2.32     2.71        -0.03    -0.23     0.17             1
+early_week other_day        14.5                            PRISM vs PredHead       5      8.56    -1.58    18.69         0.60    -0.18     1.37             1
+early_week other_day        14.5         PRISM vs QuantProv-q90, no smoothing       5      8.75     1.98    15.53         0.42    -0.40     1.24             2
+early_week other_day        14.5 QuantProv-q90 vs QuantProv-q90, no smoothing       5      0.97    -1.29     3.22         0.06    -0.15     0.27             1
+early_week other_day        14.5                       PredHead+S vs PredHead       5      0.38     0.03     0.73         0.03    -0.05     0.11             0

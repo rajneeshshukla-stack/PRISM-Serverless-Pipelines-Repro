@@ -1,0 +1,7 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-10T04:23:08Z,8.43,7.68,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/summarise_sweep.py <V38>/04_results/tables R3-T29 floor khf=<V38>/03_runs/sweeps/dev_B_cold_hit_floor
+2026-12-10T04:23:23Z,8.43,7.71,2,0.01,0.02,
+2026-12-10T04:23:23Z,,,,,,command exited with code 0
+2026-12-10T04:23:23Z,8.43,7.69,,,,"before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/summarise_sweep.py <V38>/04_results/tables R3-T29b floor khf=<V38>/03_runs/sweeps/dev_B_cold_hit_floor --base=PRISM, cold-hit floor 0.001"
+2026-12-10T04:23:38Z,8.43,7.69,2,0.01,0.02,
+2026-12-10T04:23:38Z,,,,,,command exited with code 0

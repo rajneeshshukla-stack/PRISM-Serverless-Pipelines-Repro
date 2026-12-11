@@ -1,0 +1,9 @@
+# 2026-12-10T04:04:46Z verify_sweep.py (repository at 8c3ce6c, clean: 0 changes) on R3-T21_means.csv and R3-T21_paired.csv; level as in R3-T21_huawei.log
+## self-test on a copy with two planted errors (Static's cost +1 USD; PRISM's weeks met against Scheduled changed by 1): expected 2 differences, exit 1
+DIFFERENCE means ('huawei', 12.0, 'Static') cost (values not shown)
+DIFFERENCE paired ('huawei', 12.0, 'Scheduled') base_weeks_met (values not shown)
+1 levels; 554 numbers and settings compared with R3-T21_means.csv and R3-T21_paired.csv; largest relative difference 6.19e-04; 2 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+self-test exit 1
+## the tables as written
+1 levels; 554 numbers and settings compared with R3-T21_means.csv and R3-T21_paired.csv; largest relative difference 4.54e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0

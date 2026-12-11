@@ -1,0 +1,3 @@
+deadline_s,weeks,windows,violating_pct,late_share_pct,late_records_in_violating_windows_pct,violating_windows_with_burst_pct,weeks_with_late_share_above_1pct
+12,160,107520,1.74479,0.242101,16.8206,98.9872,0
+14.5,160,107520,0.482701,0.0598948,17.8807,99.6146,0

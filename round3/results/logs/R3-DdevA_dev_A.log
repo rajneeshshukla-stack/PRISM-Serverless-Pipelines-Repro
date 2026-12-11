@@ -1,0 +1,2 @@
+# 2026-12-09T21:25:35Z diagnostics.py <sweeps/dev_A> 04_results/tables --prefix=R3-DdevA --forecasts=03_runs/dev_B/forecasts, from r3_runner at 460e662 (clean: 0 changes); development traces 101-105, Configuration A (memory 1024 MB for R2-Maj-06's strata)
+# exit 0 at 2026-12-09T21:25:50Z; printed tables in R3-DdevA_dev_A.out

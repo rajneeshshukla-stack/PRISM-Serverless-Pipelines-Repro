@@ -1,0 +1,18 @@
+case,deadline_s,eps,epochs,only_exact_feasible,neither_feasible,gap_median_pct,gap_p95_pct,gap_max_pct,gap_all_levels_median_pct,gap_all_levels_p95_pct,ms_exact,ms_published
+as modelled,12,0.005,120,10,0,5.065,7.089,9.463,3.33,5.69,3.918,5.452
+as modelled,12,0.01,120,3,0,3.74,5.863,6.835,2.424,3.595,3.875,5.537
+as modelled,12,0.03,120,0,0,2.463,3.824,4.64,1.765,2.488,4.084,5.672
+as modelled,12,0.08,90,0,0,1.288,2.499,3.021,0.9815,2.324,4.201,5.611
+as modelled,12,0.1,30,0,0,1.285,1.961,2.405,1.04,1.583,5.022,5.78
+as modelled,14.5,0.005,120,0,0,2.687,4.352,5.806,1.879,2.516,3.801,5.426
+as modelled,14.5,0.01,120,0,0,1.207,2.758,3.674,0.9845,2.102,3.747,5.419
+as modelled,14.5,0.02,120,0,0,1.204,2.146,2.473,0.98,1.82,3.787,5.373
+as modelled,14.5,0.03,120,0,0,1.204,2.146,2.473,0.98,1.82,3.832,5.307
+one stage 3x the cold-hit probability (load),12,0.01,120,8,0,6.178,9.352,10.42,4.84,7.028,3.949,5.388
+one stage 3x the cold-hit probability (load),14.5,0.01,120,0,0,3.69,5.837,6.824,3.097,5.242,3.76,5.42
+one stage 3x the cold-hit probability (transform),12,0.01,120,4,0,2.254,3.692,4.689,1.006,1.896,3.618,5.593
+one stage 3x the cold-hit probability (transform),14.5,0.01,120,0,0,0.7664,1.392,1.79,0.4732,0.772,3.593,5.357
+one stage starts 3x slower (load),12,0.01,120,9,0,6.331,9.551,10.42,5.031,7.324,4.195,5.854
+one stage starts 3x slower (load),14.5,0.01,120,3,0,8.869,12.44,13.99,7.27,10.93,3.577,5.415
+one stage starts 3x slower (transform),12,0.01,120,4,0,2.25,3.727,4.253,0.996,1.754,3.805,5.581
+one stage starts 3x slower (transform),14.5,0.01,120,0,0,2.075,3.236,3.737,1.117,1.998,3.778,5.301

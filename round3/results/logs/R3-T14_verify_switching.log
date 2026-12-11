@@ -1,0 +1,44 @@
+# 2026-12-10T05:00:25Z verify_switching.py (repository at 2a1213e, clean: 0 changes; written in 9ffc3b5 before the study ran) on R3-T14a and R3-T14b
+## self-test on a copy with three planted errors (one summary cost x1.001; one summary trace count -1; one zero-overhead run's violating windows +0.01 points, which the anchor and the summary must both catch): expected at least 3 differences, exit 1
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '0', 'none') violating_pct (values not shown)
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '0', 'none') points_vs_1024 (values not shown)
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '0', 'none') points_lo (values not shown)
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '0', 'none') points_hi (values not shown)
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '2', 'gap') cost (values not shown)
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '10', 'gap') traces (values not shown)
+ANCHOR DIFFERS 101 stationary PRISM|auto|0.03|D14.5 violating_pct (values not shown)
+472 numbers compared (36 summary rows recomputed from 720 runs; 20 zero-overhead runs anchored to the stored test weeks); largest relative difference 9.97e-04; 7 above tolerance or missing
+self-test exit 1
+## the tables as written
+472 numbers compared (36 summary rows recomputed from 720 runs; 20 zero-overhead runs anchored to the stored test weeks); largest relative difference 3.43e-05; 0 above tolerance or missing
+exit 0
+
+# 2026-12-10T07:08:51Z rerun after the audit of cycle 2 (C2-11; repository at 790c7bd, clean: 0 changes): relative differences against the value itself, and the largest absolute difference of the cost percentages reported
+## self-test on a copy with three planted errors (one summary cost x1.001; one summary trace count -1; one zero-overhead run's violating windows +0.01 points): expected at least 3 differences, exit 1
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '2', 'gap') cost (values not shown)
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '2', 'overlap') traces (values not shown)
+DIFFERENCE ('0.005', 'memory chosen hourly', '0', 'none') violating_pct (values not shown)
+DIFFERENCE ('0.005', 'memory chosen hourly', '0', 'none') points_vs_1024 (values not shown)
+DIFFERENCE ('0.005', 'memory chosen hourly', '0', 'none') points_lo (values not shown)
+DIFFERENCE ('0.005', 'memory chosen hourly', '0', 'none') points_hi (values not shown)
+DIFFERENCE ('0.02', 'memory chosen hourly', '5', 'overlap') points_lo (values not shown)
+472 numbers compared (36 summary rows recomputed from 720 runs; 20 zero-overhead runs anchored to the stored test weeks); largest absolute difference 4.88e-04 points over the cost percentages (tolerance 2e-3); largest relative difference 9.20e-02; 7 above tolerance or missing
+self-test exit 1
+## the tables as written
+DIFFERENCE ('0.02', 'memory chosen hourly', '5', 'overlap') points_lo -0.019976 -0.019973960139537172
+472 numbers compared (36 summary rows recomputed from 720 runs; 20 zero-overhead runs anchored to the stored test weeks); largest absolute difference 4.88e-04 points over the cost percentages (tolerance 2e-3); largest relative difference 1.02e-04; 1 above tolerance or missing
+exit 1
+# 2026-12-10T07:09:34Z the rerun above used a relative-to-value metric as a trial; it flagged R3-T14b's points_lo -0.019976 against -0.019974 recomputed (2e-6 points: differences of percentages carry their inputs' absolute rounding). The unit-appropriate max(1, |value|) metric is restored (dd8ec18) and the reports keep the largest absolute difference; rerun below
+
+# 2026-12-10T07:09:38Z rerun after the audit of cycle 2 (C2-11, final metric; repository at dd8ec18, clean: 0 changes): differences divided by max(1, |value|), the largest absolute difference of the cost percentages reported
+## self-test on a copy with three planted errors (one summary cost x1.001; one summary trace count -1; one zero-overhead run's violating windows +0.01 points): expected at least 3 differences, exit 1
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '2', 'gap') cost (values not shown)
+DIFFERENCE ('validation-selected', 'memory chosen hourly', '2', 'overlap') traces (values not shown)
+DIFFERENCE ('0.005', 'memory chosen hourly', '0', 'none') violating_pct (values not shown)
+DIFFERENCE ('0.005', 'memory chosen hourly', '0', 'none') points_vs_1024 (values not shown)
+DIFFERENCE ('0.005', 'memory chosen hourly', '0', 'none') points_hi (values not shown)
+472 numbers compared (36 summary rows recomputed from 720 runs; 20 zero-overhead runs anchored to the stored test weeks); largest absolute difference 4.88e-04 points over the cost percentages (tolerance 2e-3); largest relative difference 1.06e-03; 5 above tolerance or missing
+self-test exit 1
+## the tables as written
+472 numbers compared (36 summary rows recomputed from 720 runs; 20 zero-overhead runs anchored to the stored test weeks); largest absolute difference 4.88e-04 points over the cost percentages (tolerance 2e-3); largest relative difference 3.43e-05; 0 above tolerance or missing
+exit 0

@@ -1,0 +1,3 @@
+# 2026-12-09T22:41:42Z verify_sweep.py (repository at 4e31fac + new file round3/analysis/verify_sweep.py, committed after this run; self-test in R3-T17_verify_sweep.log) on R3-T15_means.csv and R3-T15_paired.csv; levels as in R3-T15_stage_correlation_sweep.log
+6 levels; 2048 numbers and settings compared with R3-T15_means.csv and R3-T15_paired.csv; largest relative difference 4.77e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0

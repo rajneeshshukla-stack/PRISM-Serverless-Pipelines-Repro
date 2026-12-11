@@ -1,0 +1,74 @@
+# 2026-12-09T21:25:50Z verify_diagnostics.py <sweeps/dev_A> 04_results/tables --prefix=R3-DdevA --forecasts=03_runs/dev_B/forecasts, repository at 4e31fac (clean: 0 changes)
+  reliability: 55 rows (0 in the table not recomputed), 336 numbers, largest relative difference 4.52e-06
+  cold_start_strata: 109 rows (0 in the table not recomputed), 763 numbers, largest relative difference 3.23e-06
+  erlang_b_by_phase: 12 rows (0 in the table not recomputed), 252 numbers, largest relative difference 4.60e-06
+  intervals: 9 rows (0 in the table not recomputed), 27 numbers, largest relative difference 2.49e-06
+  fallback_causes: 16 rows (0 in the table not recomputed), 32 numbers, largest relative difference 2.10e-06
+  fallback_by_trace: 10 rows (0 in the table not recomputed), 40 numbers, largest relative difference 4.76e-07
+  smoothing: 2 rows (0 in the table not recomputed), 10 numbers, largest relative difference 1.33e-06
+  window_volume: 4 rows (0 in the table not recomputed), 24 numbers, largest relative difference 0.00e+00
+  violating_window_causes: 10 rows (0 in the table not recomputed), 20 numbers, largest relative difference 1.00e-06
+  late_record_concentration: 2 rows (0 in the table not recomputed), 14 numbers, largest relative difference 1.21e-06
+  cold_stages_per_record: 10 rows (0 in the table not recomputed), 30 numbers, largest relative difference 4.21e-06
+5 traces; 1548 numbers compared with R3-DdevA_*.csv over 11 tables; largest relative difference 4.60e-06; 0 above 1e-5; 0 rows not found
+# exit 0 at 2026-12-09T21:26:27Z
+
+# 2026-12-10T06:07:11Z rerun with the relative metric (repository at a145a91, clean: 0 changes): every difference divided by the value itself (floor 1e-6), not by max(1, |value|); the earlier checks above used the latter, an absolute tolerance for values below 1
+## the tables as written
+Traceback (most recent call last):
+  File "<repository>\round3\analysis\verify_diagnostics.py", line 298, in <module>
+    E, W, M = collect(run, o.get("forecasts", os.path.join(run, "forecasts")))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository>\round3\analysis\verify_diagnostics.py", line 100, in collect
+    fc = np.load(os.path.join(fdir, f"trace_{sd}.npz"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<env>\sci\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<home>\\trace_101.npz'
+exit 1
+## self-test on a copy with two planted errors (reliability row 45 observed 9.68295e-05 x1.001; fallback_causes row 0 epochs +1): expected at least 2 differences, exit 1
+Traceback (most recent call last):
+  File "<repository>\round3\analysis\verify_diagnostics.py", line 298, in <module>
+    E, W, M = collect(run, o.get("forecasts", os.path.join(run, "forecasts")))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository>\round3\analysis\verify_diagnostics.py", line 100, in collect
+    fc = np.load(os.path.join(fdir, f"trace_{sd}.npz"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<env>\sci\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<home>\\trace_101.npz'
+self-test exit 1
+
+# 2026-12-10T06:08:02Z the two runs above stopped before checking anything: the --forecasts argument was passed unquoted and split at the space in the folder name (a fault of the calling script, not of the verifier); rerun with the argument quoted (repository at a145a91, clean: 0 changes)
+## the tables as written
+  reliability: 55 rows (0 in the table not recomputed), 336 numbers, largest relative difference 4.75e-06
+  cold_start_strata: 109 rows (0 in the table not recomputed), 763 numbers, largest relative difference 4.32e-06
+  erlang_b_by_phase: 12 rows (0 in the table not recomputed), 252 numbers, largest relative difference 4.60e-06
+  intervals: 9 rows (0 in the table not recomputed), 27 numbers, largest relative difference 2.49e-06
+  fallback_causes: 16 rows (0 in the table not recomputed), 32 numbers, largest relative difference 2.10e-06
+  fallback_by_trace: 10 rows (0 in the table not recomputed), 40 numbers, largest relative difference 3.20e-06
+  smoothing: 2 rows (0 in the table not recomputed), 10 numbers, largest relative difference 1.33e-06
+  window_volume: 4 rows (0 in the table not recomputed), 24 numbers, largest relative difference 0.00e+00
+  violating_window_causes: 10 rows (0 in the table not recomputed), 20 numbers, largest relative difference 1.00e-06
+  late_record_concentration: 2 rows (0 in the table not recomputed), 14 numbers, largest relative difference 4.32e-06
+  cold_stages_per_record: 10 rows (0 in the table not recomputed), 30 numbers, largest relative difference 4.21e-06
+5 traces; 1548 numbers compared with R3-DdevA_*.csv over 11 tables; largest relative difference 4.75e-06; 0 above 1e-5; 0 rows not found
+exit 0
+## self-test on a copy with two planted errors (the copy prepared above: reliability row 45 observed 9.68295e-05 x1.001; fallback_causes row 0 epochs +1): expected at least 2 differences, exit 1
+DIFF reliability (14.5, 'realised', 0, 0.0005) observed 9.69263e-05 9.682952470536159e-05
+DIFF fallback_causes (np.float64(12.0), 'bursty', 'concurrency: no level of the capacity grid meets the budget') epochs 194 193
+  reliability: 55 rows (0 in the table not recomputed), 336 numbers, largest relative difference 9.99e-04
+  cold_start_strata: 109 rows (0 in the table not recomputed), 763 numbers, largest relative difference 4.32e-06
+  erlang_b_by_phase: 12 rows (0 in the table not recomputed), 252 numbers, largest relative difference 4.60e-06
+  intervals: 9 rows (0 in the table not recomputed), 27 numbers, largest relative difference 2.49e-06
+  fallback_causes: 16 rows (0 in the table not recomputed), 32 numbers, largest relative difference 5.18e-03
+  fallback_by_trace: 10 rows (0 in the table not recomputed), 40 numbers, largest relative difference 3.20e-06
+  smoothing: 2 rows (0 in the table not recomputed), 10 numbers, largest relative difference 1.33e-06
+  window_volume: 4 rows (0 in the table not recomputed), 24 numbers, largest relative difference 0.00e+00
+  violating_window_causes: 10 rows (0 in the table not recomputed), 20 numbers, largest relative difference 1.00e-06
+  late_record_concentration: 2 rows (0 in the table not recomputed), 14 numbers, largest relative difference 4.32e-06
+  cold_stages_per_record: 10 rows (0 in the table not recomputed), 30 numbers, largest relative difference 4.21e-06
+5 traces; 1548 numbers compared with R3-DdevA_*.csv over 11 tables; largest relative difference 5.18e-03; 2 above 1e-5; 0 rows not found
+self-test exit 1

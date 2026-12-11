@@ -1,0 +1,15 @@
+# 2026-12-10T10:29:38Z verify_sweep.py (repository at f273add, clean: 0 changes; verify_sweep.py unchanged since 19b594e) on R3-T16A_means.csv and R3-T16A_paired.csv; levels as in R3-T16A_startup_sweep.log. Agreement: relative difference to max(1, |value|) at most 1e-5, so below 1 an absolute 1e-5 (1/1000 of the two decimals shown for USD, percent and points)
+## self-test on a copy with four planted errors (cost of QuantProv-q90 at 8 s, 14.5 s +1 USD; one memory size in MemAdapt-q90's selections at 0.5 s, 14.5 s; PRISM's weeks met against QuantProv-q90 at 6 s, 14.5 s -1; a 0.1% relative error on the smallest paired violating-window difference in [0.1, 1) points, chosen by the planting code): expected 4 differences, exit 1
+planted R3-T16A_means.csv {'startup_s': '8', 'deadline_s': '14.5', 'method': 'QuantProv-q90'} cost +1 USD
+planted R3-T16A_means.csv {'startup_s': '0.5', 'deadline_s': '14.5', 'method': 'MemAdapt-q90'} selected one selection's memory size swapped (1024 <-> 2048)
+planted R3-T16A_paired.csv {'startup_s': '6', 'deadline_s': '14.5', 'comparator': 'QuantProv-q90'} base_weeks_met -1
+planted R3-T16A_paired.csv {'startup_s': '2', 'deadline_s': '14.5', 'comparator': 'Reactive'} viol_points x 1.001 (0.1% relative error on the smallest such value in [0.1, 1) points)
+DIFFERENCE means ('0.5', 14.5, 'MemAdapt-q90') selected 0.3@2048 0.3@1024 0.3@1024 0.2@1024 0.3@1024 0.3@1024 0.3@1024 0.3@1024 0.2@1024 0.3@1024
+DIFFERENCE means ('8', 14.5, 'QuantProv-q90') cost 1632.93 1631.9276094743211
+DIFFERENCE paired ('2', 14.5, 'Reactive') viol_points -0.126614 -0.12648809523809523
+DIFFERENCE paired ('6', 14.5, 'QuantProv-q90') base_weeks_met 8 9
+7 levels; 1404 numbers and settings compared with R3-T16A_means.csv and R3-T16A_paired.csv; largest relative difference 6.14e-04; 4 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+self-test exit 1
+## the tables as written
+7 levels; 1404 numbers and settings compared with R3-T16A_means.csv and R3-T16A_paired.csv; largest relative difference 4.71e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0

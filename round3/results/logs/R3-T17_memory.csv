@@ -1,0 +1,10 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-09T22:35:04Z,6.11,5.25,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/summarise_sweep.py <V38>/04_results/tables R3-T17 ingredient A=<V38>/03_runs/sweeps/dev_A A+correlation=<V38>/03_runs/sweeps/dev_A_plus_correlation A+scaling=<V38>/03_runs/sweeps/dev_A_plus_scaling A+startup=<V38>/03_runs/sweeps/dev_A_plus_startup B=<V38>/03_runs/dev_B
+2026-12-09T22:35:19Z,6.29,5.42,10,0.90,2.02,
+2026-12-09T22:35:19Z,,,,,,command exited with code 0
+2026-12-09T22:40:20Z,6.05,5.23,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_sweep.py <V38>/04_results/tables R3-T17 ingredient A=<V38>/03_runs/sweeps/dev_A A+correlation=<V38>/03_runs/sweeps/dev_A_plus_correlation A+scaling=<V38>/03_runs/sweeps/dev_A_plus_scaling A+startup=<V38>/03_runs/sweeps/dev_A_plus_startup B=<V38>/03_runs/dev_B
+2026-12-09T22:40:36Z,6.18,5.32,10,0.90,2.02,
+2026-12-09T22:40:36Z,,,,,,command exited with code 0
+2026-12-09T22:41:20Z,6.19,5.37,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_sweep.py <V38>/04_results/tables R3-T17 ingredient A=<V38>/03_runs/sweeps/dev_A A+correlation=<V38>/03_runs/sweeps/dev_A_plus_correlation A+scaling=<V38>/03_runs/sweeps/dev_A_plus_scaling A+startup=<V38>/03_runs/sweeps/dev_A_plus_startup B=<V38>/03_runs/dev_B
+2026-12-09T22:41:35Z,6.16,5.32,10,0.92,2.05,
+2026-12-09T22:41:35Z,,,,,,command exited with code 0

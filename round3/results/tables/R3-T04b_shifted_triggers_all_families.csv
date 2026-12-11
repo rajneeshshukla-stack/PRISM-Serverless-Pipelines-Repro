@@ -1,0 +1,10 @@
+family,mean_cost_usd,mean_violating_pct,violating_half_width,traces_meeting_2pct,traces,prism_minus_family_cost_pct,cost_half_width,prism_minus_family_points,points_half_width
+PRISM,1058.0,2.38,2.11,3,5,,,,
+QuantProv-q90,1061.0,2.32,1.62,3,5,-0.3,3.8,0.06,0.56
+QuantProv-q99,1149.0,1.49,0.82,4,5,-8.0,4.7,0.89,1.51
+PredHead+S,930.0,6.52,3.09,0,5,13.6,6.7,-4.14,1.77
+PredHead,879.0,19.02,5.11,0,5,20.2,6.3,-16.64,4.05
+Reactive,1354.0,2.38,0.97,2,5,-21.8,9.3,0.0,2.49
+Static,1291.0,1.19,1.23,4,5,-17.3,11.9,1.19,2.14
+Scheduled,1181.0,1.46,1.21,4,5,-10.2,10.6,0.92,2.2
+On-demand,868.0,19.32,0.5,0,5,21.9,11.0,-16.93,1.71

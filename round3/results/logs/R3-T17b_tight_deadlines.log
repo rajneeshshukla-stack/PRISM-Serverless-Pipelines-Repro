@@ -1,0 +1,160 @@
+# 2026-12-10T01:13:41Z summarise_sweep.py 04_results/tables R3-T17b deadlines, level tight = sweeps/dev_B_tight_deadlines (Configuration B; deadlines 10, 9 and 8 s; PRISM, PRISM+screen, MemAdapt-q90; on-demand 1024 and 2048 MB; code 460e662); repository at d4f36d0 (clean: 0 changes); development traces 101-105; development evidence; reading rule CYCLE_LOG.md 01:08Z
+deadlines  deadline_s             method      kind    cost  violating_pct  weeks_met  weeks  memory_2048_or_more_pct                                     selected
+    tight         8.0 On demand, 1024 MB reference 1004.09         100.00          0     20                      0.0                                             
+    tight         9.0 On demand, 1024 MB reference 1004.09         100.00          0     20                      0.0                                             
+    tight        10.0 On demand, 1024 MB reference 1004.09         100.00          0     20                      0.0                                             
+    tight         8.0 On demand, 2048 MB reference 1154.01         100.00          0     20                    100.0                                             
+    tight         9.0 On demand, 2048 MB reference 1154.01         100.00          0     20                    100.0                                             
+    tight        10.0 On demand, 2048 MB reference 1154.01          58.99          0     20                    100.0                                             
+    tight         8.0       MemAdapt-q90  selected 1593.14         100.00          0     20                    100.0 0.3@3008 0.2@3008 0.3@3008 0.2@3008 0.3@3008
+    tight         9.0       MemAdapt-q90  selected 1593.14         100.00          0     20                    100.0 0.3@3008 0.2@3008 0.3@3008 0.2@3008 0.3@3008
+    tight        10.0       MemAdapt-q90  selected 4306.74           2.75          4     20                    100.0 2.5@3008 2.5@3008 2.7@3008 2.1@3008 2.2@3008
+    tight         8.0              PRISM  selected 1392.86         100.00          0     20                    100.0                          0.3 0.3 0.3 0.3 0.3
+    tight         9.0              PRISM  selected 1381.03         100.00          0     20                     80.0                          0.2 0.2 0.2 0.3 0.5
+    tight        10.0              PRISM  selected 3072.48           4.62          0     20                    100.0                 0.001 0.001 0.001 0.001 0.01
+    tight         8.0       PRISM+screen  selected 2044.13         100.00          0     20                    100.0                0.001 0.001 0.001 0.001 0.001
+    tight         9.0       PRISM+screen  selected 2044.13         100.00          0     20                    100.0                0.001 0.001 0.001 0.001 0.001
+    tight        10.0       PRISM+screen  selected 2493.74           5.74          0     20                    100.0                     0.01 0.01 0.01 0.01 0.01
+deadlines  deadline_s         comparator  cost_pct  cost_lo  cost_hi  viol_points  viol_lo  viol_hi  base_weeks_met  comparator_weeks_met
+    tight         8.0       MemAdapt-q90    -12.54   -17.29    -7.79         0.00     0.00     0.00               0                     0
+    tight         8.0       PRISM+screen    -31.86   -32.10   -31.61         0.00     0.00     0.00               0                     0
+    tight         8.0 On demand, 1024 MB     38.76    31.47    46.05         0.00     0.00     0.00               0                     0
+    tight         8.0 On demand, 2048 MB     20.73    14.39    27.08         0.00     0.00     0.00               0                     0
+    tight         9.0       MemAdapt-q90    -13.28   -19.20    -7.36         0.00     0.00     0.00               0                     0
+    tight         9.0       PRISM+screen    -32.45   -34.08   -30.83         0.00     0.00     0.00               0                     0
+    tight         9.0 On demand, 1024 MB     37.59    28.38    46.81         0.00     0.00     0.00               0                     0
+    tight         9.0 On demand, 2048 MB     19.72    11.70    27.74         0.00     0.00     0.00               0                     0
+    tight        10.0       MemAdapt-q90    -28.66   -36.67   -20.65         1.88     1.49     2.26               0                     4
+    tight        10.0       PRISM+screen     23.09     6.59    39.60        -1.12    -2.08    -0.17               0                     0
+    tight        10.0 On demand, 1024 MB    206.18   159.03   253.33       -95.38   -95.90   -94.86               0                     0
+    tight        10.0 On demand, 2048 MB    166.40   125.39   207.42       -54.37   -54.86   -53.87               0                     0
+exit 0
+## fallback epochs by cause (tight_deadlines.py)
+ deadline_s       family  traces  epochs  feasible_pct  latency_pct  latency_lo  latency_hi  concurrency_pct  latency_epochs  latency_escalated  concurrency_epochs  concurrency_escalated  mean_P_feasible  mean_P_latency  mean_P_concurrency  charge_latency_pct
+        8.0        PRISM       5   40320       100.000          0.0       0.000       0.000            0.000               0                  0                   0                      0          133.284             NaN                 NaN                 0.0
+        8.0 PRISM+screen       5   40320         0.000        100.0     100.000     100.000            0.000           40320                  0                   0                      0              NaN         133.636                 NaN               100.0
+        9.0        PRISM       5   40320        99.995          0.0       0.000       0.000            0.005               0                  0                   2                      2          161.091             NaN             146.500                 0.0
+        9.0 PRISM+screen       5   40320         0.000        100.0     100.000     100.000            0.000           40320                  0                   0                      0              NaN         133.636                 NaN               100.0
+       10.0        PRISM       5   40320        14.122         80.0      24.471     135.529            5.878           32256              32228                2370                   2362          258.728         299.324             202.905                80.0
+       10.0 PRISM+screen       5   40320        69.090          0.0       0.000       0.000           30.910               0                  0               12463                  12426          263.660             NaN             229.408                 0.0
+ deadline_s  seed prism_param screen_param  same_setting  epochs_with_different_decisions  epochs
+       10.0   101       0.001         0.01         False                             5993    8064
+        9.0   101         0.2        0.001         False                             8064    8064
+        8.0   101         0.3        0.001         False                             8064    8064
+       10.0   102       0.001         0.01         False                             5445    8064
+        9.0   102         0.2        0.001         False                             8064    8064
+        8.0   102         0.3        0.001         False                             8064    8064
+       10.0   103       0.001         0.01         False                             5764    8064
+        9.0   103         0.2        0.001         False                             8064    8064
+        8.0   103         0.3        0.001         False                             8064    8064
+       10.0   104       0.001         0.01         False                             5263    8064
+        9.0   104         0.3        0.001         False                             8064    8064
+        8.0   104         0.3        0.001         False                             8064    8064
+       10.0   105        0.01         0.01          True                                0    8064
+        9.0   105         0.5        0.001         False                             8064    8064
+        8.0   105         0.3        0.001         False                             8064    8064
+largest difference between these cause shares and the driver's recorded shares: 5.55e-17
+exit 0
+
+## 2026-12-10T01:18:27Z rerun of tight_deadlines.py at 5865278 (clean: 0 changes), which adds R3-T17b_memory_by_cause.csv (added after the first run: which size each variant chose in each kind of epoch; post hoc, descriptive)
+ deadline_s       family  traces  epochs  feasible_pct  latency_pct  latency_lo  latency_hi  concurrency_pct  latency_epochs  latency_escalated  concurrency_epochs  concurrency_escalated  mean_P_feasible  mean_P_latency  mean_P_concurrency  charge_latency_pct
+        8.0        PRISM       5   40320       100.000          0.0       0.000       0.000            0.000               0                  0                   0                      0          133.284             NaN                 NaN                 0.0
+        8.0 PRISM+screen       5   40320         0.000        100.0     100.000     100.000            0.000           40320                  0                   0                      0              NaN         133.636                 NaN               100.0
+        9.0        PRISM       5   40320        99.995          0.0       0.000       0.000            0.005               0                  0                   2                      2          161.091             NaN             146.500                 0.0
+        9.0 PRISM+screen       5   40320         0.000        100.0     100.000     100.000            0.000           40320                  0                   0                      0              NaN         133.636                 NaN               100.0
+       10.0        PRISM       5   40320        14.122         80.0      24.471     135.529            5.878           32256              32228                2370                   2362          258.728         299.324             202.905                80.0
+       10.0 PRISM+screen       5   40320        69.090          0.0       0.000       0.000           30.910               0                  0               12463                  12426          263.660             NaN             229.408                 0.0
+ deadline_s  seed prism_param screen_param  same_setting  epochs_with_different_decisions  epochs
+       10.0   101       0.001         0.01         False                             5993    8064
+        9.0   101         0.2        0.001         False                             8064    8064
+        8.0   101         0.3        0.001         False                             8064    8064
+       10.0   102       0.001         0.01         False                             5445    8064
+        9.0   102         0.2        0.001         False                             8064    8064
+        8.0   102         0.3        0.001         False                             8064    8064
+       10.0   103       0.001         0.01         False                             5764    8064
+        9.0   103         0.2        0.001         False                             8064    8064
+        8.0   103         0.3        0.001         False                             8064    8064
+       10.0   104       0.001         0.01         False                             5263    8064
+        9.0   104         0.3        0.001         False                             8064    8064
+        8.0   104         0.3        0.001         False                             8064    8064
+       10.0   105        0.01         0.01          True                                0    8064
+        9.0   105         0.5        0.001         False                             8064    8064
+        8.0   105         0.3        0.001         False                             8064    8064
+ deadline_s       family       cause  memory_mb  epochs
+        8.0        PRISM    feasible       2048   40320
+        8.0 PRISM+screen     latency       3008   40320
+        9.0        PRISM concurrency       1024       2
+        9.0        PRISM    feasible       1024    8062
+        9.0        PRISM    feasible       2048   32256
+        9.0 PRISM+screen     latency       3008   40320
+       10.0        PRISM concurrency       2048     504
+       10.0        PRISM concurrency       3008    1866
+       10.0        PRISM    feasible       2048    2976
+       10.0        PRISM    feasible       3008    2718
+       10.0        PRISM     latency       2048    1776
+       10.0        PRISM     latency       3008   30480
+       10.0 PRISM+screen concurrency       2048    3525
+       10.0 PRISM+screen concurrency       3008    8938
+       10.0 PRISM+screen    feasible       2048   14271
+       10.0 PRISM+screen    feasible       3008   13586
+largest difference between these cause shares and the driver's recorded shares: 5.55e-17
+exit 0
+# the three earlier tables are byte-identical to those of the first run (cmp)
+
+## 2026-12-10T01:21:37Z rerun of tight_deadlines.py at 14fe270 (clean: 0 changes), which adds R3-T17b_warm_bounds.csv (added after the first run: the share of each test week's windows violating the target with every record warm, per size and deadline; post hoc, descriptive)
+ deadline_s       family  traces  epochs  feasible_pct  latency_pct  latency_lo  latency_hi  concurrency_pct  latency_epochs  latency_escalated  concurrency_epochs  concurrency_escalated  mean_P_feasible  mean_P_latency  mean_P_concurrency  charge_latency_pct
+        8.0        PRISM       5   40320       100.000          0.0       0.000       0.000            0.000               0                  0                   0                      0          133.284             NaN                 NaN                 0.0
+        8.0 PRISM+screen       5   40320         0.000        100.0     100.000     100.000            0.000           40320                  0                   0                      0              NaN         133.636                 NaN               100.0
+        9.0        PRISM       5   40320        99.995          0.0       0.000       0.000            0.005               0                  0                   2                      2          161.091             NaN             146.500                 0.0
+        9.0 PRISM+screen       5   40320         0.000        100.0     100.000     100.000            0.000           40320                  0                   0                      0              NaN         133.636                 NaN               100.0
+       10.0        PRISM       5   40320        14.122         80.0      24.471     135.529            5.878           32256              32228                2370                   2362          258.728         299.324             202.905                80.0
+       10.0 PRISM+screen       5   40320        69.090          0.0       0.000       0.000           30.910               0                  0               12463                  12426          263.660             NaN             229.408                 0.0
+ deadline_s  seed prism_param screen_param  same_setting  epochs_with_different_decisions  epochs
+       10.0   101       0.001         0.01         False                             5993    8064
+        9.0   101         0.2        0.001         False                             8064    8064
+        8.0   101         0.3        0.001         False                             8064    8064
+       10.0   102       0.001         0.01         False                             5445    8064
+        9.0   102         0.2        0.001         False                             8064    8064
+        8.0   102         0.3        0.001         False                             8064    8064
+       10.0   103       0.001         0.01         False                             5764    8064
+        9.0   103         0.2        0.001         False                             8064    8064
+        8.0   103         0.3        0.001         False                             8064    8064
+       10.0   104       0.001         0.01         False                             5263    8064
+        9.0   104         0.3        0.001         False                             8064    8064
+        8.0   104         0.3        0.001         False                             8064    8064
+       10.0   105        0.01         0.01          True                                0    8064
+        9.0   105         0.5        0.001         False                             8064    8064
+        8.0   105         0.3        0.001         False                             8064    8064
+ deadline_s       family       cause  memory_mb  epochs
+        8.0        PRISM    feasible       2048   40320
+        8.0 PRISM+screen     latency       3008   40320
+        9.0        PRISM concurrency       1024       2
+        9.0        PRISM    feasible       1024    8062
+        9.0        PRISM    feasible       2048   32256
+        9.0 PRISM+screen     latency       3008   40320
+       10.0        PRISM concurrency       2048     504
+       10.0        PRISM concurrency       3008    1866
+       10.0        PRISM    feasible       2048    2976
+       10.0        PRISM    feasible       3008    2718
+       10.0        PRISM     latency       2048    1776
+       10.0        PRISM     latency       3008   30480
+       10.0 PRISM+screen concurrency       2048    3525
+       10.0 PRISM+screen concurrency       3008    8938
+       10.0 PRISM+screen    feasible       2048   14271
+       10.0 PRISM+screen    feasible       3008   13586
+ deadline_s  memory_mb  weeks   mean_pct    min_pct    max_pct  weeks_above_target
+        8.0        512     20 100.000000 100.000000 100.000000                  20
+        8.0       1024     20 100.000000 100.000000 100.000000                  20
+        8.0       2048     20 100.000000 100.000000 100.000000                  20
+        8.0       3008     20 100.000000 100.000000 100.000000                  20
+        9.0        512     20 100.000000 100.000000 100.000000                  20
+        9.0       1024     20 100.000000 100.000000 100.000000                  20
+        9.0       2048     20 100.000000 100.000000 100.000000                  20
+        9.0       3008     20 100.000000 100.000000 100.000000                  20
+       10.0        512     20 100.000000 100.000000 100.000000                  20
+       10.0       1024     20 100.000000 100.000000 100.000000                  20
+       10.0       2048     20   2.849702   1.488095   4.910714                  16
+       10.0       3008     20   2.187500   1.041667   4.315476                  11
+largest difference between these cause shares and the driver's recorded shares: 5.55e-17
+exit 0
+# the four earlier tables are byte-identical to those of the previous run (cmp)

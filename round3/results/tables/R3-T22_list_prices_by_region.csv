@@ -1,0 +1,12 @@
+service,usage_type,tier_from,unit,us_east_1_n_virginia_usd,us_east_2_ohio_usd,identical,price_in_the_model_usd,price_list_published
+AWSLambda,Lambda-GB-Second,0,Lambda-GB-Second,1.66667e-05,1.66667e-05,True,1.66667e-05,2026-11-25T20:57:55Z
+AWSLambda,Lambda-GB-Second,15000000000,Lambda-GB-Second,1.33334e-05,1.33334e-05,True,,2026-11-25T20:57:55Z
+AWSLambda,Lambda-GB-Second,6000000000,Lambda-GB-Second,1.5e-05,1.5e-05,True,,2026-11-25T20:57:55Z
+AWSLambda,Lambda-Provisioned-Concurrency,0,Lambda-GB-Second,4.1667e-06,4.1667e-06,True,4.1667e-06,2026-11-25T20:57:55Z
+AWSLambda,Lambda-Provisioned-GB-Second,0,Lambda-GB-Second,9.7222e-06,9.7222e-06,True,9.7222e-06,2026-11-25T20:57:55Z
+AWSLambda,Request,0,Requests,2e-07,2e-07,True,2e-07,2026-11-25T20:57:55Z
+AmazonStates,StateTransition,0,StateTransitions,2.5e-05,2.5e-05,True,,2026-11-25T15:01:30Z
+AmazonStates,StepFunctions-GB-Second,0,GB-Seconds,1.667e-05,1.667e-05,True,,2026-11-25T15:01:30Z
+AmazonStates,StepFunctions-GB-Second,18000000,GB-Seconds,4.56e-06,4.56e-06,True,,2026-11-25T15:01:30Z
+AmazonStates,StepFunctions-GB-Second,3600000,GB-Seconds,8.33e-06,8.33e-06,True,,2026-11-25T15:01:30Z
+AmazonStates,StepFunctions-Request,0,Requests,1e-06,1e-06,True,,2026-11-25T15:01:30Z

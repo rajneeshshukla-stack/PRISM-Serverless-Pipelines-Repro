@@ -1,0 +1,76 @@
+stage,output,values,differ,largest_relative_difference,missing
+forecast,counts,161280,0,0.0,0
+forecast,q_cal,64512,176,2.791787197245891e-16,0
+forecast,q_raw,64512,0,0.0,0
+forecast,s,16128,0,0.0,0
+forecast,y,16128,0,0.0,0
+forecast,r_mean_peak,1,0,0.0,0
+validation,set of runs,1,0,0.0,0
+validation,cfg_sha,77,0,0.0,0
+validation,cold_start_ratio,77,0,0.0,0
+validation,components,1848,0,0.0,0
+validation,cost,77,0,0.0,0
+validation,cost_ext,231,0,0.0,0
+validation,deadline,77,0,0.0,0
+validation,ext_parts,1386,0,0.0,0
+validation,family,77,0,0.0,0
+validation,mean_latency,77,0,0.0,0
+validation,mean_provisioned,77,0,0.0,0
+validation,mem,77,0,0.0,0
+validation,mem_share,84,0,0.0,0
+validation,orchestration,154,0,0.0,0
+validation,outcome,1280,0,0.0,0
+validation,overflow_share,77,0,0.0,0
+validation,p99_latency,77,0,0.0,0
+validation,param,77,0,0.0,0
+validation,prism,208,3,3.597075559660994e-16,0
+validation,run,77,0,0.0,0
+validation,tag,77,0,0.0,0
+validation,identical_to,6,0,0.0,0
+validation,per epoch or minute: P,620928,0,0.0,0
+validation,per epoch or minute: mem,155232,0,0.0,0
+test,set of runs,4,0,0.0,0
+test,cfg_sha,48,0,0.0,0
+test,cold_start_ratio,48,0,0.0,0
+test,components,1152,0,0.0,0
+test,cost,48,0,0.0,0
+test,cost_ext,144,0,0.0,0
+test,deadline,48,0,0.0,0
+test,ext_parts,864,0,0.0,0
+test,family,48,0,0.0,0
+test,mean_latency,48,0,0.0,0
+test,mean_provisioned,48,0,0.0,0
+test,mem,48,0,0.0,0
+test,mem_share,48,0,0.0,0
+test,orchestration,96,0,0.0,0
+test,outcome,800,0,0.0,0
+test,overflow_share,48,0,0.0,0
+test,p99_latency,48,0,0.0,0
+test,param,48,0,0.0,0
+test,run,48,0,0.0,0
+test,tag,48,0,0.0,0
+test,identical_to,8,0,0.0,0
+test,prism,128,0,0.0,0
+test,per epoch or minute: att_12,26880,0,0.0,0
+test,per epoch or minute: att_14.5,26880,0,0.0,0
+test,per epoch or minute: K,645120,0,0.0,0
+test,per epoch or minute: P,322560,0,0.0,0
+test,per epoch or minute: P_opt,129024,0,0.0,0
+test,per epoch or minute: arrivals,645120,0,0.0,0
+test,per epoch or minute: cause,32256,0,0.0,0
+test,per epoch or minute: cold,645120,0,0.0,0
+test,per epoch or minute: cost_applied,32256,0,0.0,0
+test,per epoch or minute: cost_free,32256,0,0.0,0
+test,per epoch or minute: cost_opt,32256,0,0.0,0
+test,per epoch or minute: f_mean_applied,129024,0,0.0,0
+test,per epoch or minute: free,32256,0,0.0,0
+test,per epoch or minute: kappa,32256,0,0.0,0
+test,per epoch or minute: late_14.5,403200,0,0.0,0
+test,per epoch or minute: mem,80640,0,0.0,0
+test,per epoch or minute: n_od,645120,0,0.0,0
+test,per epoch or minute: records,806400,0,0.0,0
+test,per epoch or minute: v_mean,32256,0,0.0,0
+test,per epoch or minute: v_mean_applied,32256,0,0.0,0
+test,per epoch or minute: v_q,32256,0,0.0,0
+test,per epoch or minute: v_q_applied,32256,0,0.0,0
+test,per epoch or minute: late_12,403200,0,0.0,0

@@ -1,0 +1,27 @@
+location,experiment,evidence_status,what_rests_on_it
+VI-C; Table S2; Fig. S3,Tuning and validation frontiers,development,selected settings of Table IV
+"VI-D; Tables IV, S3, S4, S13(a), S24; Fig. S4",Test weeks of nine families,exploratory,robustness comes from calibration and smoothing; absolute rates are optimistic
+VI-E; S3; Table S6,Settings fixed or retuned with test-week knowledge,post hoc,no reliability ranking of families
+VI-F; Table S25; Fig. S8,Cost at matched compliance,post hoc,no cost advantage over QuantProv-q90 or smoothed headroom
+VI-G; Table VI,No recalibration; oracle peak,exploratory,recalibration lowers violations at higher cost (different operating points)
+"VI-H; Tables S5, S14, S26, S13(b); S11, S22","Memory regimes, caps, fixed larger sizes",exploratory; fixed sizes post hoc,a larger size chosen once is as good and cheaper
+"VI-K; Table S28; S24, S30",Huawei Private 2023 arrivals,post hoc,no cost advantage over forecast-driven rules on real arrivals
+S24,"Huawei Public Cloud 2025 arrivals, less structured",post hoc,no predictive cost advantage on irregular traffic
+S5; Table S8,Keep-alive and initialisation time,exploratory,"with 3 s initialisation, on-demand execution meets the target"
+S6,Occupancy statistic instead of Erlang-B,exploratory,choice of the overflow model
+S7; Table S9,Reference forecasters,post hoc,value of the learned forecaster
+S8; Table S10,"Feature-group ablations, shifted triggers",exploratory,trigger features hurt when spikes move
+"S9; Tables S11, S12; [R3-T07]","Fallback, smoothing, overhead, severity, κ",exploratory,operational diagnostics
+S12; Table S15,Outcomes of the development protocol's hypotheses,development,completeness
+S16; Table S20,Windows against Linux,exploratory,forecast-driven values depend on the platform
+S17; Table S21,Warm-started offset; retuned ablation,exploratory,the cold start favours calibrated methods; ablation retuned
+S18; Table S22,Execution time changes during a run,exploratory; 25% step post hoc,dynamic memory failed at the planned shift
+"S26; Tables S30, S31",Activation lag; initialisation against memory,exploratory,longer lags do not change the orderings
+Table S34,Risk-budget mapping,exploratory,row kept
+Table S34,"Shifted triggers, all families",exploratory,row completed: R3-T04b
+Table S34,Broader integer search,exploratory,replaced by the exact search: R3-T09
+Table S34,"Published baselines (OptScaler, hybrid policy)",exploratory,row kept
+Table S34,Regime tests,exploratory,feeds the regime table
+Table S34,Calibration update rule,exploratory,row kept
+Table S34,Library versions,exploratory,row completed: R3-T04c
+Table S34,Grid refinement,exploratory,row kept

@@ -1,0 +1,10 @@
+# 2026-12-10T00:44:34Z verify_sweep.py (repository at 19b594e, clean: 0 changes) on R3-T16_means.csv and R3-T16_paired.csv; levels as in R3-T16_startup_sweep.log
+## self-test on a copy with three planted errors (cost of QuantProv-q90 at 8 s, 14.5 s +1 USD; one memory size in MemAdapt-q90's selections at 0.5 s, 14.5 s; PRISM's weeks met against QuantProv-q90 at 6 s, 14.5 s -1): expected 3 differences, exit 1
+DIFFERENCE means ('0.5', 14.5, 'MemAdapt-q90') selected 0.3@1024 0.2@2048 0.3@2048 0.2@2048 0.3@2048 0.3@2048 0.2@2048 0.3@2048 0.2@2048 0.3@2048
+DIFFERENCE means ('8', 14.5, 'QuantProv-q90') cost 1106.59 1105.5917636784275
+DIFFERENCE paired ('6', 14.5, 'QuantProv-q90') base_weeks_met 19 20
+7 levels; 2370 numbers and settings compared with R3-T16_means.csv and R3-T16_paired.csv; largest relative difference 9.03e-04; 3 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+self-test exit 1
+## the tables as written
+7 levels; 2370 numbers and settings compared with R3-T16_means.csv and R3-T16_paired.csv; largest relative difference 4.73e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0

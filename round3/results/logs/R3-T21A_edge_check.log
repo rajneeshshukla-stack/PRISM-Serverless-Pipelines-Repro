@@ -1,0 +1,9 @@
+# 2026-12-10T11:02:44Z selection_edge_check.py (repository at 12ca2c6, clean: 0 changes) on huawei_A, every family, both deadlines, reference PRISM; validation data only; a check of the reading, as the ladder notes of R3-T21 (ER-936)
+## level huawei (03_runs/sweeps/huawei_A), deadline 14.5 s, target 2% of windows
+trace 204: Scheduled 3@3008 compliant False, validation cost 3360.95, violating 3.72%; last two parameters on 3008 MB: 2.8 -> 3208.61, 3 -> 3360.95 (cost not falling at the edge); smaller sizes compliant: 0 of 22 settings; execution-only bound at 3008 MB 1400.22 vs PRISM's validation cost 1324.89 (PRISM 0.01): no setting at this size could cost less than PRISM
+1 selections at the hard limit checked
+exit 0
+## level huawei (03_runs/sweeps/huawei_A), deadline 12 s, target 2% of windows
+trace 204: Scheduled 3@3008 compliant False, validation cost 3360.95, violating 5.65%; last two parameters on 3008 MB: 2.8 -> 3208.61, 3 -> 3360.95 (cost not falling at the edge); smaller sizes compliant: 0 of 11 settings; execution-only bound at 3008 MB 1400.22 vs PRISM's validation cost 1787.98 (PRISM 0.03): a cheaper setting at this size is not excluded
+1 selections at the hard limit checked
+exit 0

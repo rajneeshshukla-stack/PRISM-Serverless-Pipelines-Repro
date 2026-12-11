@@ -1,0 +1,101 @@
+trace,deadline_s,method,kind,setting,weeks,cost,violating_pct,weeks_met
+201,12,MemAdapt-q90,selected,0.8@2048,1,901.198,0,1
+201,12,"On demand, 1024 MB",reference,,1,859.265,100,0
+201,12,"On demand, 2048 MB",reference,,1,986.28,0.14881,1
+201,12,PRISM,selected,0.05,1,933.443,0,1
+201,12,PRISM+screen,selected,0.05,1,933.443,0,1
+201,12,PredHead+S,selected,0.9@2048,1,900.122,0,1
+201,12,QuantProv-q90,selected,0.8@2048,1,901.198,0,1
+201,12,Reactive,selected,2.5@2048,1,915.391,0,1
+201,12,Scheduled,selected,0.6@2048,1,906.771,0,1
+201,12,Static,selected,20@2048,1,942.196,0.14881,1
+201,14.5,MemAdapt-q90,selected,0.8@2048,1,901.198,0,1
+201,14.5,"On demand, 1024 MB",reference,,1,859.265,100,0
+201,14.5,"On demand, 2048 MB",reference,,1,986.28,0.14881,1
+201,14.5,PRISM,selected,0.02,1,933.443,0,1
+201,14.5,PRISM+screen,selected,0.02,1,933.443,0,1
+201,14.5,PredHead+S,selected,0.9@2048,1,900.122,0,1
+201,14.5,QuantProv-q90,selected,0.8@2048,1,901.198,0,1
+201,14.5,Reactive,selected,2.5@2048,1,915.391,0,1
+201,14.5,Scheduled,selected,0.6@2048,1,906.771,0,1
+201,14.5,Static,selected,20@2048,1,942.196,0,1
+202,12,MemAdapt-q90,selected,0.7@2048,1,880.687,0,1
+202,12,"On demand, 1024 MB",reference,,1,832.126,100,0
+202,12,"On demand, 2048 MB",reference,,1,955.197,1.33929,1
+202,12,PRISM,selected,0.08,1,922.212,0,1
+202,12,PRISM+screen,selected,0.08,1,922.212,0,1
+202,12,PredHead+S,selected,0.8@2048,1,878.174,0.14881,1
+202,12,QuantProv-q90,selected,0.7@2048,1,880.687,0,1
+202,12,Reactive,selected,3@2048,1,903.633,1.6369,1
+202,12,Scheduled,selected,0.4@2048,1,882.526,0.297619,1
+202,12,Static,selected,30@2048,1,922.459,1.04167,1
+202,14.5,MemAdapt-q90,selected,0.7@2048,1,880.687,0,1
+202,14.5,"On demand, 1024 MB",reference,,1,832.126,100,0
+202,14.5,"On demand, 2048 MB",reference,,1,955.197,0.297619,1
+202,14.5,PRISM,selected,0.03,1,922.212,0,1
+202,14.5,PRISM+screen,selected,0.03,1,922.212,0,1
+202,14.5,PredHead+S,selected,0.8@2048,1,878.174,0,1
+202,14.5,QuantProv-q90,selected,0.7@2048,1,880.687,0,1
+202,14.5,Reactive,selected,3@2048,1,903.633,0.446429,1
+202,14.5,Scheduled,selected,0.4@2048,1,882.526,0.14881,1
+202,14.5,Static,selected,30@2048,1,922.459,0.297619,1
+203,12,MemAdapt-q90,selected,0.5@2048,1,875.838,0.744048,1
+203,12,"On demand, 1024 MB",reference,,1,815.573,100,0
+203,12,"On demand, 2048 MB",reference,,1,936.353,3.72024,0
+203,12,PRISM,selected,0.05,1,973.201,0,1
+203,12,PRISM+screen,selected,0.05,1,973.201,0,1
+203,12,PredHead+S,selected,0.5@2048,1,875.542,0.892857,1
+203,12,QuantProv-q90,selected,0.5@2048,1,875.838,0.744048,1
+203,12,Reactive,selected,0.9@2048,1,1372.94,1.4881,1
+203,12,Scheduled,selected,1.2@2048,1,1139.12,0.744048,1
+203,12,Static,selected,99@2048,1,1346.3,1.19048,1
+203,14.5,MemAdapt-q90,selected,0.5@2048,1,875.838,0,1
+203,14.5,"On demand, 1024 MB",reference,,1,815.573,100,0
+203,14.5,"On demand, 2048 MB",reference,,1,936.353,1.19048,1
+203,14.5,PRISM,selected,0.02,1,973.201,0,1
+203,14.5,PRISM+screen,selected,0.02,1,973.201,0,1
+203,14.5,PredHead+S,selected,0.5@2048,1,875.542,0,1
+203,14.5,QuantProv-q90,selected,0.5@2048,1,875.838,0,1
+203,14.5,Reactive,selected,4@2048,1,912.137,2.08333,0
+203,14.5,Scheduled,selected,0.4@2048,1,868.145,0.297619,1
+203,14.5,Static,selected,20@2048,1,885.863,1.19048,1
+204,12,MemAdapt-q90,selected,1@2048,1,1397.96,1.19048,1
+204,12,"On demand, 1024 MB",reference,,1,899.316,100,0
+204,12,"On demand, 2048 MB",reference,,1,1044.31,27.5298,0
+204,12,PRISM,selected,0.08,1,1391.19,0.892857,1
+204,12,PRISM+screen,selected,0.08,1,1391.19,0.892857,1
+204,12,PredHead+S,selected,1.1@2048,1,1359.68,1.19048,1
+204,12,QuantProv-q90,selected,1@2048,1,1397.96,1.19048,1
+204,12,Reactive,selected,0.3@2048,1,5425.2,0.595238,1
+204,12,Scheduled,selected,3@3008,1,2950.67,5.50595,0
+204,12,Static,selected,99.9@2048,1,3645.5,1.04167,1
+204,14.5,MemAdapt-q90,selected,0.8@2048,1,1258.27,1.19048,1
+204,14.5,"On demand, 1024 MB",reference,,1,899.316,100,0
+204,14.5,"On demand, 2048 MB",reference,,1,1044.31,21.131,0
+204,14.5,PRISM,selected,0.02,1,1391.19,0.446429,1
+204,14.5,PRISM+screen,selected,0.02,1,1391.19,0.446429,1
+204,14.5,PredHead+S,selected,0.9@2048,1,1243.25,1.33929,1
+204,14.5,QuantProv-q90,selected,0.8@2048,1,1258.27,1.19048,1
+204,14.5,Reactive,selected,0.4@2048,1,4646.18,1.33929,1
+204,14.5,Scheduled,selected,3@2048,1,2013.78,4.16667,0
+204,14.5,Static,selected,99.5@2048,1,2635.41,1.04167,1
+205,12,MemAdapt-q90,selected,0.6@2048,1,1157.23,0,1
+205,12,"On demand, 1024 MB",reference,,1,1096.31,100,0
+205,12,"On demand, 2048 MB",reference,,1,1258.33,0.14881,1
+205,12,PRISM,selected,0.08,1,1194.48,0,1
+205,12,PRISM+screen,selected,0.08,1,1194.48,0,1
+205,12,PredHead+S,selected,0.8@2048,1,1142.92,0,1
+205,12,QuantProv-q90,selected,0.6@2048,1,1157.23,0,1
+205,12,Reactive,selected,3.4@2048,1,1170.99,0,1
+205,12,Scheduled,selected,0.2@2048,1,1210.36,0.14881,1
+205,12,Static,selected,30@2048,1,1195.56,0,1
+205,14.5,MemAdapt-q90,selected,0.6@2048,1,1157.23,0,1
+205,14.5,"On demand, 1024 MB",reference,,1,1096.31,100,0
+205,14.5,"On demand, 2048 MB",reference,,1,1258.33,0.14881,1
+205,14.5,PRISM,selected,0.02,1,1194.48,0,1
+205,14.5,PRISM+screen,selected,0.02,1,1194.48,0,1
+205,14.5,PredHead+S,selected,0.8@2048,1,1142.92,0,1
+205,14.5,QuantProv-q90,selected,0.6@2048,1,1157.23,0,1
+205,14.5,Reactive,selected,3.4@2048,1,1170.99,0,1
+205,14.5,Scheduled,selected,0.2@2048,1,1210.36,0.14881,1
+205,14.5,Static,selected,30@2048,1,1195.56,0,1

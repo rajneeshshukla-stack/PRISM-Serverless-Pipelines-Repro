@@ -1,0 +1,3 @@
+git: c10e2b3, verify_primary.py committed in 8cfd8a5 2026-12-09T00:18:55-06:00, dirty files: 0; start 13:58:58Z
+40 traces; 424 numbers compared with R3-A_*.csv; largest relative difference 3.64e-06
+exit 0; end 13:59:00Z

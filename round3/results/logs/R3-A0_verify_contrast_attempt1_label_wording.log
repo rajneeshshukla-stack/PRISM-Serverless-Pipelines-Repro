@@ -1,0 +1,20 @@
+# 2026-12-09T17:24:32Z verify_contrast.py <confirmatory_B> <confirmatory_A> 04_results/tables --prefix=R3-A0 (independent recomputation; repository working tree on round3-reviewer-fixes, script not yet committed)
+LABEL DIFFERENCE ("C1'", 14.5) cost_call_A PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ("C1'", 14.5) cost_call_B PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ("C2'", 14.5) cost_call_A PRISM cheaper; equivalence not shown | PRISM cheaper; equivalent within 2% not shown
+LABEL DIFFERENCE ("C2'", 14.5) cost_call_B PRISM cheaper; equivalence not shown | PRISM cheaper; equivalent within 2% not shown
+LABEL DIFFERENCE ("C3'", 14.5) cost_call_A no difference shown; equivalence not shown | no difference shown; equivalent within 2% not shown
+LABEL DIFFERENCE ("C3'", 14.5) cost_call_B PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ('S2', 14.5) cost_call_A PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ('S2', 14.5) cost_call_B PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ("C1'", 12.0) cost_call_A PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ("C1'", 12.0) cost_call_B PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ("C2'", 12.0) cost_call_A PRISM cheaper; equivalence not shown | PRISM cheaper; equivalent within 2% not shown
+LABEL DIFFERENCE ("C2'", 12.0) cost_call_B PRISM cheaper; equivalence not shown | PRISM cheaper; equivalent within 2% not shown
+LABEL DIFFERENCE ("C3'", 12.0) cost_call_A PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ("C3'", 12.0) cost_call_B PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ('S1', 12.0) cost_call_A PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ('S2', 12.0) cost_call_A PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+LABEL DIFFERENCE ('S2', 12.0) cost_call_B PRISM costlier; equivalence not shown | PRISM costlier; equivalent within 2% not shown
+25 traces in both runs; 276 numbers (10 comparison rows, 24 family rows) compared with R3-A0_*.csv; largest relative difference 4.33e-06; 50 labels compared, 17 differ
+# exit 1 at 2026-12-09T17:24:35Z

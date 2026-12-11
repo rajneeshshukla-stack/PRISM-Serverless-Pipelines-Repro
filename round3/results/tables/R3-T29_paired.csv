@@ -1,0 +1,9 @@
+floor,deadline_s,base,comparator,traces,cost_pct,cost_lo,cost_hi,viol_points,viol_lo,viol_hi,traces_cheaper,traces_fewer,base_weeks_met,comparator_weeks_met,weeks
+khf,12,PRISM,MemAdapt-q90,5,18.2038,9.09759,27.3101,-2.38839,-3.51535,-1.26144,0,5,12,2,20
+khf,12,PRISM,"PRISM, cold-hit floor 0.001",5,17.3749,10.429,24.3208,-1.94196,-2.71519,-1.16873,0,5,12,6,20
+khf,12,PRISM,"On demand, 1024 MB",5,38.7593,31.4783,46.0403,-97.9985,-98.1844,-97.8126,0,5,12,0,20
+khf,12,PRISM,"On demand, 2048 MB",5,20.7321,14.3935,27.0708,-13.2738,-14.3974,-12.1502,0,5,12,0,20
+khf,14.5,PRISM,MemAdapt-q90,5,28.0392,21.0884,34.99,-0.982143,-1.19027,-0.774019,0,5,20,17,20
+khf,14.5,PRISM,"PRISM, cold-hit floor 0.001",5,17.374,10.4309,24.3171,-0.491071,-0.738538,-0.243605,0,5,20,20,20
+khf,14.5,PRISM,"On demand, 1024 MB",5,38.7608,31.4752,46.0465,-99.5685,-99.7462,-99.3907,0,5,20,0,20
+khf,14.5,PRISM,"On demand, 2048 MB",5,20.7335,14.3908,27.0762,-3.21429,-3.75358,-2.675,0,5,20,0,20

@@ -1,0 +1,13 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-10T01:13:42Z,7.94,7.26,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/summarise_sweep.py <V38>/04_results/tables R3-T17b deadlines tight=<V38>/03_runs/sweeps/dev_B_tight_deadlines
+2026-12-10T01:13:57Z,6.60,5.71,10,0.67,1.46,
+2026-12-10T01:13:57Z,,,,,,command exited with code 0
+2026-12-10T01:13:57Z,7.02,6.26,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/tight_deadlines.py <V38>/03_runs/sweeps/dev_B_tight_deadlines <V38>/04_results/tables --prefix=R3-T17b
+2026-12-10T01:14:12Z,6.39,5.67,10,0.95,1.99,
+2026-12-10T01:14:12Z,,,,,,command exited with code 0
+2026-12-10T01:18:28Z,6.39,5.68,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/tight_deadlines.py <V38>/03_runs/sweeps/dev_B_tight_deadlines <V38>/04_results/tables --prefix=R3-T17b
+2026-12-10T01:18:43Z,6.00,5.51,10,1.06,2.18,
+2026-12-10T01:18:43Z,,,,,,command exited with code 0
+2026-12-10T01:21:38Z,6.38,5.53,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/tight_deadlines.py <V38>/03_runs/sweeps/dev_B_tight_deadlines <V38>/04_results/tables --prefix=R3-T17b
+2026-12-10T01:21:53Z,6.92,6.04,10,0.92,1.41,
+2026-12-10T01:21:53Z,,,,,,command exited with code 0

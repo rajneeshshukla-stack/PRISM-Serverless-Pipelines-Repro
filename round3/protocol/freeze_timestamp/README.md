@@ -13,7 +13,8 @@ time stamp of an independent authority, not by any commit date.
 | `PROTOCOL_FREEZE_MANIFEST.tsq` | the time-stamp request (SHA-256 of the manifest) |
 | `PROTOCOL_FREEZE_MANIFEST.tsr` | the signed reply of DigiCert's time-stamping authority |
 | `PROTOCOL_FREEZE_MANIFEST.tsr.txt` | its text form: `Time stamp: Dec  9 04:41:42 2026 GMT` |
-| `tsa_chain.pem` | the authority's certificate and intermediate (no root) |
+| `tsa_chain.pem` | the authority's certificates: its own, an intermediate and a cross-signed DigiCert root (not a trust anchor: verification needs a CA bundle that holds DigiCert's root) |
 | `TIMESTAMP_VERIFICATION.md` | how to verify the stamp offline, and what it proves |
 
-The held-out run of Round 3 started at 04:42:20 UTC and wrote its first output at 04:42:46 UTC, after the time stamp.
+The held-out run of Round 3 started at 04:42:20 UTC and wrote its first output at 04:42:46 UTC, after the time stamp (TIMESTAMP_VERIFICATION.md,
+written before this README, calls the start the first output). `SHA256SUMS` gives the SHA-256 of every file in this folder.

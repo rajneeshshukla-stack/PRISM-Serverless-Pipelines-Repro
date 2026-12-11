@@ -1,0 +1,3 @@
+deadline_s,comparison,traces,cost_pct,cost_lo,cost_hi,lowest,highest,viol_points,viol_lo,viol_hi
+14.5,PRISM against MemAdapt-q90,5,18.849,18.507,19.192,18.589,19.239,-0.44643,-0.87976,-0.013101
+12,PRISM against MemAdapt-q90,5,15.027,11.53,18.524,10.74,18.61,-0.47619,-1.0053,0.052914

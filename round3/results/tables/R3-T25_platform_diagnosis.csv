@@ -1,0 +1,37 @@
+layer,values,identical,values_that_differ,largest_relative_difference
+random|normal,40320,True,,
+random|gamma,40320,True,,
+elementary|cos,40320,False,1036,2.024870935570863e-16
+elementary|sin,40320,False,1148,2.0384565799521236e-16
+elementary|exp,40320,False,180,2.2133869711680276e-16
+elementary|log,40320,False,8906,2.2203915621152803e-16
+counts,40320,True,,
+features,286680,False,960,2.203811779116224e-16
+level,14334,True,,
+target,14334,True,,
+"features, column 15",14334,False,410,2.0384565799521236e-16
+"features, column 16",14334,False,550,2.203811779116224e-16
+"bin thresholds q0.1, each platform's own features",4126,False,13,2.203811779116224e-16
+"trees q0.1, each platform's own features",200,False,first differing tree: 19 (num_threshold),
+"test-week forecasts q0.1, each platform's own features",2015,False,2015,0.01788483727192536
+"bin thresholds q0.5, each platform's own features",4126,False,13,2.203811779116224e-16
+"trees q0.5, each platform's own features",200,False,first differing tree: 26 (num_threshold),
+"test-week forecasts q0.5, each platform's own features",2015,True,,
+"bin thresholds q0.9, each platform's own features",4126,False,13,2.203811779116224e-16
+"trees q0.9, each platform's own features",200,False,first differing tree: 4 (num_threshold),
+"test-week forecasts q0.9, each platform's own features",2015,False,2015,0.43836664267069936
+"bin thresholds q0.99, each platform's own features",4126,False,13,2.203811779116224e-16
+"trees q0.99, each platform's own features",200,False,first differing tree: 2 (num_threshold),
+"test-week forecasts q0.99, each platform's own features",2015,True,,
+"bin thresholds q0.1, both trained on the Windows features",4126,True,,
+"trees q0.1, both trained on the Windows features",200,True,,
+"test-week forecasts q0.1, both trained on the Windows features",2015,True,,
+"bin thresholds q0.5, both trained on the Windows features",4126,True,,
+"trees q0.5, both trained on the Windows features",200,True,,
+"test-week forecasts q0.5, both trained on the Windows features",2015,True,,
+"bin thresholds q0.9, both trained on the Windows features",4126,True,,
+"trees q0.9, both trained on the Windows features",200,True,,
+"test-week forecasts q0.9, both trained on the Windows features",2015,True,,
+"bin thresholds q0.99, both trained on the Windows features",4126,True,,
+"trees q0.99, both trained on the Windows features",200,True,,
+"test-week forecasts q0.99, both trained on the Windows features",2015,True,,

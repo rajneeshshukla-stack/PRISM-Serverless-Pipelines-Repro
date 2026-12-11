@@ -1,0 +1,11 @@
+comparison,comparator,deadline_s,cost_pct_central,cost_pct_lower,cost_pct_upper,cost_pct_base,call_central,call_lower,call_upper,call_base,billing_sensitive
+C1',QuantProv-q90,14.5,27.0602,26.1618,29.3582,25.2142,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,False
+C2',Reactive,14.5,-25.5614,-25.8445,-24.8655,-26.1536,PRISM cheaper; equivalence not shown,PRISM cheaper; equivalence not shown,PRISM cheaper; equivalence not shown,PRISM cheaper; equivalence not shown,False
+C3',MemAdapt-q90,14.5,27.0602,26.1618,29.3582,25.2142,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,False
+C1',QuantProv-q90,12,11.6872,11.4666,12.2453,11.2326,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,False
+C2',Reactive,12,-34.5949,-34.8575,-33.9516,-35.1456,PRISM cheaper; equivalence not shown,PRISM cheaper; equivalence not shown,PRISM cheaper; equivalence not shown,PRISM cheaper; equivalence not shown,False
+C3',MemAdapt-q90,12,11.6872,11.4666,12.2453,11.2326,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,False
+S1,PRISM+screen,14.5,0,0,0,0,no difference shown; equivalent within 2%,no difference shown; equivalent within 2%,no difference shown; equivalent within 2%,no difference shown; equivalent within 2%,False
+S2,PredHead+S,14.5,27.7811,26.7617,30.3955,25.6882,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,False
+S1,PRISM+screen,12,0,0,0,0,no difference shown; equivalent within 2%,no difference shown; equivalent within 2%,no difference shown; equivalent within 2%,no difference shown; equivalent within 2%,False
+S2,PredHead+S,12,17.8613,17.4487,18.9078,17.0114,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,PRISM costlier; equivalence not shown,False

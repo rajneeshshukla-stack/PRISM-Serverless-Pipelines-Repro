@@ -1,0 +1,39 @@
+# 2026-12-10T11:30:01Z recalibration_study.py sweeps/dev_A_recalibration 04_results/tables R3-T18A_ (C2A; R2-Maj-09): PRISM and PRISM without recalibration (use_conformal False), each tuned by the same rule, with test frontiers over eps 0.001-0.08 at 14.5 s; Configuration A; repository at cf02819 (clean: 0 changes; recalibration_study.py unchanged since the cycle-2 run); development traces 101-105; development (exploratory) evidence; reading rules R3-T18A of round3/protocol/reading_rules_cycle3.md (a2f1816), applied by recalibration_reading.py (92ee11d) and recalibration_operating_points.py (f8bcc96), both committed before this table existed
+                variant  deadline   eps  traces     cost   viol  viol_sd
+                  PRISM      14.5 0.001       5 2640.617  0.104    0.116
+                  PRISM      14.5 0.002       5 2497.321  0.134    0.125
+                  PRISM      14.5 0.003       5 1997.864  0.484    0.215
+                  PRISM      14.5 0.005       5 1792.250  0.841    0.218
+                  PRISM      14.5 0.010       5 1645.179  1.250    0.279
+                  PRISM      14.5 0.020       5 1561.781  1.577    0.245
+                  PRISM      14.5 0.030       5 1525.850  1.763    0.256
+                  PRISM      14.5 0.050       5 1465.658  2.210    0.477
+                  PRISM      14.5 0.080       5 1357.355  4.025    1.436
+PRISM, no recalibration      14.5 0.001       5 1969.947  0.513    0.185
+PRISM, no recalibration      14.5 0.002       5 1818.037  0.714    0.208
+PRISM, no recalibration      14.5 0.003       5 1580.738  1.957    0.393
+PRISM, no recalibration      14.5 0.005       5 1411.159  3.199    0.619
+PRISM, no recalibration      14.5 0.010       5 1254.223  5.074    0.731
+PRISM, no recalibration      14.5 0.020       5 1164.494  7.299    0.680
+PRISM, no recalibration      14.5 0.030       5 1119.973  8.891    0.606
+PRISM, no recalibration      14.5 0.050       5 1075.177 10.179    0.744
+PRISM, no recalibration      14.5 0.080       5 1062.028 10.417    0.679 
+  deadline_s  target_viol_pct  traces  both_reach  recalibrated_minus_not_pct    lo    hi  recalibrated_cost  not_recalibrated_cost
+       14.5             0.25       5           0                         NaN   NaN   NaN                NaN                    NaN
+       14.5             0.50       5           3                         NaN   NaN   NaN                NaN                    NaN
+       14.5             1.00       5           5                       -1.44 -6.06  3.18            1735.42                1760.16
+       14.5             1.50       5           5                       -4.66 -6.18 -3.14            1583.88                1660.97
+       14.5             2.00       5           5                       -5.47 -7.17 -3.76            1488.92                1575.56
+       14.5             3.00       5           5                       -1.38 -4.65  1.89            1416.40                1437.04 
+  deadline_s  prism_cost  comparator_cost  cost_pct  cost_lo  cost_hi  prism_viol  comparator_viol  viol_points  viol_lo  viol_hi
+       14.5     1489.09          1314.98     13.42     5.88    20.95        2.06             4.35        -2.28    -3.48    -1.09
+exit 0
+## rule (5a): recalibration_operating_points.py (f8bcc96)
+ deadline_s trace  selected_eps in_grid  traces  left_out  prism_cost  norecal_cost  cost_pct  cost_lo  cost_hi  prism_viol  norecal_viol  viol_points  viol_lo  viol_hi                  reading
+       14.5   101          0.03    True     NaN       NaN    1484.123      1117.116    32.853      NaN      NaN       2.121         9.338       -7.217      NaN      NaN                      NaN
+       14.5   102          0.03    True     NaN       NaN    1587.433      1126.529    40.914      NaN      NaN       1.451         9.003       -7.552      NaN      NaN                      NaN
+       14.5   103          0.05    True     NaN       NaN    1451.007      1080.896    34.241      NaN      NaN       2.344        10.826       -8.482      NaN      NaN                      NaN
+       14.5   104          0.05    True     NaN       NaN    1533.285      1055.821    45.222      NaN      NaN       1.897        10.863       -8.966      NaN      NaN                      NaN
+       14.5   105          0.05    True     NaN       NaN    1389.602      1082.016    28.427      NaN      NaN       2.493         9.040       -6.548      NaN      NaN                      NaN
+       14.5   all           NaN     NaN     5.0       0.0    1489.090      1092.476    36.331   28.026   44.637       2.061         9.814       -7.753    -8.96   -6.545 confirmed in closed loop
+exit 0

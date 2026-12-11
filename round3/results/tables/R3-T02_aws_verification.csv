@@ -1,0 +1,19 @@
+item,submitted_location,printed,recomputed,agrees
+PRISM records meeting 14.5 s,Table VII,313,313,True
+on-demand records meeting 14.5 s,Table VII,314,314,True
+paired: both / only PRISM missed / both missed,Table S17,313 / 1 / 9,313 / 1 / 9,True
+"fully warm misses, PRISM",Table VII,2.88% (1.32-5.39),2.88% (1.32-5.39),True
+"fully warm misses, on-demand",Table VII,2.55% (1.11-4.96),2.55% (1.11-4.96),True
+document size of fully warm misses (words),Section S29,"4,976-7,120","4,976-7,120",True
+"PRISM executions on provisioned environments, per stage",Table S17,291 / 288 / 259 / 274,291 / 288 / 259 / 274,True
+billed GB-s of the replay,Table S18,"5,560.3","5,560.3",True
+cross-stage correlation in the replay,Table VII,0.996,0.996,True
+"warm duration medians, ingest (ms)",Table S16,"1,624.3 / 800.9 / 463.0 / 462.9","1,624.3 / 800.9 / 463.0 / 462.9",True
+"warm duration medians, transform (ms)",Table S16,"8,038.9 / 3,993.6 / 2,291.6 / 2,286.8","8,038.9 / 3,993.6 / 2,291.6 / 2,286.8",True
+"warm duration medians, aggregate (ms)",Table S16,"5,092.5 / 2,529.5 / 1,451.3 / 1,451.1","5,092.5 / 2,529.5 / 1,451.3 / 1,451.1",True
+"warm duration medians, load (ms)",Table S16,"2,453.3 / 1,205.4 / 689.0 / 688.4","2,453.3 / 1,205.4 / 689.0 / 688.4",True
+Init Duration medians over stages and sizes (ms),Table VII,113.7-116.0,113.7-116.0,True
+forced cold starts,Table VII,"4,992","4,992",True
+calibration invocations,Section S14,"20,992","20,992",True
+billed GB-s of the calibration,Table S18,"55,234.5","55,234.5",True
+execution factors used by Configuration B (largest absolute difference),exec_factor_measured.json,0.000000,0.000000,True

@@ -1,0 +1,8 @@
+# 2026-12-11T03:06:32Z verify_graphical_abstract.py (repository at 8173f0e, clean: 0 changes) on 04_results/figures/R3-F6_graphical_abstract_proposed.* (drawn at 8173f0e); caption: ER-003's proposed text as of this run (07_audit/cycle4_work/ER-003_caption.txt). Third run; the second (d2cc8df, before the audit of cycle 4) and its image are kept in 07_audit/cycle4_work/R3-F6_as_audited_a64e008; the first: R3-F6_verify_graphical_abstract_attempt1_tolerance.log
+#   python <repository>/round3/analysis/verify_graphical_abstract.py 04_results/tables 04_results/figures 03_runs/confirmatory_B 03_runs/confirmatory_A <repository>/prism-repro/docs/reproducibility/tables/TR1_confirmatory_C1_C3.md 07_audit/cycle4_work/ER-003_caption.txt --label=R3-F6 --selftest
+R3-F6_graphical_abstract_proposed: 59 drawn values, 48 texts, caption 332 words; PRISM test-epoch memories {2048.0: 645120}; 1024 MB share of PRISM's off-axis budgets over 160 test weeks: {'PRISM|auto|0.05|D14.5': 0.9785, 'PRISM|auto|0.08|D14.5': 1.0}
+contrast (Configuration A, 25 traces, 14.5 s) from the raw test outputs: cost 6.2883% [3.9999, 8.5766], violating windows -0.7113 [-0.9368, -0.4859] points
+image (660, 295), dpi (299.9994, 299.9994), 27613 bytes
+differences: 0; largest relative difference of a drawn value 5.57e-06 (tolerance 1e-05, floor 1e-5 absolute)
+self-test: 16 of 16 planted errors caught [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]
+exit 0

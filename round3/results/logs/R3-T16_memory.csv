@@ -1,0 +1,16 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-10T00:43:54Z,6.42,5.65,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/summarise_sweep.py <V38>/04_results/tables R3-T16 startup_s 0.5=<V38>/03_runs/sweeps/dev_B_startup_05 1=<V38>/03_runs/sweeps/dev_B_startup_10 2=<V38>/03_runs/sweeps/dev_B_startup_20 3=<V38>/03_runs/sweeps/dev_B_startup_30 4.5=<V38>/03_runs/sweeps/dev_B_startup_45 6=<V38>/03_runs/dev_B 8=<V38>/03_runs/sweeps/dev_B_startup_80
+2026-12-10T00:44:09Z,6.36,5.61,10,0.93,2.04,
+2026-12-10T00:44:09Z,,,,,,command exited with code 0
+2026-12-10T00:44:34Z,6.35,5.58,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_sweep.py <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/t16_selftest R3-T16 startup_s 0.5=<V38>/03_runs/sweeps/dev_B_startup_05 1=<V38>/03_runs/sweeps/dev_B_startup_10 2=<V38>/03_runs/sweeps/dev_B_startup_20 3=<V38>/03_runs/sweeps/dev_B_startup_30 4.5=<V38>/03_runs/sweeps/dev_B_startup_45 6=<V38>/03_runs/dev_B 8=<V38>/03_runs/sweeps/dev_B_startup_80
+2026-12-10T00:44:49Z,6.33,5.54,10,0.93,2.04,
+2026-12-10T00:44:49Z,,,,,,command exited with code 1
+2026-12-10T00:44:50Z,6.34,5.54,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_sweep.py <V38>/04_results/tables R3-T16 startup_s 0.5=<V38>/03_runs/sweeps/dev_B_startup_05 1=<V38>/03_runs/sweeps/dev_B_startup_10 2=<V38>/03_runs/sweeps/dev_B_startup_20 3=<V38>/03_runs/sweeps/dev_B_startup_30 4.5=<V38>/03_runs/sweeps/dev_B_startup_45 6=<V38>/03_runs/dev_B 8=<V38>/03_runs/sweeps/dev_B_startup_80
+2026-12-10T00:45:05Z,6.22,5.45,10,1.04,2.17,
+2026-12-10T00:45:05Z,,,,,,command exited with code 0
+2026-12-10T00:49:07Z,6.75,5.96,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/summarise_sweep.py <V38>/04_results/tables R3-T16q startup_s 0.5=<V38>/03_runs/sweeps/dev_B_startup_05 1=<V38>/03_runs/sweeps/dev_B_startup_10 2=<V38>/03_runs/sweeps/dev_B_startup_20 3=<V38>/03_runs/sweeps/dev_B_startup_30 4.5=<V38>/03_runs/sweeps/dev_B_startup_45 6=<V38>/03_runs/dev_B 8=<V38>/03_runs/sweeps/dev_B_startup_80 --base=QuantProv-q90
+2026-12-10T00:49:22Z,6.51,5.73,10,0.88,1.92,
+2026-12-10T00:49:22Z,,,,,,command exited with code 0
+2026-12-10T00:49:22Z,6.50,5.72,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_sweep.py <V38>/04_results/tables R3-T16q startup_s 0.5=<V38>/03_runs/sweeps/dev_B_startup_05 1=<V38>/03_runs/sweeps/dev_B_startup_10 2=<V38>/03_runs/sweeps/dev_B_startup_20 3=<V38>/03_runs/sweeps/dev_B_startup_30 4.5=<V38>/03_runs/sweeps/dev_B_startup_45 6=<V38>/03_runs/dev_B 8=<V38>/03_runs/sweeps/dev_B_startup_80 --base=QuantProv-q90
+2026-12-10T00:49:38Z,6.41,5.62,10,0.90,1.99,
+2026-12-10T00:49:38Z,,,,,,command exited with code 0

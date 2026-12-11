@@ -1,0 +1,46 @@
+family,scenario,mean_cost_usd,cost_half_width,mean_violating_pct,violating_half_width,weeks_meeting_2pct,weeks
+PRISM,stationary,1235.8,99.9,1.93,0.67,3,5
+PRISM,growth,1593.8,91.8,1.76,0.5,5,5
+PRISM,bursty,1381.5,53.2,2.2,0.48,2,5
+PRISM,new_spike,1594.9,91.4,1.67,0.48,4,5
+PRISM,all four,1451.5,77.9,1.89,0.46,14,20
+QuantProv-q90,stationary,1248.2,147.8,1.96,0.87,2,5
+QuantProv-q90,growth,1640.6,188.2,1.73,0.79,3,5
+QuantProv-q90,bursty,1423.1,138.5,2.08,0.82,2,5
+QuantProv-q90,new_spike,1652.7,183.0,1.67,1.08,4,5
+QuantProv-q90,all four,1491.1,160.7,1.86,0.88,11,20
+Reactive,stationary,1759.5,54.7,1.43,0.77,4,5
+Reactive,growth,2249.7,72.3,1.73,0.61,4,5
+Reactive,bursty,1841.2,66.4,1.58,0.5,4,5
+Reactive,new_spike,2164.5,76.2,1.76,0.78,4,5
+Reactive,all four,2003.7,65.5,1.62,0.64,16,20
+PredHead+S,stationary,1146.1,121.9,2.44,1.17,2,5
+PredHead+S,growth,1494.7,157.8,2.53,1.12,2,5
+PredHead+S,bursty,1180.4,121.0,4.35,1.5,0,5
+PredHead+S,new_spike,1414.7,147.9,3.96,3.45,1,5
+PredHead+S,all four,1309.0,137.0,3.32,1.77,5,20
+PredHead,stationary,1088.4,117.5,2.83,1.03,0,5
+PredHead,growth,1416.5,153.0,2.74,0.76,0,5
+PredHead,bursty,1120.2,124.3,4.97,1.36,0,5
+PredHead,new_spike,1351.1,139.5,10.42,7.79,0,5
+PredHead,all four,1244.1,133.5,5.24,2.67,0,20
+QuantProv-q99,stationary,1350.3,106.8,1.13,0.56,5,5
+QuantProv-q99,growth,1777.0,125.3,1.07,0.46,5,5
+QuantProv-q99,bursty,1544.9,87.4,1.1,0.61,5,5
+QuantProv-q99,new_spike,1794.1,92.3,0.83,0.53,5,5
+QuantProv-q99,all four,1616.6,97.4,1.03,0.51,20,20
+Static,stationary,1534.0,84.8,0.89,0.74,5,5
+Static,growth,1695.1,84.1,4.43,1.68,0,5
+Static,bursty,1551.6,84.1,1.28,1.03,4,5
+Static,new_spike,1666.2,84.4,3.21,2.01,0,5
+Static,all four,1611.7,84.3,2.46,1.36,9,20
+Scheduled,stationary,1450.4,46.6,0.8,0.38,5,5
+Scheduled,growth,1612.1,46.4,6.34,1.68,0,5
+Scheduled,bursty,1468.0,44.3,1.55,0.71,4,5
+Scheduled,new_spike,1582.6,46.6,3.96,1.1,0,5
+Scheduled,all four,1528.3,45.9,3.16,0.84,9,20
+On-demand,stationary,874.0,12.5,33.3,1.21,0,5
+On-demand,growth,1141.9,14.9,34.46,0.67,0,5
+On-demand,bursty,902.7,9.8,34.02,1.37,0,5
+On-demand,new_spike,1099.4,14.9,52.35,1.03,0,5
+On-demand,all four,1004.5,12.9,38.53,0.98,0,20

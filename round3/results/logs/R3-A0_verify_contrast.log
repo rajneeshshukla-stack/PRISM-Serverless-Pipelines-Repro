@@ -1,0 +1,3 @@
+# 2026-12-09T17:24:48Z verify_contrast.py <confirmatory_B> <confirmatory_A> 04_results/tables --prefix=R3-A0 (independent recomputation; second run after correcting the checker's label wording, see _attempt1 log)
+25 traces in both runs; 276 numbers (10 comparison rows, 24 family rows) compared with R3-A0_*.csv; largest relative difference 4.33e-06; 50 labels compared, 0 differ
+# exit 0 at 2026-12-09T17:24:50Z

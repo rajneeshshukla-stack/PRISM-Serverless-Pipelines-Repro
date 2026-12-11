@@ -1,0 +1,5 @@
+scenario,comparison,traces,viol_points,viol_lo,viol_hi,cost_pct,cost_lo,cost_hi,traces_fewer
+stationary,PredHead+S minus PredHead,5,-0.386905,-1.23966,0.465851,5.88347,-9.54837,21.3153,3
+growth,PredHead+S minus PredHead,5,-0.208333,-1.15591,0.73924,6.09283,-9.24782,21.4335,2
+bursty,PredHead+S minus PredHead,5,-0.625,-2.28999,1.03999,5.96309,-9.16726,21.0934,3
+new_spike,PredHead+S minus PredHead,5,-6.45833,-13.4925,0.575855,5.22123,-9.50075,19.9432,4

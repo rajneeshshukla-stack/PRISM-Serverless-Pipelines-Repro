@@ -1,0 +1,8 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-10T06:07:27Z,8.09,7.61,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_diagnostics.py <V38>/03_runs/sweeps/dev_A <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/selftest_R3-DdevA --prefix=R3-DdevA --forecasts=<V38>/03_runs/dev_B/forecasts
+2026-12-10T06:07:42Z,8.11,7.62,2,0.01,0.02,
+2026-12-10T06:07:42Z,,,,,,command exited with code 1
+2026-12-10T06:08:33Z,8.20,7.62,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_diagnostics.py <V38>/03_runs/sweeps/dev_A <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/selftest_R3-DdevA --prefix=R3-DdevA --forecasts=<V38>/03_runs/dev_B/forecasts
+2026-12-10T06:08:48Z,8.06,7.48,4,0.18,0.20,
+2026-12-10T06:09:03Z,8.24,7.67,2,0.01,0.02,
+2026-12-10T06:09:03Z,,,,,,command exited with code 1

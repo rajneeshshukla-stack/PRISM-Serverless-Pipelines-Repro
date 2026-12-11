@@ -1,0 +1,17 @@
+deadline_s,family,cause,memory_mb,epochs
+8,PRISM,feasible,2048,40320
+8,PRISM+screen,latency,3008,40320
+9,PRISM,concurrency,1024,2
+9,PRISM,feasible,1024,8062
+9,PRISM,feasible,2048,32256
+9,PRISM+screen,latency,3008,40320
+10,PRISM,concurrency,2048,504
+10,PRISM,concurrency,3008,1866
+10,PRISM,feasible,2048,2976
+10,PRISM,feasible,3008,2718
+10,PRISM,latency,2048,1776
+10,PRISM,latency,3008,30480
+10,PRISM+screen,concurrency,2048,3525
+10,PRISM+screen,concurrency,3008,8938
+10,PRISM+screen,feasible,2048,14271
+10,PRISM+screen,feasible,3008,13586

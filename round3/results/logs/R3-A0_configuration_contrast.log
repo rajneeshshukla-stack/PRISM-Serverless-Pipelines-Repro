@@ -1,0 +1,14 @@
+# 2026-12-09T17:22:41Z configuration_contrast.py <confirmatory_B> <confirmatory_A> 04_results/tables --prefix=R3-A0, from r3_runner at 460e662 (clean); run once (PROTOCOL_v3 section 9)
+25 traces in both runs
+comparison    comparator  deadline_s  cost_pct_A  cost_pct_B  cost_change_B_minus_A  cost_change_lo  cost_change_hi  viol_points_A  viol_points_B  calls_differ
+       C1' QuantProv-q90        14.5        6.29       26.05                  19.76           17.31           22.21          -0.71          -0.89         False
+       C2'      Reactive        14.5      -26.76      -25.89                   0.87           -1.30            3.04           0.09          -1.52          True
+       C3'  MemAdapt-q90        14.5       -0.67       26.05                  26.72           23.86           29.57          -0.06          -0.89          True
+        S1  PRISM+screen        14.5        0.00        0.00                   0.00            0.00            0.00           0.00           0.00         False
+        S2    PredHead+S        14.5        9.52       26.71                  17.18           14.58           19.79          -0.93          -0.86         False
+       C1' QuantProv-q90        12.0       17.76       10.87                  -6.89          -11.02           -2.76          -1.53          -1.45         False
+       C2'      Reactive        12.0      -21.79      -35.06                 -13.27          -14.65          -11.88          -0.68          -0.21          True
+       C3'  MemAdapt-q90        12.0       16.91       10.87                  -6.04          -10.05           -2.04          -1.28          -1.45         False
+        S1  PRISM+screen        12.0       16.21        0.00                 -16.21          -20.43          -11.98          -1.32           0.00          True
+        S2    PredHead+S        12.0       28.17       17.15                 -11.02          -14.13           -7.92          -2.71          -2.19         False
+# exit 0 at 2026-12-09T17:22:46Z

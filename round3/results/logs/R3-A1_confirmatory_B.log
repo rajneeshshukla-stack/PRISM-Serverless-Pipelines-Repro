@@ -1,0 +1,24 @@
+# 2026-12-09T19:42:46Z confirmatory.py <confirmatory_B> 04_results/tables --prefix=R3-A1, repository round3-reviewer-fixes at eb9d643 (clean: 0 changes); corrected analysis after deviation D-1 (frontier envelope); the original R3-A_* tables and log are kept
+{
+ "expected_traces": 40,
+ "traces_found": 40,
+ "missing_traces": [],
+ "excluded_traces": [],
+ "expected_test_weeks": 160,
+ "test_weeks_found": 160,
+ "one_plan_and_code": true,
+ "stamps": [
+  [
+   "de1d1fb90abb4bebc888f77efa3fafc7240feedbc919a1136824a859a8b8ae4c",
+   "8cd3c3394e2df2805616338ab3ee61a1d0d46baeb55d589b2138b32de8ecc565"
+  ]
+ ]
+}
+comparison    comparator  deadline_s   cost_pct    cost_lo    cost_hi                             cost_call  viol_points   viol_lo   viol_hi                                          viol_call  prism_weeks_met  comparator_weeks_met  weeks
+       C1' QuantProv-q90        14.5  27.060193  24.885686  29.234700 PRISM costlier; equivalence not shown    -0.900298 -0.977743 -0.822852 PRISM violates fewer; similar compliance not shown              160                   126    160
+       C2'      Reactive        14.5 -25.561377 -27.285366 -23.837387  PRISM cheaper; equivalence not shown    -1.482515 -1.680224 -1.284805 PRISM violates fewer; similar compliance not shown              160                    91    160
+       C3'  MemAdapt-q90        14.5  27.060193  24.885686  29.234700 PRISM costlier; equivalence not shown    -0.900298 -0.977743 -0.822852 PRISM violates fewer; similar compliance not shown              160                   126    160
+       C1' QuantProv-q90        12.0  11.687208   8.460005  14.914411 PRISM costlier; equivalence not shown    -1.472284 -1.867765 -1.076804 PRISM violates fewer; similar compliance not shown              110                    70    160
+       C2'      Reactive        12.0 -34.594916 -35.938597 -33.251235  PRISM cheaper; equivalence not shown    -0.117187 -0.357899  0.123524            no difference shown; similar compliance              110                    97    160
+       C3'  MemAdapt-q90        12.0  11.687208   8.460005  14.914411 PRISM costlier; equivalence not shown    -1.472284 -1.867765 -1.076804 PRISM violates fewer; similar compliance not shown              110                    70    160
+# exit 0 at 2026-12-09T19:43:02Z

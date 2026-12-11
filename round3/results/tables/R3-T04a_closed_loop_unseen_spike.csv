@@ -1,0 +1,10 @@
+family,scenario,mean_cost_usd,cost_half_width,mean_violating_pct,violating_half_width,weeks_meeting_2pct,weeks,prism_minus_family_cost_pct,paired_cost_half_width,prism_minus_family_points,paired_points_half_width,traces_prism_fewer
+PRISM,new_spike,1594.9,91.4,1.67,0.48,4,5,,,,,
+QuantProv-q90,new_spike,1652.7,183.0,1.67,1.08,4,5,-3.19,5.5,-0.0,0.67,3.0
+Reactive,new_spike,2164.5,76.2,1.76,0.78,4,5,-26.32,3.08,-0.09,0.81,2.0
+PredHead+S,new_spike,1414.7,147.9,3.96,3.45,1,5,13.11,7.95,-2.29,3.13,5.0
+PredHead,new_spike,1351.1,139.5,10.42,7.79,0,5,18.54,11.11,-8.75,7.73,5.0
+QuantProv-q99,new_spike,1794.1,92.3,0.83,0.53,5,5,-11.04,4.91,0.83,0.7,0.0
+Static,new_spike,1666.2,84.4,3.21,2.01,0,5,-4.08,9.04,-1.55,2.01,5.0
+Scheduled,new_spike,1582.6,46.6,3.96,1.1,0,5,0.77,4.4,-2.29,0.77,5.0
+On-demand,new_spike,1099.4,14.9,52.35,1.03,0,5,45.11,9.18,-50.68,1.05,5.0

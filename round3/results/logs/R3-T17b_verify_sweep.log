@@ -1,0 +1,9 @@
+# 2026-12-10T01:14:29Z verify_sweep.py (repository at d4f36d0, clean: 0 changes) on R3-T17b_means.csv and R3-T17b_paired.csv; level as in R3-T17b_tight_deadlines.log
+## self-test on a copy with two planted errors (cost of a PRISM+screen row +1 USD; comparator weeks met of the first paired row +1): expected 2 differences, exit 1
+DIFFERENCE means ('tight', 8.0, 'PRISM+screen') cost 2045.13 2044.1334153655612
+DIFFERENCE paired ('tight', 8.0, 'MemAdapt-q90') comparator_weeks_met 1 0
+1 levels; 396 numbers and settings compared with R3-T17b_means.csv and R3-T17b_paired.csv; largest relative difference 4.88e-04; 2 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+self-test exit 1
+## the tables as written
+1 levels; 396 numbers and settings compared with R3-T17b_means.csv and R3-T17b_paired.csv; largest relative difference 4.22e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0

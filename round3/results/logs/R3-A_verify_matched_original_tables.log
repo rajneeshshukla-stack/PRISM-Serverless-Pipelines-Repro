@@ -1,0 +1,16 @@
+# 2026-12-09T19:45:48Z verify_matched.py <confirmatory_B> 04_results/tables --prefix=R3-A (the original tables of the frozen analysis), repository at b1eea6c (clean: 0 changes); expected: exactly the four rows of deviation D-1 differ
+DIFF own ('14.5', 'QuantProv-q90', 'central') prism_minus_comparator_pct -0.801139 -0.548180193562525
+DIFF own ('14.5', 'QuantProv-q90', 'central') lo -1.9379 -1.7122711998816262
+DIFF own ('14.5', 'QuantProv-q90', 'central') hi 0.335625 0.6159108127565762
+DIFF own ('14.5', 'QuantProv-q90', 'lower') prism_minus_comparator_pct -0.757015 -0.5083493171595749
+DIFF own ('14.5', 'QuantProv-q90', 'lower') lo -1.87673 -1.6550156736027817
+DIFF own ('14.5', 'QuantProv-q90', 'lower') hi 0.362701 0.6383170392836318
+DIFF own ('14.5', 'QuantProv-q90', 'upper') prism_minus_comparator_pct -0.909389 -0.6457403131776329
+DIFF own ('14.5', 'QuantProv-q90', 'upper') lo -2.08873 -1.853350217175366
+DIFF own ('14.5', 'QuantProv-q90', 'upper') hi 0.269956 0.5618695908201001
+LABEL own ('14.5', 'QuantProv-q90', 'upper') reading no difference shown; equivalence not shown | no difference shown; equivalent within 2%
+DIFF own ('14.5', 'QuantProv-q90', 'base') prism_minus_comparator_pct -0.709066 -0.4650008175615284
+DIFF own ('14.5', 'QuantProv-q90', 'base') lo -1.81055 -1.5930322275945252
+DIFF own ('14.5', 'QuantProv-q90', 'base') hi 0.392418 0.6630305924714686
+40 traces; 1398 numbers (24 rows at PRISM's rate, 120 at fixed rates, 106 frontier means) compared with R3-A_*.csv; largest relative difference 2.92e-01; 144 labels compared, 1 differ
+# exit 1 at 2026-12-09T19:45:52Z

@@ -1,0 +1,9 @@
+deadline,scenario,cause,epochs,share_pct
+12,bursty,none,10080,100
+12,growth,none,10080,100
+12,new_spike,none,10080,100
+12,stationary,none,10080,100
+14.5,bursty,none,10080,100
+14.5,growth,none,10080,100
+14.5,new_spike,none,10080,100
+14.5,stationary,none,10080,100

@@ -1,0 +1,29 @@
+# 2026-12-10T01:14:34Z verify_tight_deadlines.py (repository at d4f36d0, clean: 0 changes) on R3-T17b_fallback_by_cause.csv, _fallback_by_trace.csv and _screen_binds.csv; run sweeps/dev_B_tight_deadlines
+## self-test on a copy with two planted errors (escalated latency-limited epochs of PRISM's last row +1; one trace's mean feasible capacity x 1.01): expected 2 differences, exit 1
+DIFFERENCE ('trace', 8.0, 'PRISM', 104) mean_P_feasible 151.144 149.64769345238096
+DIFFERENCE (10.0, 'PRISM') latency_escalated 32229 32228
+711 numbers and settings compared with R3-T17b_fallback_by_cause.csv, _fallback_by_trace.csv and _screen_binds.csv; largest relative difference 1.00e-02; 2 above tolerance or missing
+self-test exit 1
+## the tables as written
+711 numbers and settings compared with R3-T17b_fallback_by_cause.csv, _fallback_by_trace.csv and _screen_binds.csv; largest relative difference 3.88e-06; 0 above tolerance or missing
+exit 0
+
+# 2026-12-10T01:18:53Z verify_tight_deadlines.py at 5865278 (clean: 0 changes), now also checking R3-T17b_memory_by_cause.csv
+## self-test on a copy with one planted error (PRISM+screen's latency-limited epochs at 8 s moved from 3008 to 2048 MB): expected 1 difference and 2 missing rows, exit 1
+DIFFERENCE ('memory', 8.0, 'PRISM+screen', 'latency', 2048) epochs 40320 missing
+MISSING in table ('memory', 8.0, 'PRISM+screen', 'latency', 3008)
+727 numbers and settings compared with R3-T17b_fallback_by_cause.csv, _fallback_by_trace.csv, _screen_binds.csv and _memory_by_cause.csv; largest relative difference 3.88e-06; 2 above tolerance or missing
+self-test exit 1
+## the tables as written
+727 numbers and settings compared with R3-T17b_fallback_by_cause.csv, _fallback_by_trace.csv, _screen_binds.csv and _memory_by_cause.csv; largest relative difference 3.88e-06; 0 above tolerance or missing
+exit 0
+# note 01:19:12Z: the self-test header above misstates the expectation; moving one row to another memory size gives one row without a counterpart and one missing row, 2 problems in all, which is what was found (exit 1).
+
+# 2026-12-10T01:21:54Z verify_tight_deadlines.py at 14fe270 (clean: 0 changes), now also checking R3-T17b_warm_bounds.csv
+## self-test on a copy with one planted error (weeks of the 3008 MB warm bound at 10 s: 20 -> 19): expected 1 problem, exit 1
+DIFFERENCE ('warm', 10.0, 3008) weeks 19 20
+787 numbers and settings compared with R3-T17b_fallback_by_cause.csv, _fallback_by_trace.csv, _screen_binds.csv, _memory_by_cause.csv and _warm_bounds.csv; largest relative difference 3.88e-06; 1 above tolerance or missing
+self-test exit 1
+## the tables as written
+787 numbers and settings compared with R3-T17b_fallback_by_cause.csv, _fallback_by_trace.csv, _screen_binds.csv, _memory_by_cause.csv and _warm_bounds.csv; largest relative difference 3.88e-06; 0 above tolerance or missing
+exit 0

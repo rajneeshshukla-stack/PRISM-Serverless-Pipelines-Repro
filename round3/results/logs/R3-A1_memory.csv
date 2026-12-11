@@ -1,0 +1,7 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-09T19:42:47Z,6.08,5.37,,,,before start: <env>/sci/Scripts/python.exe round3/analysis/confirmatory.py <V38>/03_runs/confirmatory_B <V38>/04_results/tables --prefix=R3-A1
+2026-12-09T19:43:02Z,6.02,5.31,10,0.97,2.11,
+2026-12-09T19:43:02Z,,,,,,command exited with code 0
+2026-12-09T19:44:31Z,6.45,5.70,,,,before start: <env>/sci/Scripts/python.exe -X utf8 <repository>/round3/analysis/verify_matched.py <V38>/03_runs/confirmatory_B <V38>/04_results/tables --prefix=R3-A1
+2026-12-09T19:44:46Z,6.16,5.39,10,0.87,2.05,
+2026-12-09T19:44:46Z,,,,,,command exited with code 0

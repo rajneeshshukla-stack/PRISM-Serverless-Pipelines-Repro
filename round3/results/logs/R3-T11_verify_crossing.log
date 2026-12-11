@@ -1,0 +1,49 @@
+# 2026-12-10T05:23:00Z verify_crossing.py 04_results/tables (B6; R2-Min-08): second count of the quantile crossings of R3-T11 with counting code of its own (written in 1a86e22 before this run; shares only the seeded forecaster training); repository at 0d77390 (clean: 0 changes); development traces 101-105; single process under mem_watch
+200 numbers compared with R3-T11_quantile_crossing.csv (25 trace-scenario-weeks recounted); 0 differences
+exit 0
+
+# 2026-12-10T05:24:28Z self-test of verify_crossing.py (repository at 0d77390, clean: 0 changes) on a copy of R3-T11 with two planted errors (one count +1, one crossing size x1.001): expected 2 differences, exit 1
+DIFFERENCE (101, 'stationary', 'val') epochs 2017 2016
+DIFFERENCE (101, 'stationary', 'test') median_size_pct 3.83073 3.826921888429667
+200 numbers compared with R3-T11_quantile_crossing.csv (25 trace-scenario-weeks recounted); 2 differences
+self-test exit 1
+
+# 2026-12-10T06:57:17Z verify_crossing.py extended (repository at 1ee96ed, clean: 0 changes; audit of cycle 2, C2-04): it now also recomputes the two sorting columns, so all 10 numeric columns of R3-T11 are compared
+## the tables as written
+Traceback (most recent call last):
+  File "<repository>\round3\analysis\verify_crossing.py", line 134, in <module>
+    sys.exit(main(sys.argv[1], [int(x) for x in o.get("seeds", "101,102,103,104,105").split(",")]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository>\round3\analysis\verify_crossing.py", line 104, in main
+    want.update(count(s))
+                ^^^^^^^^
+  File "<repository>\round3\analysis\verify_crossing.py", line 69, in count
+    fc = b.forecasts[(sc, wk, "gbm")]
+         ^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'forecasts'
+exit 1
+## self-test on a copy with three planted errors (row 2 max change vs sorting x1.001; row 3 mean change of expected demand x1.01; row 4 epochs crossing +1): expected 3 differences, exit 1
+Traceback (most recent call last):
+  File "<repository>\round3\analysis\verify_crossing.py", line 134, in <module>
+    sys.exit(main(sys.argv[1], [int(x) for x in o.get("seeds", "101,102,103,104,105").split(",")]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository>\round3\analysis\verify_crossing.py", line 104, in main
+    want.update(count(s))
+                ^^^^^^^^
+  File "<repository>\round3\analysis\verify_crossing.py", line 69, in count
+    fc = b.forecasts[(sc, wk, "gbm")]
+         ^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'forecasts'
+self-test exit 1
+# 2026-12-10T06:58:14Z the two runs above stopped before comparing anything: a variable of the new code shadowed the trace bundle (fixed in 68e385b); rerun below
+
+# 2026-12-10T06:58:17Z verify_crossing.py extended (repository at 68e385b, clean: 0 changes; audit of cycle 2, C2-04): it now also recomputes the two sorting columns, so all 10 numeric columns of R3-T11 are compared
+## the tables as written
+250 numbers compared with R3-T11_quantile_crossing.csv (25 trace-scenario-weeks recounted); 0 differences
+exit 0
+## self-test on a copy with three planted errors (row 2 max change vs sorting x1.001; row 3 mean change of expected demand x1.01; row 4 epochs crossing +1): expected 3 differences, exit 1
+DIFFERENCE (101, 'growth', 'test') max_change_of_constraint_level_vs_sorting_pct 20.923 20.90177851136321
+DIFFERENCE (101, 'bursty', 'test') mean_change_of_expected_demand_vs_sorting_pct -0.075938 -0.07518574558089257
+DIFFERENCE (101, 'new_spike', 'test') epochs_crossing 68 67
+250 numbers compared with R3-T11_quantile_crossing.csv (25 trace-scenario-weeks recounted); 3 differences
+self-test exit 1

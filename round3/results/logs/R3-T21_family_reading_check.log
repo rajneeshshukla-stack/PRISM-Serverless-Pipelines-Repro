@@ -1,0 +1,45 @@
+# 2026-12-10T10:46:18Z family_reading.py (repository at 12ca2c6, clean: 0 changes) on the Configuration B tables R3-T21, as a check of the script before any R3-T21A table exists: it must reproduce the cycle-2 reading of C6 (CYCLE_LOG.md 04:04-04:08Z on 12-10)
+# family_reading.py on R3-T21_paired.csv and R3-T21_means.csv; factor workload; target 2% of windows; comparable-compliance margin 0.5 points (rule (1) of the start-up reading, classify() of startup_reading.py)
+
+## workload huawei, deadline 14.5 s
+   MemAdapt-q90: cost USD 1,014.64 [791.00, 1,238.29], violating windows 0.24% (within the 2% target on average), weeks meeting the target 5 of 5
+   On demand, 1024 MB: cost USD 900.52 [759.04, 1,042.00], violating windows 100.00% (above the 2% target on average), weeks meeting the target 0 of 5
+   On demand, 2048 MB: cost USD 1,036.09 [873.69, 1,198.50], violating windows 4.58% (above the 2% target on average), weeks meeting the target 4 of 5
+   PRISM: cost USD 1,082.91 [828.68, 1,337.13], violating windows 0.09% (within the 2% target on average), weeks meeting the target 5 of 5
+   PRISM+screen: cost USD 1,082.91 [828.68, 1,337.13], violating windows 0.09% (within the 2% target on average), weeks meeting the target 5 of 5
+   PredHead+S: cost USD 1,008.00 [793.31, 1,222.69], violating windows 0.27% (within the 2% target on average), weeks meeting the target 5 of 5
+   QuantProv-q90: cost USD 1,014.64 [791.00, 1,238.29], violating windows 0.24% (within the 2% target on average), weeks meeting the target 5 of 5
+   Reactive: cost USD 1,709.67 [-333.42, 3,752.75], violating windows 0.77% (within the 2% target on average), weeks meeting the target 4 of 5
+   Scheduled: cost USD 1,176.32 [569.16, 1,783.48], violating windows 0.95% (within the 2% target on average), weeks meeting the target 4 of 5
+   Static: cost USD 1,316.30 [388.17, 2,244.43], violating windows 0.51% (within the 2% target on average), weeks meeting the target 5 of 5
+   PRISM against MemAdapt-q90: cost +6.64% [+1.82, +11.46], violating windows -0.15 [-0.56, +0.26] points: PRISM costlier, comparable compliance (within 0.5 points: -0.15)
+   PRISM against On demand, 1024 MB: cost +20.49% [-3.86, +44.84], violating windows -99.91 [-100.16, -99.66] points: no cost difference shown, and PRISM violates 99.91 points fewer windows
+   PRISM against On demand, 2048 MB: cost +4.65% [-15.72, +25.03], violating windows -4.49 [-15.74, +6.76] points: no cost difference shown, and PRISM violates 4.49 points fewer windows
+   PRISM against PRISM+screen: cost +0.00% [+0.00, +0.00], violating windows +0.00 [+0.00, +0.00] points: no cost difference shown, comparable compliance (within 0.5 points: +0.00)
+   PRISM against PredHead+S: cost +7.26% [+2.37, +12.14], violating windows -0.18 [-0.67, +0.32] points: PRISM costlier, comparable compliance (within 0.5 points: -0.18)
+   PRISM against QuantProv-q90: cost +6.64% [+1.82, +11.46], violating windows -0.15 [-0.56, +0.26] points: PRISM costlier, comparable compliance (within 0.5 points: -0.15)
+   PRISM against Reactive: cost -11.47% [-52.21, +29.28], violating windows -0.68 [-1.76, +0.39] points: no cost difference shown, and PRISM violates 0.68 points fewer windows
+   PRISM against Scheduled: cost -2.54% [-23.13, +18.06], violating windows -0.86 [-2.85, +1.12] points: no cost difference shown, and PRISM violates 0.86 points fewer windows
+   PRISM against Static: cost -7.68% [-35.67, +20.31], violating windows -0.42 [-1.04, +0.20] points: no cost difference shown, comparable compliance (within 0.5 points: -0.42)
+
+## workload huawei, deadline 12 s
+   MemAdapt-q90: cost USD 1,042.58 [755.76, 1,329.40], violating windows 0.39% (within the 2% target on average), weeks meeting the target 5 of 5
+   On demand, 1024 MB: cost USD 900.52 [759.04, 1,042.00], violating windows 100.00% (above the 2% target on average), weeks meeting the target 0 of 5
+   On demand, 2048 MB: cost USD 1,036.09 [873.69, 1,198.50], violating windows 6.58% (above the 2% target on average), weeks meeting the target 3 of 5
+   PRISM: cost USD 1,082.91 [828.68, 1,337.13], violating windows 0.18% (within the 2% target on average), weeks meeting the target 5 of 5
+   PRISM+screen: cost USD 1,082.91 [828.68, 1,337.13], violating windows 0.18% (within the 2% target on average), weeks meeting the target 5 of 5
+   PredHead+S: cost USD 1,031.29 [764.11, 1,298.47], violating windows 0.45% (within the 2% target on average), weeks meeting the target 5 of 5
+   QuantProv-q90: cost USD 1,042.58 [755.76, 1,329.40], violating windows 0.39% (within the 2% target on average), weeks meeting the target 5 of 5
+   Reactive: cost USD 1,957.63 [-461.38, 4,376.64], violating windows 0.74% (within the 2% target on average), weeks meeting the target 5 of 5
+   Scheduled: cost USD 1,417.89 [339.35, 2,496.44], violating windows 1.34% (within the 2% target on average), weeks meeting the target 4 of 5
+   Static: cost USD 1,610.40 [180.70, 3,040.10], violating windows 0.68% (within the 2% target on average), weeks meeting the target 5 of 5
+   PRISM against MemAdapt-q90: cost +4.43% [-0.81, +9.67], violating windows -0.21 [-0.61, +0.20] points: no cost difference shown, comparable compliance (within 0.5 points: -0.21)
+   PRISM against On demand, 1024 MB: cost +20.49% [-3.86, +44.84], violating windows -99.82 [-100.32, -99.33] points: no cost difference shown, and PRISM violates 99.82 points fewer windows
+   PRISM against On demand, 2048 MB: cost +4.65% [-15.72, +25.03], violating windows -6.40 [-20.56, +7.76] points: no cost difference shown, and PRISM violates 6.40 points fewer windows
+   PRISM against PRISM+screen: cost +0.00% [+0.00, +0.00], violating windows +0.00 [+0.00, +0.00] points: no cost difference shown, comparable compliance (within 0.5 points: +0.00)
+   PRISM against PredHead+S: cost +5.34% [+1.11, +9.57], violating windows -0.27 [-0.73, +0.19] points: PRISM costlier, comparable compliance (within 0.5 points: -0.27)
+   PRISM against QuantProv-q90: cost +4.43% [-0.81, +9.67], violating windows -0.21 [-0.61, +0.20] points: no cost difference shown, comparable compliance (within 0.5 points: -0.21)
+   PRISM against Reactive: cost -19.49% [-61.09, +22.11], violating windows -0.57 [-1.71, +0.58] points: no cost difference shown, and PRISM violates 0.57 points fewer windows
+   PRISM against Scheduled: cost -12.26% [-41.93, +17.42], violating windows -1.16 [-3.58, +1.26] points: no cost difference shown, and PRISM violates 1.16 points fewer windows
+   PRISM against Static: cost -18.12% [-51.85, +15.61], violating windows -0.51 [-1.20, +0.19] points: no cost difference shown, and PRISM violates 0.51 points fewer windows
+exit 0

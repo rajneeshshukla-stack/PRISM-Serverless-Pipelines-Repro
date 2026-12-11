@@ -1,0 +1,11 @@
+# 2026-12-10T06:58:00Z tail_means.py 04_results/tables --tag=B (repository at 900a497, clean: 0 changes; audit of cycle 2, C2-04)
+8 rows written to <V38>/04_results/tables\R3-T12b_tail_means_B.csv
+  capacity_changed_pct: cell means 80.88 to 90.53
+  memory_changed_pct: cell means 0 to 0
+  capacity_change_mean_pct: cell means -0.1391 to 0.2132
+  capacity_change_p95_abs_pct: cell means 12.26 to 12.66
+  estimated_cost_change_pct: cell means -0.5611 to 1.134
+  closed_loop_cost_change_pct: cell means -0.4134 to 0.1251
+  closed_loop_violating_change_points: cell means -0.08929 to 0.08929
+  single weeks: closed-loop cost -1.812 to 1.552; violating windows -0.4464 to 0.2976
+exit 0

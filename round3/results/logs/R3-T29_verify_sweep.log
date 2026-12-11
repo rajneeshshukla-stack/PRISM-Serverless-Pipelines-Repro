@@ -1,0 +1,12 @@
+# 2026-12-10T04:23:51Z verify_sweep.py (repository at 1a86e22, clean: 0 changes) on R3-T29 (PRISM as base) and R3-T29b (the floor variant as base); level as in R3-T29_cold_hit_floor.log
+## self-test on a copy of R3-T29 with two planted errors (the floor variant's violating windows +0.1 points; traces cheaper than MemAdapt-q90 changed by 1): expected 2 differences, exit 1
+DIFFERENCE means ('khf', 12.0, 'PRISM, cold-hit floor 0.001') violating_pct (values not shown)
+DIFFERENCE paired ('khf', 12.0, 'MemAdapt-q90') traces_cheaper (values not shown)
+1 levels; 264 numbers and settings compared with R3-T29_means.csv and R3-T29_paired.csv; largest relative difference 2.54e-02; 2 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+self-test exit 1
+## R3-T29b as written (base: PRISM, cold-hit floor 0.001)
+1 levels; 264 numbers and settings compared with R3-T29b_means.csv and R3-T29b_paired.csv; largest relative difference 4.28e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0
+## the tables as written (R3-T29, PRISM as base)
+1 levels; 264 numbers and settings compared with R3-T29_means.csv and R3-T29_paired.csv; largest relative difference 4.63e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0

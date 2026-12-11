@@ -1,0 +1,10 @@
+# 2026-12-10T06:58:01Z verify_tail_means.py (repository at 900a497, clean: 0 changes; written and committed before this run) on R3-T12b
+## self-test on a copy with three planted errors (row 0 closed-loop cost mean x1.001; row 1 largest single-week change in violating windows +0.01 points; row 2 removed): expected 3 differences, exit 1
+DIFFERENCE (12.0, 'new_spike', 'cut at q0.99') closed_loop_cost_change_pct_mean: table 0.124553, recomputed 0.1244286
+DIFFERENCE (12.0, 'new_spike', 'three times longer') closed_loop_violating_change_points_max_week: table 0.30762, recomputed 0.29762
+DIFFERENCE row (12.0, 'stationary', 'cut at q0.99') missing from R3-T12b
+84 numbers and settings compared with R3-T12b (8 cells of five traces recomputed from R3-T12); largest relative difference 3.36e-02; 3 above tolerance or missing
+self-test exit 1
+## the tables as written
+96 numbers and settings compared with R3-T12b (8 cells of five traces recomputed from R3-T12); largest relative difference 3.66e-06; 0 above tolerance or missing
+exit 0

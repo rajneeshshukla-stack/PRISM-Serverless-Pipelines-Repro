@@ -1,0 +1,26 @@
+# 2026-12-10T12:59:44Z verify_regime_table.py (repository at 4dc9e97, clean: 0 changes) on R3-T27b, the cycle-3 regime table with the Configuration A rows 2A, 9A, 10A and 12A
+## self-test on a copy with five planted errors (row 1's +27.1% shown as +27.4%; the billing row's evidence class removed; the Configuration A Huawei row's reactive result for 14.5 s deleted; the Configuration A burst row's irregular +8.0% shown as +8.1%; the Configuration A start-up row's +0.94 points shown as +0.95): expected 5 differences, exit 1
+DIFFERENCE row 1, result 1: shown +27.4, derived 27.060
+DIFFERENCE row 3, result 5: shown +0.95, derived 0.9449
+DIFFERENCE row 10: no evidence class
+DIFFERENCE row 14, result 5: shown +8.1, derived 8.041
+DIFFERENCE row 16: 11 result numbers shown, 14 derived
+162 numbers and settings compared with values derived again from the cited tables (20 rows; each must equal its derived value rounded to the decimals shown); largest difference 3.398 of the last decimal shown (rounding allows 0.500); 5 above tolerance or missing
+self-test exit 1
+## the tables as written
+165 numbers and settings compared with values derived again from the cited tables (20 rows; each must equal its derived value rounded to the decimals shown); largest difference 0.500 of the last decimal shown (rounding allows 0.500); 0 above tolerance or missing
+exit 0
+
+# 2026-12-10T14:12:07Z rerun after the audit of cycle 3 (C3-03, C3-04; repository at 0a7ef68, clean: 0 changes); planting script now kept as 08_state/tools/selftests/plant_t27b.py (C3-12)
+## self-test on a copy with five planted errors (as above): expected 5 differences, exit 1
+planted 5
+DIFFERENCE row 1, result 1: shown +27.4, derived 27.060
+DIFFERENCE row 3, result 5: shown +0.95, derived 0.9449
+DIFFERENCE row 10: no evidence class
+DIFFERENCE row 14, result 5: shown +8.1, derived 8.041
+DIFFERENCE row 16: 11 result numbers shown, 14 derived
+162 numbers and settings compared with values derived again from the cited tables (20 rows; each must equal its derived value rounded to the decimals shown); largest difference 3.398 of the last decimal shown (rounding allows 0.500); 5 above tolerance or missing
+self-test exit 1
+## the tables as written
+165 numbers and settings compared with values derived again from the cited tables (20 rows; each must equal its derived value rounded to the decimals shown); largest difference 0.500 of the last decimal shown (rounding allows 0.500); 0 above tolerance or missing
+exit 0

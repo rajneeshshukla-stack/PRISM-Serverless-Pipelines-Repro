@@ -1,0 +1,46 @@
+# 2026-12-09T20:30:16Z verify_diagnostics.py <dev_B> 04_results/tables --prefix=R3-Ddev, repository at cdec666 (clean: 0 changes); independent recomputation of the development diagnostics
+  reliability: 42 rows (0 in the table not recomputed), 258 numbers, largest relative difference 4.60e-06
+  cold_start_strata: 104 rows (0 in the table not recomputed), 728 numbers, largest relative difference 2.33e-06
+  erlang_b_by_phase: 12 rows (0 in the table not recomputed), 252 numbers, largest relative difference 4.34e-06
+  intervals: 9 rows (0 in the table not recomputed), 27 numbers, largest relative difference 1.17e-06
+  fallback_causes: 8 rows (0 in the table not recomputed), 16 numbers, largest relative difference 0.00e+00
+  fallback_by_trace: 10 rows (0 in the table not recomputed), 40 numbers, largest relative difference 3.17e-07
+  smoothing: 2 rows (0 in the table not recomputed), 10 numbers, largest relative difference 1.28e-06
+  window_volume: 4 rows (0 in the table not recomputed), 24 numbers, largest relative difference 0.00e+00
+  violating_window_causes: 9 rows (0 in the table not recomputed), 18 numbers, largest relative difference 1.50e-06
+  late_record_concentration: 2 rows (0 in the table not recomputed), 14 numbers, largest relative difference 2.22e-06
+  cold_stages_per_record: 10 rows (0 in the table not recomputed), 30 numbers, largest relative difference 4.28e-06
+5 traces; 1417 numbers compared with R3-Ddev_*.csv over 11 tables; largest relative difference 4.60e-06; 0 above 1e-5; 0 rows not found
+# exit 0 at 2026-12-09T20:30:48Z
+
+# 2026-12-10T06:06:09Z rerun with the relative metric (repository at a145a91, clean: 0 changes): every difference divided by the value itself (floor 1e-6), not by max(1, |value|); the earlier checks above used the latter, an absolute tolerance for values below 1
+## the tables as written
+  reliability: 42 rows (0 in the table not recomputed), 258 numbers, largest relative difference 4.60e-06
+  cold_start_strata: 104 rows (0 in the table not recomputed), 728 numbers, largest relative difference 4.52e-06
+  erlang_b_by_phase: 12 rows (0 in the table not recomputed), 252 numbers, largest relative difference 4.44e-06
+  intervals: 9 rows (0 in the table not recomputed), 27 numbers, largest relative difference 1.17e-06
+  fallback_causes: 8 rows (0 in the table not recomputed), 16 numbers, largest relative difference 0.00e+00
+  fallback_by_trace: 10 rows (0 in the table not recomputed), 40 numbers, largest relative difference 1.97e-06
+  smoothing: 2 rows (0 in the table not recomputed), 10 numbers, largest relative difference 1.28e-06
+  window_volume: 4 rows (0 in the table not recomputed), 24 numbers, largest relative difference 0.00e+00
+  violating_window_causes: 9 rows (0 in the table not recomputed), 18 numbers, largest relative difference 1.50e-06
+  late_record_concentration: 2 rows (0 in the table not recomputed), 14 numbers, largest relative difference 2.22e-06
+  cold_stages_per_record: 10 rows (0 in the table not recomputed), 30 numbers, largest relative difference 4.28e-06
+5 traces; 1417 numbers compared with R3-Ddev_*.csv over 11 tables; largest relative difference 4.60e-06; 0 above 1e-5; 0 rows not found
+exit 0
+## self-test on a copy with two planted errors (reliability row 34 observed 0.000149271 x1.001; fallback_causes row 0 epochs +1): expected at least 2 differences, exit 1
+DIFF reliability (14.5, 'realised', 0, 0.0005) observed 0.00014942 0.0001492710618464377
+DIFF fallback_causes (np.float64(12.0), 'bursty', 'none') epochs 10081 10080
+  reliability: 42 rows (0 in the table not recomputed), 258 numbers, largest relative difference 9.98e-04
+  cold_start_strata: 104 rows (0 in the table not recomputed), 728 numbers, largest relative difference 4.52e-06
+  erlang_b_by_phase: 12 rows (0 in the table not recomputed), 252 numbers, largest relative difference 4.44e-06
+  intervals: 9 rows (0 in the table not recomputed), 27 numbers, largest relative difference 1.17e-06
+  fallback_causes: 8 rows (0 in the table not recomputed), 16 numbers, largest relative difference 9.92e-05
+  fallback_by_trace: 10 rows (0 in the table not recomputed), 40 numbers, largest relative difference 1.97e-06
+  smoothing: 2 rows (0 in the table not recomputed), 10 numbers, largest relative difference 1.28e-06
+  window_volume: 4 rows (0 in the table not recomputed), 24 numbers, largest relative difference 0.00e+00
+  violating_window_causes: 9 rows (0 in the table not recomputed), 18 numbers, largest relative difference 1.50e-06
+  late_record_concentration: 2 rows (0 in the table not recomputed), 14 numbers, largest relative difference 2.22e-06
+  cold_stages_per_record: 10 rows (0 in the table not recomputed), 30 numbers, largest relative difference 4.28e-06
+5 traces; 1417 numbers compared with R3-Ddev_*.csv over 11 tables; largest relative difference 9.98e-04; 2 above 1e-5; 0 rows not found
+self-test exit 1

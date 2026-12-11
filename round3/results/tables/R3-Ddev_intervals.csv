@@ -1,0 +1,10 @@
+deadline_s,quantity,estimate_pct,lo_pct,hi_pct
+12,"fallback epochs, share",0,0,0
+12,"smoothing raised the optimiser's capacity, share of epochs",57.6835,56.6617,58.5541
+12,"estimated cost after smoothing, relative to the optimiser's",3.67848,3.53802,3.86918
+14.5,"fallback epochs, share",0,0,0
+14.5,"smoothing raised the optimiser's capacity, share of epochs",57.6761,56.6543,58.5466
+14.5,"estimated cost after smoothing, relative to the optimiser's",3.67851,3.53783,3.8695
+12,"violating windows caused by: cold starts, demand above the level the constraint covers",99.2565,97.7011,100
+12,"violating windows caused by: cold starts, demand within that level",0.743494,0,2.29885
+14.5,"violating windows caused by: cold starts, demand above the level the constraint covers",100,100,100

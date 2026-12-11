@@ -1,0 +1,5 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-09T20:29:05Z,6.37,5.38,,,,before start: <env>/sci/Scripts/python.exe round3/analysis/diagnostics.py <V38>/03_runs/dev_B <V38>/04_results/tables --prefix=R3-Ddev
+2026-12-09T20:29:20Z,6.09,5.14,12,0.94,2.34,
+2026-12-09T20:29:35Z,6.31,5.36,10,0.91,2.08,
+2026-12-09T20:29:35Z,,,,,,command exited with code 0

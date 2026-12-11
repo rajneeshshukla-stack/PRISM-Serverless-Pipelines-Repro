@@ -1,0 +1,11 @@
+# 2026-12-10T14:11:41Z verify_s31_smoothing_pairs.py (repository at 0a7ef68, clean: 0 changes; committed in e3aa03f with the table's script, before the table existed) on R3-T03f, with R3-T03d for the per-trace cross-check
+## self-test on a copy with two planted errors (planting script 08_state/tools/selftests/plant_t03f.py: a 0.1% relative error on the new-spike violating-window difference; the stationary count of traces with fewer violating windows changed by 1): expected 2 differences, exit 1
+planted stationary traces_fewer changed by 1
+planted new_spike viol_points x 1.001
+DIFFERENCE stationary traces_fewer 4 3
+DIFFERENCE new_spike viol_points -6.46479 -6.458333333333334
+32 numbers compared with R3-T03f_headroom_smoothing_pairs.csv (4 scenarios recomputed from the stored week files); largest relative difference 1.00e-03; 2 above tolerance or missing
+self-test exit 1
+## the tables as written
+32 numbers compared with R3-T03f_headroom_smoothing_pairs.csv (4 scenarios recomputed from the stored week files); largest relative difference 4.43e-06; 0 above tolerance or missing
+exit 0

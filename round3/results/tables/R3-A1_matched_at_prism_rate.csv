@@ -1,0 +1,25 @@
+deadline_s,comparator,traces,comparator_reaches_prism_rate,prism_viol_pct,prism_minus_comparator_pct,lo,hi,reading,cost_level
+14.5,PredHead+S,40,40,0.482701,-1.21644,-2.32803,-0.10486,PRISM cheaper; equivalence not shown,central
+14.5,QuantProv-q90,40,40,0.482701,-0.54818,-1.71227,0.615911,no difference shown; equivalent within 2%,central
+14.5,Reactive,40,40,0.482701,-33.4014,-34.6782,-32.1246,PRISM cheaper; equivalence not shown,central
+12,PredHead+S,40,40,1.74479,0.362354,-0.379375,1.10408,no difference shown; equivalent within 2%,central
+12,QuantProv-q90,40,40,1.74479,-0.168338,-0.839039,0.502363,no difference shown; equivalent within 2%,central
+12,Reactive,40,40,1.74479,-34.9558,-36.164,-33.7477,PRISM cheaper; equivalence not shown,central
+14.5,PredHead+S,40,40,0.482701,-1.17796,-2.27646,-0.0794516,PRISM cheaper; equivalence not shown,lower
+14.5,QuantProv-q90,40,40,0.482701,-0.508349,-1.65502,0.638317,no difference shown; equivalent within 2%,lower
+14.5,Reactive,40,40,0.482701,-33.6601,-34.9185,-32.4018,PRISM cheaper; equivalence not shown,lower
+12,PredHead+S,40,40,1.74479,0.380353,-0.352506,1.11321,no difference shown; equivalent within 2%,lower
+12,QuantProv-q90,40,40,1.74479,-0.130574,-0.793855,0.532706,no difference shown; equivalent within 2%,lower
+12,Reactive,40,40,1.74479,-35.2188,-36.4073,-34.0303,PRISM cheaper; equivalence not shown,lower
+14.5,PredHead+S,40,40,0.482701,-1.31136,-2.45558,-0.167142,PRISM cheaper; equivalence not shown,upper
+14.5,QuantProv-q90,40,40,0.482701,-0.64574,-1.85335,0.56187,no difference shown; equivalent within 2%,upper
+14.5,Reactive,40,40,0.482701,-32.7678,-34.0913,-31.4443,PRISM cheaper; equivalence not shown,upper
+12,PredHead+S,40,40,1.74479,0.318307,-0.445652,1.08227,no difference shown; equivalent within 2%,upper
+12,QuantProv-q90,40,40,1.74479,-0.261033,-0.950323,0.428257,no difference shown; equivalent within 2%,upper
+12,Reactive,40,40,1.74479,-34.3115,-35.5691,-33.054,PRISM cheaper; equivalence not shown,upper
+14.5,PredHead+S,40,40,0.482701,-1.13633,-2.22086,-0.0518076,PRISM cheaper; equivalence not shown,base
+14.5,QuantProv-q90,40,40,0.482701,-0.465001,-1.59303,0.663031,no difference shown; equivalent within 2%,base
+14.5,Reactive,40,40,0.482701,-33.944,-35.1827,-32.7052,PRISM cheaper; equivalence not shown,base
+12,PredHead+S,40,40,1.74479,0.399993,-0.323409,1.1234,no difference shown; equivalent within 2%,base
+12,QuantProv-q90,40,40,1.74479,-0.0895086,-0.744879,0.565862,no difference shown; equivalent within 2%,base
+12,Reactive,40,40,1.74479,-35.5073,-36.6749,-34.3397,PRISM cheaper; equivalence not shown,base

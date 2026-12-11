@@ -1,0 +1,11 @@
+# 2026-12-10T12:58:28Z regime_table.py 04_results/tables 04_results/tables/R3-T27b_regime_table.csv (C8, cycle 3; R2-Maj-25): one row per condition varied and per configuration under which it was run, from the verified tables; the Configuration A rows 2A, 9A, 10A and 12A added (reading rules a2f1816, regime-table rule: one row per Configuration A sweep); the cycle-2 table R3-T27_regime_table.csv is kept as audited; repository at 2f9f912 (clean: 0 changes)
+20 rows written to <V38>/04_results/tables/R3-T27b_regime_table.csv; pending: 0
+exit 0
+
+# 2026-12-10T12:59:28Z rerun at 4dc9e97 (clean: 0 changes), before any check or use of the first output: row 2A's post hoc clause showed '-6.3% to -6.3%' (three values that agree to one decimal); it now shows one number
+20 rows written to <V38>/04_results/tables/R3-T27b_regime_table.csv; pending: 0
+exit 0
+
+# 2026-12-10T14:11:57Z rerun at 0a7ef68 (clean: 0 changes) after the audit of cycle 3: row 14's reading reports each configuration's result (C3-03) and row 5 names the stage correlation without a symbol (C3-04), commit 0a7ef68; no number changes
+20 rows written to <V38>/04_results/tables/R3-T27b_regime_table.csv; pending: 0
+exit 0

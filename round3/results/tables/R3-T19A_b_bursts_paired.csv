@@ -1,0 +1,73 @@
+workload,scenario,deadline_s,comparison,traces,cost_pct,cost_lo,cost_hi,viol_points,viol_lo,viol_hi,traces_fewer
+six_hourly,none,14.5,"PRISM vs PRISM, no smoothing",5,2.27085,-1.2969,5.83859,-4.44089e-17,-0.226298,0.226298,2
+six_hourly,none,14.5,PRISM vs PredHead,5,11.0572,-0.432853,22.5472,0.119048,-0.977194,1.21529,1
+six_hourly,none,14.5,PRISM vs PredHead+S,5,9.47516,-1.16813,20.1184,0.297619,-0.368584,0.963822,1
+six_hourly,none,14.5,PRISM vs QuantProv-q90,5,4.62735,-8.04005,17.2947,0.0595238,-0.422301,0.541349,2
+six_hourly,none,14.5,"PRISM vs QuantProv-q90, no smoothing",5,8.8207,-0.122281,17.7637,0.208333,-0.439685,0.856352,2
+six_hourly,none,14.5,PRISM vs Reactive,5,-4.95243,-10.3789,0.474001,0.208333,-0.502497,0.919163,2
+six_hourly,none,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,4.27101,-0.656286,9.1983,0.14881,-0.78424,1.08186,1
+six_hourly,none,14.5,PredHead+S vs PredHead,5,1.42591,-1.18598,4.03779,-0.178571,-0.674365,0.317222,1
+six_hourly,after_15,14.5,"PRISM vs PRISM, no smoothing",5,2.75337,-0.588616,6.09536,-0.0297619,-0.270674,0.211151,3
+six_hourly,after_15,14.5,PRISM vs PredHead,5,11.5617,-0.486745,23.6101,-0.0892857,-1.27672,1.09815,1
+six_hourly,after_15,14.5,PRISM vs PredHead+S,5,9.98889,-0.694779,20.6726,-0.208333,-0.756454,0.339787,3
+six_hourly,after_15,14.5,PRISM vs QuantProv-q90,5,4.57909,-7.57532,16.7335,-0.0595238,-0.541349,0.422301,3
+six_hourly,after_15,14.5,"PRISM vs QuantProv-q90, no smoothing",5,8.57091,-0.126791,17.2686,1.77636e-16,-0.506017,0.506017,2
+six_hourly,after_15,14.5,PRISM vs Reactive,5,-4.62788,-10.2494,0.993658,0.0297619,-0.69061,0.750134,3
+six_hourly,after_15,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,4.05338,-0.668149,8.77491,0.0595238,-0.588495,0.707542,1
+six_hourly,after_15,14.5,PredHead+S vs PredHead,5,1.38679,-1.18864,3.96221,0.119048,-0.636033,0.874128,1
+six_hourly,after_30,14.5,"PRISM vs PRISM, no smoothing",5,2.38991,-1.43197,6.2118,-0.0892857,-0.398467,0.219896,3
+six_hourly,after_30,14.5,PRISM vs PredHead,5,11.5859,0.0740144,23.0979,-0.119048,-1.6561,1.418,2
+six_hourly,after_30,14.5,PRISM vs PredHead+S,5,9.9626,0.317179,19.608,-0.0297619,-1.21576,1.15623,2
+six_hourly,after_30,14.5,PRISM vs QuantProv-q90,5,4.01326,-6.52001,14.5465,0.0892857,-0.558733,0.737304,2
+six_hourly,after_30,14.5,"PRISM vs QuantProv-q90, no smoothing",5,7.87244,0.732671,15.0122,-0.0297619,-0.860206,0.800682,2
+six_hourly,after_30,14.5,PRISM vs Reactive,5,-5.09917,-12.2028,2.00451,0.0595238,-0.472798,0.591845,2
+six_hourly,after_30,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,3.91695,-0.804408,8.63831,-0.119048,-1.19168,0.953582,2
+six_hourly,after_30,14.5,PredHead+S vs PredHead,5,1.41704,-1.15856,3.99264,-0.0892857,-0.449472,0.2709,1
+six_hourly,after_60,14.5,"PRISM vs PRISM, no smoothing",5,3.08758,-1.18624,7.3614,-0.0595238,-0.368706,0.249658,2
+six_hourly,after_60,14.5,PRISM vs PredHead,5,14.0736,2.52688,25.6203,0.178571,-0.767198,1.12434,1
+six_hourly,after_60,14.5,PRISM vs PredHead+S,5,12.3844,1.49762,23.2713,0.267857,-0.464267,0.999981,1
+six_hourly,after_60,14.5,PRISM vs QuantProv-q90,5,6.72225,-7.62312,21.0676,0.119048,-0.281527,0.519623,1
+six_hourly,after_60,14.5,"PRISM vs QuantProv-q90, no smoothing",5,11.1644,1.09811,21.2307,0.0892857,-0.668052,0.846623,2
+six_hourly,after_60,14.5,PRISM vs Reactive,5,-3.14918,-10.0618,3.76346,0.119048,-0.701054,0.93915,3
+six_hourly,after_60,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,4.50302,-1.39142,10.3975,-0.0297619,-0.948059,0.888535,2
+six_hourly,after_60,14.5,PredHead+S vs PredHead,5,1.49491,-1.2301,4.21992,-0.0892857,-0.337183,0.158611,1
+six_hourly,after_120,14.5,"PRISM vs PRISM, no smoothing",5,3.0193,-1.02689,7.0655,-0.238095,-0.701868,0.225677,4
+six_hourly,after_120,14.5,PRISM vs PredHead,5,14.0071,2.05914,25.955,0.0595238,-0.990589,1.10964,2
+six_hourly,after_120,14.5,PRISM vs PredHead+S,5,12.3438,0.934011,23.7535,0.14881,-0.65659,0.95421,2
+six_hourly,after_120,14.5,PRISM vs QuantProv-q90,5,6.20278,-8.63044,21.036,0.0595238,-0.456515,0.575562,3
+six_hourly,after_120,14.5,"PRISM vs QuantProv-q90, no smoothing",5,11.0285,0.616241,21.4407,1.11022e-16,-1.00357,1.00357,3
+six_hourly,after_120,14.5,PRISM vs Reactive,5,-3.24276,-8.4406,1.95509,0.0595238,-0.422301,0.541349,2
+six_hourly,after_120,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,4.94362,-2.27549,12.1627,-0.0595238,-1.04247,0.923419,2
+six_hourly,after_120,14.5,PredHead+S vs PredHead,5,1.47695,-1.24458,4.19849,-0.0892857,-0.449472,0.2709,1
+six_hourly,after_240,14.5,"PRISM vs PRISM, no smoothing",5,2.82779,-1.91299,7.56857,0.0892857,-0.374487,0.553058,2
+six_hourly,after_240,14.5,PRISM vs PredHead,5,13.1623,2.11217,24.2124,0.208333,-0.849876,1.26654,1
+six_hourly,after_240,14.5,PRISM vs PredHead+S,5,11.4706,1.48911,21.4522,0.386905,-0.247806,1.02162,1
+six_hourly,after_240,14.5,PRISM vs QuantProv-q90,5,5.75503,-7.06205,18.5721,0.0892857,-0.392539,0.571111,1
+six_hourly,after_240,14.5,"PRISM vs QuantProv-q90, no smoothing",5,10.4506,2.13194,18.7692,0.267857,-0.464267,0.999981,2
+six_hourly,after_240,14.5,PRISM vs Reactive,5,-3.88482,-10.4063,2.63665,0.178571,-0.396896,0.754039,2
+six_hourly,after_240,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,4.76297,-1.21857,10.7445,0.178571,-0.793895,1.15104,2
+six_hourly,after_240,14.5,PredHead+S vs PredHead,5,1.49423,-1.273,4.26146,-0.178571,-0.674365,0.317222,1
+six_hourly,irregular,14.5,"PRISM vs PRISM, no smoothing",5,5.56086,1.02216,10.0996,-0.267857,-1.15783,0.62212,3
+six_hourly,irregular,14.5,PRISM vs PredHead,5,24.2498,13.2454,35.2542,-1.45833,-4.58146,1.6648,3
+six_hourly,irregular,14.5,PRISM vs PredHead+S,5,21.6587,12.3768,30.9407,-1.25,-4.01108,1.51108,3
+six_hourly,irregular,14.5,PRISM vs QuantProv-q90,5,8.04125,-12.4798,28.5623,-0.178571,-1.92366,1.56652,2
+six_hourly,irregular,14.5,"PRISM vs QuantProv-q90, no smoothing",5,12.219,-0.856583,25.2946,-0.595238,-1.86869,0.678211,3
+six_hourly,irregular,14.5,PRISM vs Reactive,5,-1.15208,-14.0953,11.7911,-0.14881,-0.899355,0.601736,3
+six_hourly,irregular,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,5.05336,-10.4385,20.5452,-0.416667,-1.297,0.463668,3
+six_hourly,irregular,14.5,PredHead+S vs PredHead,5,2.10512,-1.43765,5.64789,-0.208333,-0.829451,0.412785,3
+early_week,none,14.5,"PRISM vs PRISM, no smoothing",5,2.47042,1.69096,3.24987,-0.0892857,-0.25455,0.0759789,2
+early_week,none,14.5,PRISM vs PredHead,5,7.19788,-0.925137,15.3209,0.535714,-0.125344,1.19677,1
+early_week,none,14.5,PRISM vs PredHead+S,5,6.80062,-1.53984,15.1411,0.47619,-0.128213,1.08059,1
+early_week,none,14.5,PRISM vs QuantProv-q90,5,6.5561,-0.0889182,13.2011,0.357143,-0.221283,0.935569,2
+early_week,none,14.5,"PRISM vs QuantProv-q90, no smoothing",5,7.47284,2.8018,12.1439,0.386905,-0.234213,1.00802,2
+early_week,none,14.5,PRISM vs Reactive,5,-1.16511,-14.989,12.6588,0.357143,-0.0682329,0.782519,0
+early_week,none,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,0.925484,-1.24666,3.09762,0.0297619,-0.0528704,0.112394,0
+early_week,none,14.5,PredHead+S vs PredHead,5,0.381751,0.027992,0.73551,0.0595238,-0.0416797,0.160727,0
+early_week,other_day,14.5,"PRISM vs PRISM, no smoothing",5,2.51601,2.31791,2.71412,-0.0297619,-0.232169,0.172645,1
+early_week,other_day,14.5,PRISM vs PredHead,5,8.55588,-1.58168,18.6934,0.595238,-0.177716,1.36819,1
+early_week,other_day,14.5,PRISM vs PredHead+S,5,8.15706,-2.18388,18.498,0.565476,-0.166648,1.2976,1
+early_week,other_day,14.5,PRISM vs QuantProv-q90,5,7.79984,-0.912833,16.5125,0.357143,-0.316703,1.03099,2
+early_week,other_day,14.5,"PRISM vs QuantProv-q90, no smoothing",5,8.75323,1.98017,15.5263,0.416667,-0.403435,1.23677,2
+early_week,other_day,14.5,PRISM vs Reactive,5,-0.0491919,-15.5503,15.452,0.386905,-0.323925,1.09773,1
+early_week,other_day,14.5,"QuantProv-q90 vs QuantProv-q90, no smoothing",5,0.967536,-1.28981,3.22488,0.0595238,-0.151148,0.270196,1
+early_week,other_day,14.5,PredHead+S vs PredHead,5,0.380161,0.0335224,0.7268,0.0297619,-0.0528704,0.112394,0

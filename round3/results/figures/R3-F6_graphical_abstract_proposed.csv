@@ -1,0 +1,60 @@
+element,series,deadline_s,quantity,value,lo,hi,source
+paired,QuantProv-q90,14.5,cost_pct,27.0602,24.8857,29.2347,R3-A1_paired_primary.csv
+paired,QuantProv-q90,14.5,viol_points,-0.900298,-0.977743,-0.822852,R3-A1_paired_primary.csv
+paired,QuantProv-q90,12,cost_pct,11.6872,8.46001,14.9144,R3-A1_paired_primary.csv
+paired,QuantProv-q90,12,viol_points,-1.47228,-1.86776,-1.0768,R3-A1_paired_primary.csv
+paired,Reactive,14.5,cost_pct,-25.5614,-27.2854,-23.8374,R3-A1_paired_primary.csv
+paired,Reactive,14.5,viol_points,-1.48251,-1.68022,-1.28481,R3-A1_paired_primary.csv
+paired,Reactive,12,cost_pct,-34.5949,-35.9386,-33.2512,R3-A1_paired_primary.csv
+paired,Reactive,12,viol_points,-0.117187,-0.357899,0.123524,R3-A1_paired_primary.csv
+frontier,PRISM,14.5,"setting 0.001: cost_usd, viol_pct",2132.42,0.047433,,R3-A1_test_frontier_means.csv
+frontier,PRISM,14.5,"setting 0.002: cost_usd, viol_pct",1917.92,0.0818452,,R3-A1_test_frontier_means.csv
+frontier,PRISM,14.5,"setting 0.003: cost_usd, viol_pct",1800.06,0.106027,,R3-A1_test_frontier_means.csv
+frontier,PRISM,14.5,"setting 0.005: cost_usd, viol_pct",1663.67,0.199033,,R3-A1_test_frontier_means.csv
+frontier,PRISM,14.5,"setting 0.01: cost_usd, viol_pct",1446.65,0.422247,,R3-A1_test_frontier_means.csv
+frontier,PRISM,14.5,"setting 0.02: cost_usd, viol_pct",1386.89,0.482701,,R3-A1_test_frontier_means.csv
+frontier,PRISM,14.5,"setting 0.03: cost_usd, viol_pct",1386.88,0.482701,,R3-A1_test_frontier_means.csv
+frontier,PRISM,14.5,"setting 0.05: cost_usd, viol_pct (beyond the axis, not drawn)",1514.36,97.8599,,R3-A1_test_frontier_means.csv
+frontier,PRISM,14.5,"setting 0.08: cost_usd, viol_pct (beyond the axis, not drawn)",1397.53,99.9963,,R3-A1_test_frontier_means.csv
+selected,PRISM,14.5,cost_usd,1386.89,1359.93,1413.84,R3-A1_family_means.csv
+selected,PRISM,14.5,viol_pct,0.482701,0.406185,0.559217,R3-A1_family_means.csv
+frontier,QuantProv-q90,14.5,"setting 0: cost_usd, viol_pct",1155.77,3.54911,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.1: cost_usd, viol_pct",1113.76,1.92708,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.2: cost_usd, viol_pct",1089.29,1.47507,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.3: cost_usd, viol_pct",1093.28,1.37463,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.4: cost_usd, viol_pct",1125.84,1.27511,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.5: cost_usd, viol_pct",1179.94,1.03423,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.6: cost_usd, viol_pct",1248.76,0.799851,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.7: cost_usd, viol_pct",1326.96,0.603609,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.8: cost_usd, viol_pct",1410.67,0.46875,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 0.9: cost_usd, viol_pct",1497.53,0.345982,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 1: cost_usd, viol_pct",1586.11,0.265067,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 1.1: cost_usd, viol_pct",1675.74,0.199033,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 1.2: cost_usd, viol_pct",1765.94,0.137649,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 1.3: cost_usd, viol_pct",1856.48,0.093936,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 1.4: cost_usd, viol_pct",1947.27,0.0716146,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 1.5: cost_usd, viol_pct",2038.25,0.0520833,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 1.75: cost_usd, viol_pct",2266.14,0.0269717,,R3-A1_test_frontier_means.csv
+frontier,QuantProv-q90,14.5,"setting 2: cost_usd, viol_pct",2494.43,0.00744048,,R3-A1_test_frontier_means.csv
+selected,QuantProv-q90,14.5,cost_usd,1091.22,1086.23,1096.22,R3-A1_family_means.csv
+selected,QuantProv-q90,14.5,viol_pct,1.383,1.26366,1.50234,R3-A1_family_means.csv
+frontier,Reactive,14.5,"setting 0.5: cost_usd, viol_pct",2686.92,0.047433,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 0.6: cost_usd, viol_pct",2404.09,0.0827753,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 0.7: cost_usd, viol_pct",2236.37,0.131138,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 0.8: cost_usd, viol_pct",2135.92,0.242746,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 0.9: cost_usd, viol_pct",2071.38,0.478051,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 1: cost_usd, viol_pct",2022.07,0.894717,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 1.1: cost_usd, viol_pct",1969.22,1.24163,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 1.2: cost_usd, viol_pct",1917.89,1.61737,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 1.3: cost_usd, viol_pct",1867.89,1.94475,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 1.4: cost_usd, viol_pct",1823.56,2.32887,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 1.5: cost_usd, viol_pct",1779.67,2.67206,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 1.75: cost_usd, viol_pct",1683.31,3.3631,,R3-A1_test_frontier_means.csv
+frontier,Reactive,14.5,"setting 2: cost_usd, viol_pct",1596.16,3.87649,,R3-A1_test_frontier_means.csv
+selected,Reactive,14.5,cost_usd,1867.33,1834.93,1899.72,R3-A1_family_means.csv
+selected,Reactive,14.5,viol_pct,1.96522,1.77665,2.15378,R3-A1_family_means.csv
+C1 strip,QuantProv-q90,14.5,"cost_pct (Configuration A, Round-2 cost model)",0.297026,-1.41741,2.01146,R3-T10a_C1_C3_extended_billing.csv
+C1 strip,QuantProv-q90,14.5,viol_points (Configuration A),-0.105655,-0.27374,0.0624305,R3-T10a_C1_C3_extended_billing.csv
+C1 strip,"QuantProv-q90, 1024 MB, a = 1",12 and 14.5,"viol_pct, every trace (Configuration B)",100,100,100,R3-A1_per_trace.csv
+C1 strip,"QuantProv-q90, contrast",14.5,"cost_pct (C1' under Configuration A, 25 new traces)",6.28826,3.99988,8.57665,R3-A0_paired_A_and_B.csv
+C1 strip,"QuantProv-q90, contrast",14.5,"viol_points (C1' under Configuration A, 25 new traces)",-0.71131,-0.936754,-0.485865,R3-A0_paired_A_and_B.csv

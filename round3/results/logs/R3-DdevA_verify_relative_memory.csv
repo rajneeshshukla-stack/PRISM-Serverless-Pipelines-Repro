@@ -1,0 +1,8 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-10T06:07:11Z,8.16,7.67,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_diagnostics.py <V38>/03_runs/sweeps/dev_A <V38>/04_results/tables --prefix=R3-DdevA --forecasts=<V38>/03_runs/dev_B/forecasts
+2026-12-10T06:07:26Z,8.10,7.62,2,0.01,0.02,
+2026-12-10T06:07:26Z,,,,,,command exited with code 1
+2026-12-10T06:08:02Z,8.19,7.60,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_diagnostics.py <V38>/03_runs/sweeps/dev_A <V38>/04_results/tables --prefix=R3-DdevA --forecasts=<V38>/03_runs/dev_B/forecasts
+2026-12-10T06:08:18Z,8.04,7.44,4,0.18,0.20,
+2026-12-10T06:08:33Z,8.20,7.63,2,0.01,0.02,
+2026-12-10T06:08:33Z,,,,,,command exited with code 0

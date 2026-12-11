@@ -1,0 +1,25 @@
+# 2026-12-10T08:51:47Z code check of recalibration_operating_points.py and the table-d check of verify_recalibration.py (repository at f8bcc96, clean: 0 changes), on the Configuration B run dev_B_recalibration, before the Configuration A run exists. POST HOC for Configuration B: rule (5a) was written for Configuration A (reading_rules_cycle3.md) and is not part of the Configuration B reading; these numbers test the code and are not a reading. At 14.5 s every trace selected eps 0.02 for both variants, so the result must equal R3-T18c's 14.5 s row (+10.6944% [4.64732, 16.7414], -0.282738 points [-0.4512, -0.114277]).
+## the study script
+ deadline_s trace  selected_eps in_grid  traces  left_out  prism_cost  norecal_cost  cost_pct  cost_lo  cost_hi  prism_viol  norecal_viol  viol_points  viol_lo  viol_hi                  reading
+       14.5   101          0.02    True     NaN       NaN    1356.874      1257.118     7.935      NaN      NaN       0.558         0.893       -0.335      NaN      NaN                      NaN
+       14.5   102          0.02    True     NaN       NaN    1410.239      1267.790    11.236      NaN      NaN       0.260         0.558       -0.298      NaN      NaN                      NaN
+       14.5   103          0.02    True     NaN       NaN    1376.286      1268.462     8.500      NaN      NaN       0.335         0.781       -0.446      NaN      NaN                      NaN
+       14.5   104          0.02    True     NaN       NaN    1465.918      1232.717    18.918      NaN      NaN       0.595         0.856       -0.260      NaN      NaN                      NaN
+       14.5   105          0.02    True     NaN       NaN    1354.969      1267.718     6.883      NaN      NaN       0.409         0.484       -0.074      NaN      NaN                      NaN
+       14.5   all           NaN     NaN     5.0       0.0    1392.857      1258.761    10.694    4.647   16.741       0.432         0.714       -0.283   -0.451   -0.114 confirmed in closed loop
+       12.0   101          0.08    True     NaN       NaN    1356.904      1257.118     7.938      NaN      NaN       2.158         3.051       -0.893      NaN      NaN                      NaN
+       12.0   102          0.08    True     NaN       NaN    1410.210      1267.790    11.234      NaN      NaN       1.860         3.051       -1.190      NaN      NaN                      NaN
+       12.0   103          0.08    True     NaN       NaN    1376.286      1268.462     8.500      NaN      NaN       1.972         2.939       -0.967      NaN      NaN                      NaN
+       12.0   104          0.08    True     NaN       NaN    1465.841      1232.717    18.911      NaN      NaN       2.158         3.906       -1.749      NaN      NaN                      NaN
+       12.0   105          0.10   False     NaN       NaN         NaN           NaN       NaN      NaN      NaN         NaN           NaN          NaN      NaN      NaN                      NaN
+       12.0   all           NaN     NaN     4.0       1.0    1402.310      1256.522    11.646    3.605   19.687       2.037         3.237       -1.200   -1.816   -0.584 confirmed in closed loop
+exit 0
+## self-test of the verifier on a copy with three planted errors (a 1e-4 relative change of trace 103's points at 14.5 s; the reading at 12 s; trace 102's selected budget at 12 s): expected 3 differences, exit 1
+DIFFERENCE ('d', '12', 102) selected_eps 0.05 0.08
+DIFFERENCE ('d', '12', 'all') reading not resolved on the development traces confirmed in closed loop
+DIFFERENCE ('d', '14.5', 103) viol_points -0.446474 -0.44642857142857145
+368 numbers and settings compared with CODECHECK_Ba_recalibration_frontiers.csv, CODECHECK_Bb_recalibration_matched.csv and CODECHECK_Bc_recalibration_selected.csv and CODECHECK_Bd_recalibration_operating_points.csv; largest relative difference 3.00e-02; 3 above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)
+self-test exit 1
+## the verifier on the code-check tables as written
+368 numbers and settings compared with CODECHECK_Ba_recalibration_frontiers.csv, CODECHECK_Bb_recalibration_matched.csv and CODECHECK_Bc_recalibration_selected.csv and CODECHECK_Bd_recalibration_operating_points.csv; largest relative difference 4.59e-06; 0 above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)
+exit 0

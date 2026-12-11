@@ -1,0 +1,63 @@
+# 2026-12-10T05:32:13Z verify_regime_table.py (repository at 127bff9, clean: 0 changes) on R3-T27
+## self-test on a copy with two planted errors (row 1's +27.1% shown as +27.4%; the billing row's evidence class removed): expected 2 differences, exit 1
+DIFFERENCE row 2: 5.5 not found (to 1 decimals) in R3-T16_means.csv, R3-T16_paired.csv, R3-T16q_means.csv, R3-T16q_paired.csv
+DIFFERENCE row 8: numbers shown but no source table found for 'none'
+DIFFERENCE row 9: no evidence class
+195 numbers and settings compared with the cited tables (15 rows; each must equal a table value to the decimals shown); largest relative difference 0.00e+00; 3 above tolerance or missing
+self-test exit 1
+## the tables as written
+DIFFERENCE row 2: 5.5 not found (to 1 decimals) in R3-T16_means.csv, R3-T16_paired.csv, R3-T16q_means.csv, R3-T16q_paired.csv
+DIFFERENCE row 8: numbers shown but no source table found for 'none'
+195 numbers and settings compared with the cited tables (15 rows; each must equal a table value to the decimals shown); largest relative difference 0.00e+00; 2 above tolerance or missing
+exit 1
+
+# 2026-12-10T05:34:38Z verify_regime_table.py rewritten (repository at 3cc8d85, clean: 0 changes): the first version above was a containment check; its self-test missed the changed number (+27.4% occurs elsewhere in the cited tables), so it is replaced by an order-aware re-derivation. Its two findings on the tables as written were real: the start-up row's 5.5% was typed in (now computed from R3-T16q, b04342d), and the row without evidence shows numbers that are not results (no longer compared).
+## self-test on a copy with three planted errors (row 1's +27.1% shown as +27.4%; the billing row's evidence class removed; the Huawei row's reactive result for 14.5 s deleted): expected 3 differences, exit 1
+Traceback (most recent call last):
+  File "<repository>\round3\analysis\verify_regime_table.py", line 152, in <module>
+    sys.exit(main(*sys.argv[1:3]))
+             ^^^^^^^^^^^^^^^^^^^^
+  File "<repository>\round3\analysis\verify_regime_table.py", line 130, in main
+    want = expected(key, T)
+           ^^^^^^^^^^^^^^^^
+  File "<repository>\round3\analysis\verify_regime_table.py", line 111, in expected
+    for t in sorted(Z.tail.unique()):
+                    ^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'unique'
+self-test exit 1
+## the tables as written
+Traceback (most recent call last):
+  File "<repository>\round3\analysis\verify_regime_table.py", line 152, in <module>
+    sys.exit(main(*sys.argv[1:3]))
+             ^^^^^^^^^^^^^^^^^^^^
+  File "<repository>\round3\analysis\verify_regime_table.py", line 130, in main
+    want = expected(key, T)
+           ^^^^^^^^^^^^^^^^
+  File "<repository>\round3\analysis\verify_regime_table.py", line 111, in expected
+    for t in sorted(Z.tail.unique()):
+                    ^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'unique'
+exit 1
+
+# 2026-12-10T05:34:52Z rerun at acf259f (clean: 0 changes) after a fix (the run above stopped on the 'tail' column, read as pandas' tail method)
+## self-test on a copy with three planted errors (row 1's +27.1% shown as +27.4%; the billing row's evidence class removed; the Huawei row's reactive result for 14.5 s deleted): expected 3 differences, exit 1
+DIFFERENCE row 1, result 1: shown +27.4, derived 27.060
+DIFFERENCE row 9: no evidence class
+DIFFERENCE row 12: 11 result numbers shown, 14 derived
+120 numbers and settings compared with values derived again from the cited tables (15 rows; each must match to the decimals shown); largest relative difference 0.00e+00; 3 above tolerance or missing
+self-test exit 1
+## the tables as written
+123 numbers and settings compared with values derived again from the cited tables (15 rows; each must match to the decimals shown); largest relative difference 0.00e+00; 0 above tolerance or missing
+exit 0
+
+# 2026-12-10T07:10:37Z rerun after the audit of cycle 2 (C2-02, C2-11, C2-13; repository at 2e0f2b0, clean: 0 changes): rows 4 and 5 carry the conditions where PRISM was costlier with more violating windows; the report gives the largest difference in units of the last decimal shown
+## self-test on a copy with four planted errors (row 1's +27.1% shown as +27.4%; the billing row's evidence class removed; the Huawei row's reactive result for 14.5 s deleted; the one-ingredient row's +1.51 points shown as +1.15): expected 4 differences, exit 1
+DIFFERENCE row 1, result 1: shown +27.4, derived 27.060
+DIFFERENCE row 5, result 8: shown +1.15, derived 1.5104
+DIFFERENCE row 9: no evidence class
+DIFFERENCE row 13: 11 result numbers shown, 14 derived
+132 numbers and settings compared with values derived again from the cited tables (16 rows; each must equal its derived value rounded to the decimals shown); largest difference 36.042 of the last decimal shown (rounding allows 0.500); 4 above tolerance or missing
+self-test exit 1
+## the tables as written
+135 numbers and settings compared with values derived again from the cited tables (16 rows; each must equal its derived value rounded to the decimals shown); largest difference 0.500 of the last decimal shown (rounding allows 0.500); 0 above tolerance or missing
+exit 0

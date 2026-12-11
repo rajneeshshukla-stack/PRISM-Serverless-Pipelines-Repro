@@ -1,0 +1,22 @@
+# 2026-12-10T03:43:35Z verify_bursts.py (repository at 9ffc3b5, clean: 0 changes; written and committed in 56fd2f0 before the burst runs existed) on R3-T19a and R3-T19b
+## self-test on a copy with two planted errors (one method's violating windows +0.05 points; one comparison's traces with fewer violating windows changed by 1): expected 2 differences, exit 1
+DIFFERENCE R3-T19a_bursts_means.csv ('six_hourly', 'none', '12', 'QuantProv-q90, no smoothing') violating_pct 2.10357 2.0535714285714284
+DIFFERENCE R3-T19b_bursts_paired.csv ('six_hourly', 'after_15', '12', 'PRISM vs PredHead') traces_fewer 5 4
+2304 numbers compared with R3-T19a_bursts_means.csv and R3-T19b_bursts_paired.csv (126 and 144 rows recomputed); largest relative difference 2.43e-02; 2 above tolerance or missing
+self-test exit 1
+## the tables as written
+2304 numbers compared with R3-T19a_bursts_means.csv and R3-T19b_bursts_paired.csv (126 and 144 rows recomputed); largest relative difference 4.74e-06; 0 above tolerance or missing
+exit 0
+
+# 2026-12-10T03:44:46Z after the rerun without duplicate rows
+## the tables as written
+2160 numbers compared with R3-T19a_bursts_means.csv and R3-T19b_bursts_paired.csv (126 and 144 rows recomputed); largest relative difference 4.74e-06; 0 above tolerance or missing
+exit 0
+
+# 2026-12-10T03:45:06Z verify_bursts.py at 8c3ce6c (clean: 0 changes), which now counts a repeated row as an error
+## self-test on the first run's table (with the 18 duplicate rows): expected 18 errors, exit 1
+2304 numbers compared with R3-T19a_bursts_means.csv and R3-T19b_bursts_paired.csv (126 and 144 rows recomputed); largest relative difference 4.74e-06; 18 above tolerance or missing
+self-test exit 1
+## the tables as written
+2160 numbers compared with R3-T19a_bursts_means.csv and R3-T19b_bursts_paired.csv (126 and 144 rows recomputed); largest relative difference 4.74e-06; 0 above tolerance or missing
+exit 0

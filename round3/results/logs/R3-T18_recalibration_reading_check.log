@@ -1,0 +1,28 @@
+# 2026-12-10T11:07:34Z recalibration_reading.py (repository at 92ee11d, clean: 0 changes) on the Configuration B code-check tables (R3-T18 a-c as in cycle 2 plus table d of the code check, 04_results/logs/R3-T18_operating_points_codecheck_B.log), before any R3-T18A table exists: a code check. It must reproduce the cycle-2 reading of C2 (CYCLE_LOG.md 02:28-02:34Z on 12-10). Rules (5a) and (5b) belong to the Configuration A reading; for Configuration B their lines are POST HOC and not a reading
+# recalibration_reading.py on CODECHECK_Bb, CODECHECK_Bc and CODECHECK_Bd; margin 0.5 points; band +-2%; sign: PRISM (recalibrated) minus PRISM without recalibration
+
+## deadline 14.5 s
+   rate 0.5%: +3.21% [-4.72, +11.14] (includes 0; both variants reach it on 4 of 5 traces)
+   rate 1%: +10.74% [+4.71, +16.77] (above 0; both variants reach it on 5 of 5 traces)
+   rate 1.5%: +10.81% [+4.79, +16.82] (above 0; both variants reach it on 5 of 5 traces)
+   rate 2%: +10.87% [+4.87, +16.88] (above 0; both variants reach it on 5 of 5 traces)
+   rate 3%: +11.01% [+5.04, +16.99] (above 0; both variants reach it on 5 of 5 traces)
+   rule (2) outside the common region: 0.25% (both reach on 0)
+   rule (1): recalibration worsens the attainable trade-off
+   rule (3), tuned selections: cost +10.69% [+4.65, +16.74], violating windows -0.28 [-0.45, -0.11] points: PRISM costlier, comparable compliance (within 0.5 points: -0.28)
+   rule (5b), the submitted claim against the tuned selections: the closed-loop result differs: recalibration costlier at comparable compliance
+   rule (5a), operating points at PRISM's selected budget (5 traces; left out 0): cost +10.69% [+4.65, +16.74], violating windows -0.28 [-0.45, -0.11] points: confirmed in closed loop
+   rule (5a) traces left out (selected budget outside the frontier grid): none
+
+## deadline 12 s
+   rate 1%: -15.92% [-24.34, -7.50] (below 0; both variants reach it on 4 of 5 traces)
+   rate 1.5%: -9.14% [-17.96, -0.32] (below 0; both variants reach it on 5 of 5 traces)
+   rate 2%: -3.39% [-4.99, -1.80] (below 0; both variants reach it on 5 of 5 traces)
+   rate 3%: +8.32% [+6.71, +9.92] (above 0; both variants reach it on 5 of 5 traces)
+   rule (2) outside the common region: 0.25% (both reach on 0), 0.5% (both reach on 1)
+   rule (1): recalibration not resolved on five development traces
+   rule (3), tuned selections: cost +10.69% [+4.65, +16.74], violating windows -1.06 [-1.63, -0.48] points: trade-off: the family is cheaper and violates 1.06 points more windows (not a cost benefit of either)
+   rule (5b), the submitted claim against the tuned selections: confirmed in closed loop (recalibration costlier, more than 0.5 points fewer violating windows)
+   rule (5a), operating points at PRISM's selected budget (4 traces; left out 1): cost +11.65% [+3.61, +19.69], violating windows -1.20 [-1.82, -0.58] points: confirmed in closed loop
+   rule (5a) traces left out (selected budget outside the frontier grid): 105
+exit 0

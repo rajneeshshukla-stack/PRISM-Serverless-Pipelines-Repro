@@ -1,0 +1,27 @@
+# 2026-12-10T05:22:35Z verify_figures.py (repository at 0d77390, clean: 0 changes) on 04_results/figures against 04_results/tables
+## self-test on a copy with three planted errors (R3-F2 row 0 cost x1.001; R3-F4 row 3 removed; R3-F1 first frontier row's drawn flag flipped): expected at least 3 differences, exit 1
+DIFFERENCE R3-F1 frontier (14.5, 'PRISM', 0.001) drawn: False against True
+DIFFERENCE R3-F2 ("C1'", 'QuantProv-q90', 14.5) cost_pct: relative difference 1.00e-03
+DIFFERENCE R3-F4: row (0.0, 14.5, 'PRISM') of the table missing from the figure
+1614 numbers and settings compared with the tables (R3-F1 to R3-F5); largest relative difference 1.00e-03; 3 above tolerance or missing
+self-test exit 1
+## the tables as written
+1622 numbers and settings compared with the tables (R3-F1 to R3-F5); largest relative difference 0.00e+00; 0 above tolerance or missing
+exit 0
+
+# 2026-12-10T06:01:52Z rerun with the relative metric (repository at a145a91, clean: 0 changes): differences divided by the value itself (floor 1e-6), not by max(1, |value|), an absolute tolerance for R3-F3's probabilities
+## self-test on a copy with four planted errors (R3-F2 row 0 cost x1.001; R3-F4 row 3 removed; R3-F1 first frontier row's drawn flag flipped; R3-F3 row 29 observed 0.000147347 x1.001): expected at least 4 differences, exit 1
+DIFFERENCE R3-F1 frontier (14.5, 'PRISM', 0.001) drawn: False against True
+DIFFERENCE R3-F2 ("C1'", 'QuantProv-q90', 14.5) cost_pct: relative difference 1.00e-03
+DIFFERENCE R3-F3 (14.5, 'realised', 0.0, 0.0005) observed: relative difference 9.98e-04
+DIFFERENCE R3-F4: row (0.0, 14.5, 'PRISM') of the table missing from the figure
+1614 numbers and settings compared with the tables (R3-F1 to R3-F5); largest relative difference 1.00e-03; 4 above tolerance or missing
+self-test exit 1
+## the tables as written
+1622 numbers and settings compared with the tables (R3-F1 to R3-F5); largest relative difference 0.00e+00; 0 above tolerance or missing
+exit 0
+
+# 2026-12-10T14:12:42Z verify_figures.py again after R3-F4 was redrawn with an axis label without the symbol rho (audit of cycle 3, C3-04; 04_results/logs/R3-F4_stage_correlation_figure.log: data file byte-identical); repository at 0a7ef68, clean: 0 changes
+## the tables as written
+1622 numbers and settings compared with the tables (R3-F1 to R3-F5); largest relative difference 0.00e+00; 0 above tolerance or missing
+exit 0

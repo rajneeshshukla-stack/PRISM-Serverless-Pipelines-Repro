@@ -1,0 +1,3 @@
+arm,records,met_14_5_s,attainment_pct,ci95_lo_pct,ci95_hi_pct,fully_warm_records,fully_warm_missed,warm_miss_pct,warm_ci95_lo_pct,warm_ci95_hi_pct
+PRISM,323,313,96.9,94.38,98.51,313,9,2.88,1.32,5.39
+on-demand,323,314,97.21,94.78,98.72,314,8,2.55,1.11,4.96

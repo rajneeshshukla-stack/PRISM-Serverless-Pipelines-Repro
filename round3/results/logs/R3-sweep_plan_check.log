@@ -1,0 +1,104 @@
+# 2026-12-09T22:43:47Z sweep_plan_check.py (08_state/tools) against the frozen commit 460e662
+## B2 (R3-T15): base dev_B (Configuration B, the workload's rho 0.998)
+sweeps/dev_B_rho_000: plan ae8465067605 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan ae8465067605: same; vs dev_B: configuration B (base B), overrides {'exec_common_frac': 0.0}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_rho_020: plan 1574c998e3d4 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 1574c998e3d4: same; vs dev_B: configuration B (base B), overrides {'exec_common_frac': 0.2}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_rho_030: plan 5f9558207849 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 5f9558207849: same; vs dev_B: configuration B (base B), overrides {'exec_common_frac': 0.3}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_rho_060: plan 9db13e0fa1db code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 9db13e0fa1db: same; vs dev_B: configuration B (base B), overrides {'exec_common_frac': 0.6}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_rho_090: plan c71370987275 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan c71370987275: same; vs dev_B: configuration B (base B), overrides {'exec_common_frac': 0.9}, families 4 of base 6, other keys differing none, shared families with a different definition none
+5 runs checked; 0 problems
+exit 0
+## B4 (R3-T17): base sweeps/dev_A (Configuration A)
+sweeps/dev_A: plan e08268ce4e63 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan e08268ce4e63: same; vs sweeps/dev_A: configuration A (base A), overrides None, families 6 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_A_plus_correlation: plan ffbda0b5be66 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan ffbda0b5be66: same; vs sweeps/dev_A: configuration A (base A), overrides {'exec_common_frac': 0.998}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_A_plus_scaling: plan d5831707cd19 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan d5831707cd19: same; vs sweeps/dev_A: configuration A (base A), overrides {'exec_scaling': 'measured'}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_A_plus_startup: plan 33068818037c code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 33068818037c: same; vs sweeps/dev_A: configuration A (base A), overrides {'init_scaling': 'constant', 'init_max_s': 10.0}, families 4 of base 6, other keys differing none, shared families with a different definition none
+dev_B: plan 59a61d7cbd6d code 00d44bca commit a33e8a8 (1 distinct start line(s)); committed plan 59a61d7cbd6d: same; vs sweeps/dev_A: configuration B (base A), overrides None, families 6 of base 6, other keys differing none, shared families with a different definition none
+5 runs checked; 0 problems
+exit 0
+
+## B3 (R3-T16): base dev_B (Configuration B, mean start-up 6 s at 1024 MB, the default) — 2026-12-10T00:45:23Z
+sweeps/dev_B_startup_05: plan 46383a84d143 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 46383a84d143: same; vs dev_B: configuration B (base B), overrides {'init_mean_1024': 0.5}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_startup_10: plan bfeafef24df6 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan bfeafef24df6: same; vs dev_B: configuration B (base B), overrides {'init_mean_1024': 1.0}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_startup_20: plan d361382a3f80 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan d361382a3f80: same; vs dev_B: configuration B (base B), overrides {'init_mean_1024': 2.0}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_startup_30: plan eec173bf1813 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan eec173bf1813: same; vs dev_B: configuration B (base B), overrides {'init_mean_1024': 3.0}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_startup_45: plan 1f324ac410eb code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 1f324ac410eb: same; vs dev_B: configuration B (base B), overrides {'init_mean_1024': 4.5}, families 4 of base 6, other keys differing none, shared families with a different definition none
+sweeps/dev_B_startup_80: plan 284a1cfa015e code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 284a1cfa015e: same; vs dev_B: configuration B (base B), overrides {'init_mean_1024': 8.0}, families 4 of base 6, other keys differing none, shared families with a different definition none
+6 runs checked; 0 problems
+exit 0
+
+## B5 (R3-T17b): base dev_B (Configuration B) — 2026-12-10T01:14:50Z
+sweeps/dev_B_tight_deadlines: plan 548e0772b84b code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 548e0772b84b: same; vs dev_B: configuration B (base B), overrides None, families 3 of base 6, other keys differing ['deadlines'], shared families with a different definition none
+1 runs checked; 1 problems
+exit 1
+
+## B5 (R3-T17b): base dev_B, rerun declaring the varied key (deadlines) — 2026-12-10T01:15:36Z. The first check above flagged 'deadlines', the factor this plan varies by design; sweep_plan_check.py now takes --varied (it reproduces the B3 check identically without it)
+sweeps/dev_B_tight_deadlines: plan 548e0772b84b code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 548e0772b84b: same; vs dev_B: configuration B (base B), overrides None, families 3 of base 6, varied by design {'deadlines': [10.0, 9.0, 8.0]}, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C7 (R3-T17c): base dev_B, the split declared as the varied key — 2026-12-10T01:35:50Z
+sweeps/dev_B_cold_offset: plan a2b3c96be5b0 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan a2b3c96be5b0: same; vs dev_B: configuration B (base B), overrides None, families 4 of base 6, varied by design {'split': {'forecast_train_days': 14, 'conformal_warmup_days': 0, 'clock_decimals': 12}}, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C2 (R3-T18): base dev_B, the frontier and references declared as varied (the plan adds the two variants' frontiers and drops the on-demand references) — 2026-12-10T02:30:09Z
+sweeps/dev_B_recalibration: plan 1e077511bdb8 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 1e077511bdb8: same; vs dev_B: configuration B (base B), overrides None, families 2 of base 6, varied by design {'frontier': [{'family': 'PRISM', 'params': [0.001, 0.002, 0.003, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08]}, {'family': 'PRISM', 'params': [0.001, 0.002, 0.003, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08], 'prism': {'use_conformal': False}, 'tag': 'norecal'}], 'references': []}, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C5 (R3-T19): base dev_B, the scenarios and the burst source declared as varied — 2026-12-10T03:43:07Z
+sweeps/dev_B_bursts_six_hourly: plan d5ec0f8dc2eb code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan d5ec0f8dc2eb: same; vs dev_B: configuration B (base B), overrides None, families 7 of base 6, varied by design {'scenarios': ['none', 'after_15', 'after_30', 'after_60', 'after_120', 'after_240', 'irregular'], 'source': {'kind': 'bursts', 'base': 'six_hourly'}}, other keys differing none, shared families with a different definition none
+sweeps/dev_B_bursts_early_week: plan 0746ed09605c code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 0746ed09605c: same; vs dev_B: configuration B (base B), overrides None, families 7 of base 6, varied by design {'scenarios': ['none', 'other_day'], 'source': {'kind': 'bursts', 'base': 'early_week'}}, other keys differing none, shared families with a different definition none
+2 runs checked; 0 problems
+exit 0
+
+## C6 (R3-T21): base dev_B, the scenarios, seeds and source declared as varied — 2026-12-10T04:04:29Z
+sweeps/huawei_B: plan 8a32a433b6a0 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 8a32a433b6a0: same; vs dev_B: configuration B (base B), overrides None, families 8 of base 6, varied by design {'scenarios': ['real'], 'seeds': [201, 202, 203, 204, 205], 'source': {'kind': 'huawei2023'}}, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C8 (R3-T29, cold-hit floor for the regime table): base dev_B — 2026-12-10T04:23:07Z
+sweeps/dev_B_cold_hit_floor: plan 23566ce48ba3 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 23566ce48ba3: same; vs dev_B: configuration B (base B), overrides None, families 3 of base 6, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## B3A (R3-T16A): base sweeps/dev_A (Configuration A, mean start-up 6 s at 1024 MB, the default), the deadlines declared as varied (the start-up plans hold 14.5 s only) — 2026-12-10T10:27:22Z
+sweeps/dev_A_startup_05: plan 0306d630b4f3 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 0306d630b4f3: same; vs sweeps/dev_A: configuration A (base A), overrides {'init_mean_1024': 0.5}, families 4 of base 6, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+sweeps/dev_A_startup_10: plan ea133f1f288a code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan ea133f1f288a: same; vs sweeps/dev_A: configuration A (base A), overrides {'init_mean_1024': 1.0}, families 4 of base 6, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+sweeps/dev_A_startup_20: plan 9307f2ceb777 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 9307f2ceb777: same; vs sweeps/dev_A: configuration A (base A), overrides {'init_mean_1024': 2.0}, families 4 of base 6, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+sweeps/dev_A_startup_30: plan 8f9a71f0fc87 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 8f9a71f0fc87: same; vs sweeps/dev_A: configuration A (base A), overrides {'init_mean_1024': 3.0}, families 4 of base 6, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+sweeps/dev_A_startup_45: plan 320411624a7b code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 320411624a7b: same; vs sweeps/dev_A: configuration A (base A), overrides {'init_mean_1024': 4.5}, families 4 of base 6, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+sweeps/dev_A_startup_80: plan 826825a274f3 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 826825a274f3: same; vs sweeps/dev_A: configuration A (base A), overrides {'init_mean_1024': 8.0}, families 4 of base 6, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+6 runs checked; 0 problems
+exit 0
+
+## C6A (R3-T21A): base sweeps/huawei_B (the same five Huawei arrival series under Configuration B); the plans should differ only in the configuration — 2026-12-10T11:00:31Z
+sweeps/huawei_A: plan b41445c1946f code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan b41445c1946f: same; vs sweeps/huawei_B: configuration A (base B), overrides None, families 8 of base 8, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C2A (R3-T18A): base sweeps/dev_A (Configuration A), the frontier, references and deadlines declared as varied (the plan adds the two variants' frontiers, drops the on-demand references and holds 14.5 s only) — 2026-12-10T11:29:48Z
+sweeps/dev_A_recalibration: plan a9d5b8a9f80c code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan a9d5b8a9f80c: same; vs sweeps/dev_A: configuration A (base A), overrides None, families 2 of base 6, varied by design {'deadlines': [14.5], 'frontier': [{'family': 'PRISM', 'params': [0.001, 0.002, 0.003, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08]}, {'family': 'PRISM', 'params': [0.001, 0.002, 0.003, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08], 'prism': {'use_conformal': False}, 'tag': 'norecal'}], 'references': []}, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C2A (R3-T18A): base sweeps/dev_B_recalibration (the same study under Configuration B), the deadlines declared as varied; the plans should differ only in the configuration and the deadlines — 2026-12-10T11:29:48Z
+sweeps/dev_A_recalibration: plan a9d5b8a9f80c code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan a9d5b8a9f80c: same; vs sweeps/dev_B_recalibration: configuration A (base B), overrides None, families 2 of base 2, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C5A (R3-T19A): base sweeps/dev_B_bursts_six_hourly (the same burst plan under Configuration B), the deadlines declared as varied; the plans should differ only in the configuration and the deadlines (the Configuration A burst plans hold 14.5 s only) — 2026-12-10T12:41:58Z
+sweeps/dev_A_bursts_six_hourly: plan 02f45cbc8ed9 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 02f45cbc8ed9: same; vs sweeps/dev_B_bursts_six_hourly: configuration A (base B), overrides None, families 7 of base 7, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C5A (R3-T19A): base sweeps/dev_B_bursts_early_week (the same burst plan under Configuration B), the deadlines declared as varied; the plans should differ only in the configuration and the deadlines (the Configuration A burst plans hold 14.5 s only) — 2026-12-10T12:41:58Z
+sweeps/dev_A_bursts_early_week: plan 1eaadccfad73 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 1eaadccfad73: same; vs sweeps/dev_B_bursts_early_week: configuration A (base B), overrides None, families 7 of base 7, varied by design {'deadlines': [14.5]}, other keys differing none, shared families with a different definition none
+1 runs checked; 0 problems
+exit 0
+
+## C5A (R3-T19A): base sweeps/dev_A (Configuration A), the scenarios, the burst source and the deadlines declared as varied; every family the plans share must be defined identically — 2026-12-10T12:41:58Z
+sweeps/dev_A_bursts_six_hourly: plan 02f45cbc8ed9 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 02f45cbc8ed9: same; vs sweeps/dev_A: configuration A (base A), overrides None, families 7 of base 6, varied by design {'deadlines': [14.5], 'scenarios': ['none', 'after_15', 'after_30', 'after_60', 'after_120', 'after_240', 'irregular'], 'source': {'kind': 'bursts', 'base': 'six_hourly'}}, other keys differing none, shared families with a different definition none
+sweeps/dev_A_bursts_early_week: plan 1eaadccfad73 code 8cd3c339 commit 460e662 (1 distinct start line(s)); committed plan 1eaadccfad73: same; vs sweeps/dev_A: configuration A (base A), overrides None, families 7 of base 6, varied by design {'deadlines': [14.5], 'scenarios': ['none', 'other_day'], 'source': {'kind': 'bursts', 'base': 'early_week'}}, other keys differing none, shared families with a different definition none
+2 runs checked; 0 problems
+exit 0

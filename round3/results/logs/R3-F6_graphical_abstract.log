@@ -1,0 +1,5 @@
+# 2026-12-11T03:06:17Z graphical_abstract.py (repository at 8173f0e, clean: 0 changes); Python 3.12.9, matplotlib 3.10.8, Pillow 13.0.0; Windows 11. Second version, after the audit of cycle 4 (C4-04, C4-07, C4-11); the first (a64e008, 2026-12-11T01:53:38Z) is kept in 07_audit/cycle4_work/R3-F6_as_audited_a64e008
+#   python <repository>/round3/analysis/graphical_abstract.py 04_results/tables 04_results/figures --label=R3-F6
+R3-F6_graphical_abstract_proposed.png: 660 x 295 px, dpi (300, 300), 27613 bytes, mode P
+title lines 2, scope width 595 px, strip lines 4; 59 drawn values -> R3-F6_graphical_abstract_proposed.csv
+exit 0

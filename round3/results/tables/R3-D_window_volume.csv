@@ -1,0 +1,5 @@
+scenario,windows,empty,below_100_records,fewest,median,most
+bursty,26880,0,0,2273,8785.5,43513
+growth,26880,0,0,3134,11204,58151
+new_spike,26880,0,0,2689,10765,51862
+stationary,26880,0,0,2243,8578.5,43083

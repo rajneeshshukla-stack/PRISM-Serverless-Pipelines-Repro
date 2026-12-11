@@ -1,0 +1,48 @@
+Joint Cost–SLA Provisioning of Concurrency and Memory for Serverless Data Pipelines:
+A Chance-Constrained Formulation and a Simulation Study under Workload Shift
+Prespecified held-out evaluation · Configuration B · 40 new traces · event-level simulator · 95% intervals
+Configuration A (assumed constants, independent stage times), PRISM vs QuantProv-q90 at 14.5 s. Round 2
+(C1, 25 traces): cost +0.30% [−1.42, +2.01], violating windows −0.11 points; not rerun as it stands, since its
+1024 MB comparator violates every window under Configuration B. Prespecified contrast on 25 new traces,
+memory tuned: cost +6.29% [+4.00, +8.58], violating windows −0.71 points.
+PRISM against each comparator
+Cost (%)
+Violating windows (points)
+vs QuantProv-q90 (quantile rule)
+14.5 s
+12 s
+vs reactive provisioning
+14.5 s
+12 s
++27.1%
++11.7%
+−25.6%
+−34.6%
+−30
+0
+30
+−0.90
+−1.47
+−1.48
+−0.12
+−2
+−1
+0
+below 0: PRISM cheaper, or fewer violating windows
+Cost against compliance, 14.5 s
+weekly cost (USD) against violating windows (%)
+2% target
+selected on validation
+PRISM
+QuantProv-q90
+Reactive
+0
+1
+2
+3
+4
+1,000
+1,500
+2,000
+2,500
+PRISM ε 0.05 and 0.08: 98–100% of windows violated (off axis)

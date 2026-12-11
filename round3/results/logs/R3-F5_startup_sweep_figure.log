@@ -1,0 +1,4 @@
+# 2026-12-10T00:58:14Z sweep_figures.py (repository at 92a8f8e, clean: 0 changes) on 04_results/tables/R3-T16_means.csv, factor startup_s, reference 'On demand, 2048 MB', violating-window axis capped at 8% (values above it written at the top edge); development evidence
+# Replaces the version of 00:53:56Z, whose note said that on-demand execution at 1024 MB violates '97-100%' of windows (a misreading of the paired differences; R3-T16_means.csv gives 100% at every level and deadline). The plotted data are unchanged.
+written 04_results/figures/R3-F5_startup_sweep
+exit 0

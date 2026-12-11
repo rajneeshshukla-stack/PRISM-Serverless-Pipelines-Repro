@@ -1,0 +1,17 @@
+deadline,scenario,cause,epochs,share_pct
+12,bursty,concurrency: no level of the capacity grid meets the budget,193,1.91468
+12,bursty,none,9887,98.0853
+12,growth,concurrency: no level of the capacity grid meets the budget,122,1.21032
+12,growth,none,9958,98.7897
+12,new_spike,concurrency: no level of the capacity grid meets the budget,81,0.803571
+12,new_spike,none,9999,99.1964
+12,stationary,concurrency: no level of the capacity grid meets the budget,194,1.9246
+12,stationary,none,9886,98.0754
+14.5,bursty,concurrency: no level of the capacity grid meets the budget,84,0.833333
+14.5,bursty,none,9996,99.1667
+14.5,growth,concurrency: no level of the capacity grid meets the budget,74,0.734127
+14.5,growth,none,10006,99.2659
+14.5,new_spike,concurrency: no level of the capacity grid meets the budget,70,0.694444
+14.5,new_spike,none,10010,99.3056
+14.5,stationary,concurrency: no level of the capacity grid meets the budget,127,1.25992
+14.5,stationary,none,9953,98.7401

@@ -1,0 +1,43 @@
+# 2026-12-10T11:30:43Z verify_recalibration.py (repository at cf02819, clean: 0 changes; written in fefa88f, table-d check added in f8bcc96, both before the run's tables existed) on R3-T18A_a/b/c/d
+## self-test on a copy with five planted errors (a frontier cost +1 USD; both_reach of one matched rate changed by 1; PRISM's weeks met changed by 1; a 0.1% relative error on the smallest trace-level violating-window difference in [0.1, 1) points of table d; the reading of table d's pooled row replaced): expected 5 differences, exit 1
+planted R3-T18A_a_recalibration_frontiers.csv {'variant': 'PRISM', 'deadline': '14.5', 'eps': '0.005'} cost +1 USD
+planted R3-T18A_b_recalibration_matched.csv {'deadline_s': '14.5', 'target_viol_pct': '0.25', 'traces': '5'} both_reach changed by 1
+planted R3-T18A_c_recalibration_selected.csv {'comparison': 'R', 'comparator': 'PRISM, no recalibration', 'deadline_s': '14.5'} prism_weeks_met changed by 1
+Traceback (most recent call last):
+  File "<home>\AppData\Local\Temp\claude\a88f0bc1e5a0ca6c\84c35f49-938c-4eb4-b587-cc9033273995\scratchpad\plant_t18a.py", line 34, in <module>
+    edit(f"{lab}d_recalibration_operating_points.csv",
+  File "<home>\AppData\Local\Temp\claude\a88f0bc1e5a0ca6c\84c35f49-938c-4eb4-b587-cc9033273995\scratchpad\plant_t18a.py", line 19, in edit
+    hit = pick(rows)
+          ^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\a88f0bc1e5a0ca6c\84c35f49-938c-4eb4-b587-cc9033273995\scratchpad\plant_t18a.py", line 35, in <lambda>
+    lambda R: min((r for r in R if r["trace"] != "all" and r["viol_points"] not in ("", "nan") and 0.1 <= abs(float(r["viol_points"])) < 1),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+DIFFERENCE ('a', 'PRISM', '14.5', 0.005) cost 1793.25 1792.249950155351
+DIFFERENCE ('b', '14.5', 0.25) both_reach 1 0
+DIFFERENCE ('c', '14.5') prism_weeks_met 8 9
+187 numbers and settings compared with R3-T18A_a_recalibration_frontiers.csv, R3-T18A_b_recalibration_matched.csv and R3-T18A_c_recalibration_selected.csv and R3-T18A_d_recalibration_operating_points.csv; largest relative difference 5.58e-04; 3 above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)
+self-test exit 1
+## the tables as written
+187 numbers and settings compared with R3-T18A_a_recalibration_frontiers.csv, R3-T18A_b_recalibration_matched.csv and R3-T18A_c_recalibration_selected.csv and R3-T18A_d_recalibration_operating_points.csv; largest relative difference 4.47e-06; 0 above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)
+exit 0
+
+# 2026-12-10T11:31:57Z second self-test (repository at cf02819, clean). The first one above planted only three of its five errors: its planting script looked for the small value in table d, which has none in [0.1, 1) points, and stopped, so table d was not exercised. This one plants six errors, at least one per table, the small value taken from the frontier table
+## self-test on a copy with six planted errors (a frontier cost +1 USD; a 0.1% relative error on the smallest frontier rate in [0.1, 1)%; both_reach of one matched rate changed by 1; PRISM's weeks met changed by 1; a 1e-4 relative change of the smallest trace-level difference of table d; the reading of table d's pooled row replaced): expected 6 differences, exit 1
+planted R3-T18A_a_recalibration_frontiers.csv {'variant': 'PRISM', 'deadline': '14.5', 'eps': '0.005'} cost +1 USD
+planted R3-T18A_a_recalibration_frontiers.csv {'variant': 'PRISM', 'deadline': '14.5', 'eps': '0.001'} viol x 1.001 (0.1% relative error on the smallest frontier rate in [0.1, 1)%)
+planted R3-T18A_b_recalibration_matched.csv {'deadline_s': '14.5', 'target_viol_pct': '0.25', 'traces': '5'} both_reach changed by 1
+planted R3-T18A_c_recalibration_selected.csv {'comparison': 'R', 'comparator': 'PRISM, no recalibration', 'deadline_s': '14.5'} prism_weeks_met changed by 1
+planted R3-T18A_d_recalibration_operating_points.csv {'deadline_s': '14.5', 'trace': '105', 'selected_eps': '0.05'} viol_points x 1.0001 (1e-4 relative change of the smallest trace-level difference)
+planted R3-T18A_d_recalibration_operating_points.csv {'deadline_s': '14.5', 'trace': 'all', 'selected_eps': ''} reading reading replaced
+DIFFERENCE ('a', 'PRISM', '14.5', 0.001) viol 0.104271 0.10416666666666667
+DIFFERENCE ('a', 'PRISM', '14.5', 0.005) cost 1793.25 1792.249950155351
+DIFFERENCE ('b', '14.5', 0.25) both_reach 1 0
+DIFFERENCE ('c', '14.5') prism_weeks_met 8 9
+DIFFERENCE ('d', '14.5', 105) viol_points -6.54827 -6.5476190476190474
+DIFFERENCE ('d', '14.5', 'all') reading not resolved on the development traces confirmed in closed loop
+187 numbers and settings compared with R3-T18A_a_recalibration_frontiers.csv, R3-T18A_b_recalibration_matched.csv and R3-T18A_c_recalibration_selected.csv and R3-T18A_d_recalibration_operating_points.csv; largest relative difference 5.58e-04; 6 above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)
+self-test exit 1
+## the tables as written
+187 numbers and settings compared with R3-T18A_a_recalibration_frontiers.csv, R3-T18A_b_recalibration_matched.csv and R3-T18A_c_recalibration_selected.csv and R3-T18A_d_recalibration_operating_points.csv; largest relative difference 4.47e-06; 0 above tolerance or missing (not recomputed: bootstrap intervals, p values, labels other than the reading)
+exit 0

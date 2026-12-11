@@ -1,0 +1,59 @@
+# 2026-12-10T01:35:12Z R3-T17c (C7; R2-Maj-08): levels warm = 03_runs/dev_B (forecast trained on 11 days, offset warmed on the next 3: the held-out protocol; run at a33e8a8, simulation code identical) and cold = sweeps/dev_B_cold_offset (trained on 14 days, offset starting cold: the Round-2 protocol; code 460e662); repository at 14fe270 (clean: 0 changes); development traces 101-105, Configuration B; development evidence; reading rule CYCLE_LOG.md 01:13Z
+## sanity check first (rule 1): reactive provisioning uses no forecast, so its selections and test results must be identical at both levels
+Reactive: 10 selections (with every validation grid row) and 40 test runs compared between dev_B and dev_B_cold_offset at 01:35:12Z; 0 differences (inline check, recorded before any table was built)
+## summarise_sweep.py
+offset  deadline_s             method      kind    cost  violating_pct  weeks_met  weeks  memory_2048_or_more_pct                                     selected
+  warm        12.0 On demand, 1024 MB reference 1004.09         100.00          0     20                      0.0                                             
+  warm        14.5 On demand, 1024 MB reference 1004.09         100.00          0     20                      0.0                                             
+  warm        12.0 On demand, 2048 MB reference 1154.01          15.28          0     20                    100.0                                             
+  warm        14.5 On demand, 2048 MB reference 1154.01           3.65          0     20                    100.0                                             
+  warm        12.0       MemAdapt-q90  selected 1180.71           4.39          2     20                    100.0 0.5@2048 0.5@2048 0.6@2048 0.4@2048 0.4@2048
+  warm        14.5       MemAdapt-q90  selected 1088.23           1.41         17     20                    100.0 0.3@2048 0.2@2048 0.3@2048 0.2@2048 0.3@2048
+  warm        12.0              PRISM  selected 1392.84           2.00         12     20                    100.0                      0.08 0.08 0.08 0.08 0.1
+  warm        14.5              PRISM  selected 1392.86           0.43         20     20                    100.0                     0.02 0.02 0.02 0.02 0.02
+  warm        12.0       PRISM+screen  selected 1392.84           2.00         12     20                    100.0                      0.08 0.08 0.08 0.08 0.1
+  warm        14.5       PRISM+screen  selected 1392.86           0.43         20     20                    100.0                     0.02 0.02 0.02 0.02 0.02
+  warm        12.0         PredHead+S  selected 1113.64           5.11          1     20                    100.0 0.6@2048 0.9@2048 0.7@2048 0.7@2048 0.6@2048
+  warm        14.5         PredHead+S  selected 1083.98           1.37         16     20                    100.0 0.5@2048 0.5@2048 0.4@2048 0.5@2048 0.5@2048
+  warm        12.0      QuantProv-q90  selected 1180.71           4.39          2     20                    100.0 0.5@2048 0.5@2048 0.6@2048 0.4@2048 0.4@2048
+  warm        14.5      QuantProv-q90  selected 1088.23           1.41         17     20                    100.0 0.3@2048 0.2@2048 0.3@2048 0.2@2048 0.3@2048
+  warm        12.0           Reactive  selected 2147.09           1.50         18     20                    100.0 0.8@2048 0.8@2048 0.8@2048 0.8@2048 0.8@2048
+  warm        14.5           Reactive  selected 1878.79           1.93          9     20                    100.0 1.2@2048 1.1@2048 1.4@2048 1.4@2048 1.4@2048
+  cold        12.0 On demand, 1024 MB reference 1004.09         100.00          0     20                      0.0                                             
+  cold        14.5 On demand, 1024 MB reference 1004.09         100.00          0     20                      0.0                                             
+  cold        12.0 On demand, 2048 MB reference 1154.01          15.28          0     20                    100.0                                             
+  cold        14.5 On demand, 2048 MB reference 1154.01           3.65          0     20                    100.0                                             
+  cold        12.0       MemAdapt-q90  selected 1205.05           3.93          2     20                    100.0 0.6@2048 0.6@2048 0.6@2048 0.5@2048 0.5@2048
+  cold        14.5       MemAdapt-q90  selected 1090.08           1.40         16     20                    100.0 0.3@2048 0.3@2048 0.3@2048 0.3@2048 0.3@2048
+  cold        12.0              PRISM  selected 1356.27           2.20          9     20                    100.0                     0.08 0.08 0.08 0.08 0.08
+  cold        14.5              PRISM  selected 1356.23           0.49         20     20                    100.0                     0.02 0.02 0.02 0.02 0.02
+  cold        12.0      QuantProv-q90  selected 1205.05           3.93          2     20                    100.0 0.6@2048 0.6@2048 0.6@2048 0.5@2048 0.5@2048
+  cold        14.5      QuantProv-q90  selected 1090.08           1.40         16     20                    100.0 0.3@2048 0.3@2048 0.3@2048 0.3@2048 0.3@2048
+  cold        12.0           Reactive  selected 2147.09           1.50         18     20                    100.0 0.8@2048 0.8@2048 0.8@2048 0.8@2048 0.8@2048
+  cold        14.5           Reactive  selected 1878.79           1.93          9     20                    100.0 1.2@2048 1.1@2048 1.4@2048 1.4@2048 1.4@2048
+offset  deadline_s         comparator  cost_pct  cost_lo  cost_hi  viol_points  viol_lo  viol_hi  base_weeks_met  comparator_weeks_met
+  warm        12.0       MemAdapt-q90     18.20     9.10    27.31        -2.39    -3.52    -1.26              12                     2
+  warm        12.0       PRISM+screen      0.00     0.00     0.00         0.00     0.00     0.00              12                    12
+  warm        12.0         PredHead+S     25.15    18.36    31.95        -3.11    -3.74    -2.48              12                     1
+  warm        12.0      QuantProv-q90     18.20     9.10    27.31        -2.39    -3.52    -1.26              12                     2
+  warm        12.0           Reactive    -35.11   -38.38   -31.84         0.51     0.25     0.76              12                    18
+  warm        12.0 On demand, 1024 MB     38.76    31.48    46.04       -98.00   -98.18   -97.81              12                     0
+  warm        12.0 On demand, 2048 MB     20.73    14.39    27.07       -13.27   -14.40   -12.15              12                     0
+  warm        14.5       MemAdapt-q90     28.04    21.09    34.99        -0.98    -1.19    -0.77              20                    17
+  warm        14.5       PRISM+screen      0.00     0.00     0.00         0.00     0.00     0.00              20                    20
+  warm        14.5         PredHead+S     28.53    21.81    35.25        -0.94    -1.18    -0.69              20                    16
+  warm        14.5      QuantProv-q90     28.04    21.09    34.99        -0.98    -1.19    -0.77              20                    17
+  warm        14.5           Reactive    -25.71   -31.86   -19.56        -1.50    -2.12    -0.89              20                     9
+  warm        14.5 On demand, 1024 MB     38.76    31.48    46.05       -99.57   -99.75   -99.39              20                     0
+  warm        14.5 On demand, 2048 MB     20.73    14.39    27.08        -3.21    -3.75    -2.67              20                     0
+  cold        12.0       MemAdapt-q90     12.64     7.09    18.18        -1.73    -2.36    -1.09               9                     2
+  cold        12.0      QuantProv-q90     12.64     7.09    18.18        -1.73    -2.36    -1.09               9                     2
+  cold        12.0           Reactive    -36.82   -38.82   -34.82         0.71     0.40     1.02               9                    18
+  cold        12.0 On demand, 1024 MB     35.10    30.47    39.73       -97.80   -98.05   -97.55               9                     0
+  cold        12.0 On demand, 2048 MB     17.55    13.52    21.58       -13.07   -14.18   -11.97               9                     0
+  cold        14.5       MemAdapt-q90     24.43    20.69    28.17        -0.91    -1.09    -0.73              20                    16
+  cold        14.5      QuantProv-q90     24.43    20.69    28.17        -0.91    -1.09    -0.73              20                    16
+  cold        14.5           Reactive    -27.67   -32.87   -22.48        -1.44    -2.07    -0.82              20                     9
+  cold        14.5 On demand, 1024 MB     35.10    30.48    39.72       -99.51   -99.67   -99.35              20                     0
+  cold        14.5 On demand, 2048 MB     17.55    13.53    21.57        -3.15    -3.72    -2.59              20                     0
+exit 0

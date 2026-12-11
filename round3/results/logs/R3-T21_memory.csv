@@ -1,0 +1,4 @@
+utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
+2026-12-10T04:04:30Z,6.62,5.70,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/summarise_sweep.py <V38>/04_results/tables R3-T21 workload huawei=<V38>/03_runs/sweeps/huawei_B
+2026-12-10T04:04:45Z,6.52,5.64,10,0.87,1.86,
+2026-12-10T04:04:45Z,,,,,,command exited with code 0

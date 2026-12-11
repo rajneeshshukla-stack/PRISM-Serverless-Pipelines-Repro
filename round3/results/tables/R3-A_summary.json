@@ -1,0 +1,39 @@
+{
+ "run": "confirmatory_B",
+ "completeness": {
+  "expected_traces": 40,
+  "traces_found": 40,
+  "missing_traces": [],
+  "excluded_traces": [],
+  "expected_test_weeks": 160,
+  "test_weeks_found": 160,
+  "one_plan_and_code": true,
+  "stamps": [
+   [
+    "de1d1fb90abb4bebc888f77efa3fafc7240feedbc919a1136824a859a8b8ae4c",
+    "8cd3c3394e2df2805616338ab3ee61a1d0d46baeb55d589b2138b32de8ecc565"
+   ]
+  ]
+ },
+ "excluded": {},
+ "margins": {
+  "cost_pct": 2.0,
+  "viol_points": 0.5
+ },
+ "tables": {
+  "paired_holm": 6,
+  "paired_simultaneous": 6,
+  "paired_primary": 24,
+  "paired_secondary": 16,
+  "billing_sensitivity": 10,
+  "paired_by_scenario_exploratory": 40,
+  "family_means": 20,
+  "per_trace": 800,
+  "selections": 480,
+  "validation_frontiers": 6827,
+  "test_frontier_per_trace": 4240,
+  "test_frontier_means": 106,
+  "matched_fixed_targets": 120,
+  "matched_at_prism_rate": 24
+ }
+}

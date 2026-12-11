@@ -1,0 +1,87 @@
+# 2026-12-10T12:43:58Z bursts_reading.py (repository at 9424dd9, clean: 0 changes; bursts_reading.py as committed in cf02819 before any Configuration A burst run existed) on R3-T19A_a and R3-T19A_b after their independent recomputation (R3-T19A_verify_bursts.log): rules R3-T19A (1)-(3) and (6) of round3/protocol/reading_rules_cycle3.md (a2f1816), at 14.5 s, the plans' one deadline
+# bursts_reading.py on R3-T19A_a_bursts_means.csv and R3-T19A_b_bursts_paired.csv; margin 0.5 points
+
+## deadline 14.5 s
+rule (1), each method per scenario (cost USD; violating windows %; weeks meeting the target):
+   six_hourly/after_15: PRISM 1,305.7, 1.93%, 3; PRISM, no smoothing 1,271.2, 1.96%, 3; PredHead 1,172.8, 2.02%, 4; PredHead+S 1,187.9, 2.14%, 3; QuantProv-q90 1,250.7, 1.99%, 3; QuantProv-q90, no smoothing 1,202.1, 1.93%, 3; Reactive 1,373.3, 1.90%, 3
+   six_hourly/after_30: PRISM 1,305.3, 1.88%, 3; PRISM, no smoothing 1,275.6, 1.96%, 3; PredHead 1,172.7, 1.99%, 4; PredHead+S 1,188.2, 1.90%, 4; QuantProv-q90 1,257.1, 1.79%, 4; QuantProv-q90, no smoothing 1,209.7, 1.90%, 3; Reactive 1,382.0, 1.82%, 3
+   six_hourly/after_60: PRISM 1,338.2, 1.90%, 4; PRISM, no smoothing 1,299.6, 1.96%, 3; PredHead 1,174.2, 1.73%, 4; PredHead+S 1,190.6, 1.64%, 4; QuantProv-q90 1,257.1, 1.79%, 4; QuantProv-q90, no smoothing 1,202.9, 1.82%, 3; Reactive 1,386.5, 1.79%, 1
+   six_hourly/after_120: PRISM 1,337.2, 1.82%, 4; PRISM, no smoothing 1,299.4, 2.05%, 3; PredHead 1,174.0, 1.76%, 4; PredHead+S 1,190.2, 1.67%, 4; QuantProv-q90 1,263.3, 1.76%, 4; QuantProv-q90, no smoothing 1,203.5, 1.82%, 3; Reactive 1,385.9, 1.76%, 3
+   six_hourly/after_240: PRISM 1,326.9, 2.02%, 4; PRISM, no smoothing 1,292.6, 1.93%, 3; PredHead 1,174.3, 1.82%, 4; PredHead+S 1,190.6, 1.64%, 4; QuantProv-q90 1,257.8, 1.93%, 3; QuantProv-q90, no smoothing 1,200.7, 1.76%, 3; Reactive 1,385.5, 1.85%, 2
+   six_hourly/irregular: PRISM 1,596.2, 3.81%, 0; PRISM, no smoothing 1,515.6, 4.08%, 0; PredHead 1,286.5, 5.27%, 0; PredHead+S 1,311.6, 5.06%, 0; QuantProv-q90 1,496.1, 3.99%, 0; QuantProv-q90, no smoothing 1,423.7, 4.40%, 0; Reactive 1,633.8, 3.96%, 0
+   early_week/other_day: PRISM 1,312.3, 1.99%, 3; PRISM, no smoothing 1,280.0, 2.02%, 3; PredHead 1,210.2, 1.40%, 5; PredHead+S 1,214.9, 1.43%, 5; QuantProv-q90 1,217.8, 1.64%, 4; QuantProv-q90, no smoothing 1,206.3, 1.58%, 4; Reactive 1,324.7, 1.61%, 5
+   early_week/none: PRISM 1,291.9, 1.99%, 3; PRISM, no smoothing 1,260.8, 2.08%, 3; PredHead 1,206.3, 1.46%, 5; PredHead+S 1,210.9, 1.52%, 5; QuantProv-q90 1,212.7, 1.64%, 4; QuantProv-q90, no smoothing 1,201.8, 1.61%, 4; Reactive 1,317.9, 1.64%, 5
+   six_hourly/none: PRISM 1,289.9, 1.99%, 3; PRISM, no smoothing 1,262.2, 1.99%, 3; PredHead 1,163.0, 1.88%, 4; PredHead+S 1,178.5, 1.70%, 4; QuantProv-q90 1,234.8, 1.93%, 3; QuantProv-q90, no smoothing 1,184.5, 1.79%, 3; Reactive 1,360.1, 1.79%, 3
+rule (2), PRISM's lead over each unsmoothed rule (points of violating windows, PRISM minus the rule):
+   PRISM vs PredHead: lead +0.09 at 15 min, -0.21 at 240 min (change +0.30): no sign of retained capacity (consistent with adaptation); the lead itself is at most 0.21 points, so it could not shrink by more than 0.5: a test of little power; by offset: 15 min +0.09, 30 min +0.12, 60 min -0.18, 120 min -0.06, 240 min -0.21
+   PRISM vs QuantProv-q90, no smoothing: lead -0.00 at 15 min, -0.27 at 240 min (change +0.27): no sign of retained capacity (consistent with adaptation); the lead itself is at most 0.27 points, so it could not shrink by more than 0.5: a test of little power; by offset: 15 min -0.00, 30 min +0.03, 60 min -0.09, 120 min -0.00, 240 min -0.27
+rule (3), smoothing: each rule against its unsmoothed twin (points [95% CI]; cost %):
+   PRISM vs PRISM, no smoothing: largest mean change -0.27 points (six_hourly/irregular); intervals excluding 0: none
+      six_hourly/after_15: -0.03 [-0.27, +0.21] (includes 0); cost +2.75%
+      six_hourly/after_30: -0.09 [-0.40, +0.22] (includes 0); cost +2.39%
+      six_hourly/after_60: -0.06 [-0.37, +0.25] (includes 0); cost +3.09%
+      six_hourly/after_120: -0.24 [-0.70, +0.23] (includes 0); cost +3.02%
+      six_hourly/after_240: +0.09 [-0.37, +0.55] (includes 0); cost +2.83%
+      six_hourly/irregular: -0.27 [-1.16, +0.62] (includes 0); cost +5.56%
+      early_week/other_day: -0.03 [-0.23, +0.17] (includes 0); cost +2.52%
+      early_week/none: -0.09 [-0.25, +0.08] (includes 0); cost +2.47%
+      six_hourly/none: -0.00 [-0.23, +0.23] (includes 0); cost +2.27%
+   QuantProv-q90 vs QuantProv-q90, no smoothing: largest mean change -0.42 points (six_hourly/irregular); intervals excluding 0: none
+      six_hourly/after_15: +0.06 [-0.59, +0.71] (includes 0); cost +4.05%
+      six_hourly/after_30: -0.12 [-1.19, +0.95] (includes 0); cost +3.92%
+      six_hourly/after_60: -0.03 [-0.95, +0.89] (includes 0); cost +4.50%
+      six_hourly/after_120: -0.06 [-1.04, +0.92] (includes 0); cost +4.94%
+      six_hourly/after_240: +0.18 [-0.79, +1.15] (includes 0); cost +4.76%
+      six_hourly/irregular: -0.42 [-1.30, +0.46] (includes 0); cost +5.05%
+      early_week/other_day: +0.06 [-0.15, +0.27] (includes 0); cost +0.97%
+      early_week/none: +0.03 [-0.05, +0.11] (includes 0); cost +0.93%
+      six_hourly/none: +0.15 [-0.78, +1.08] (includes 0); cost +4.27%
+   PredHead+S vs PredHead: largest mean change -0.21 points (six_hourly/irregular); intervals excluding 0: none
+      six_hourly/after_15: +0.12 [-0.64, +0.87] (includes 0); cost +1.39%
+      six_hourly/after_30: -0.09 [-0.45, +0.27] (includes 0); cost +1.42%
+      six_hourly/after_60: -0.09 [-0.34, +0.16] (includes 0); cost +1.49%
+      six_hourly/after_120: -0.09 [-0.45, +0.27] (includes 0); cost +1.48%
+      six_hourly/after_240: -0.18 [-0.67, +0.32] (includes 0); cost +1.49%
+      six_hourly/irregular: -0.21 [-0.83, +0.41] (includes 0); cost +2.11%
+      early_week/other_day: +0.03 [-0.05, +0.11] (includes 0); cost +0.38%
+      early_week/none: +0.06 [-0.04, +0.16] (includes 0); cost +0.38%
+      six_hourly/none: -0.18 [-0.67, +0.32] (includes 0); cost +1.43%
+PRISM against QuantProv-q90 and smoothed headroom by scenario (the comparisons rule (5) and the texts use):
+   PRISM vs QuantProv-q90, six_hourly/after_15: cost +4.58% [-7.58, +16.73], violating windows -0.06 [-0.54, +0.42]
+   PRISM vs QuantProv-q90, six_hourly/after_30: cost +4.01% [-6.52, +14.55], violating windows +0.09 [-0.56, +0.74]
+   PRISM vs QuantProv-q90, six_hourly/after_60: cost +6.72% [-7.62, +21.07], violating windows +0.12 [-0.28, +0.52]
+   PRISM vs QuantProv-q90, six_hourly/after_120: cost +6.20% [-8.63, +21.04], violating windows +0.06 [-0.46, +0.58]
+   PRISM vs QuantProv-q90, six_hourly/after_240: cost +5.76% [-7.06, +18.57], violating windows +0.09 [-0.39, +0.57]
+   PRISM vs QuantProv-q90, six_hourly/irregular: cost +8.04% [-12.48, +28.56], violating windows -0.18 [-1.92, +1.57]
+   PRISM vs QuantProv-q90, early_week/other_day: cost +7.80% [-0.91, +16.51], violating windows +0.36 [-0.32, +1.03]
+   PRISM vs QuantProv-q90, early_week/none: cost +6.56% [-0.09, +13.20], violating windows +0.36 [-0.22, +0.94]
+   PRISM vs QuantProv-q90, six_hourly/none: cost +4.63% [-8.04, +17.29], violating windows +0.06 [-0.42, +0.54]
+   PRISM vs PredHead+S, six_hourly/after_15: cost +9.99% [-0.69, +20.67], violating windows -0.21 [-0.76, +0.34]
+   PRISM vs PredHead+S, six_hourly/after_30: cost +9.96% [+0.32, +19.61], violating windows -0.03 [-1.22, +1.16]
+   PRISM vs PredHead+S, six_hourly/after_60: cost +12.38% [+1.50, +23.27], violating windows +0.27 [-0.46, +1.00]
+   PRISM vs PredHead+S, six_hourly/after_120: cost +12.34% [+0.93, +23.75], violating windows +0.15 [-0.66, +0.95]
+   PRISM vs PredHead+S, six_hourly/after_240: cost +11.47% [+1.49, +21.45], violating windows +0.39 [-0.25, +1.02]
+   PRISM vs PredHead+S, six_hourly/irregular: cost +21.66% [+12.38, +30.94], violating windows -1.25 [-4.01, +1.51]
+   PRISM vs PredHead+S, early_week/other_day: cost +8.16% [-2.18, +18.50], violating windows +0.57 [-0.17, +1.30]
+   PRISM vs PredHead+S, early_week/none: cost +6.80% [-1.54, +15.14], violating windows +0.48 [-0.13, +1.08]
+   PRISM vs PredHead+S, six_hourly/none: cost +9.48% [-1.17, +20.12], violating windows +0.30 [-0.37, +0.96]
+   PRISM vs Reactive, six_hourly/after_15: cost -4.63% [-10.25, +0.99], violating windows +0.03 [-0.69, +0.75]
+   PRISM vs Reactive, six_hourly/after_30: cost -5.10% [-12.20, +2.00], violating windows +0.06 [-0.47, +0.59]
+   PRISM vs Reactive, six_hourly/after_60: cost -3.15% [-10.06, +3.76], violating windows +0.12 [-0.70, +0.94]
+   PRISM vs Reactive, six_hourly/after_120: cost -3.24% [-8.44, +1.96], violating windows +0.06 [-0.42, +0.54]
+   PRISM vs Reactive, six_hourly/after_240: cost -3.88% [-10.41, +2.64], violating windows +0.18 [-0.40, +0.75]
+   PRISM vs Reactive, six_hourly/irregular: cost -1.15% [-14.10, +11.79], violating windows -0.15 [-0.90, +0.60]
+   PRISM vs Reactive, early_week/other_day: cost -0.05% [-15.55, +15.45], violating windows +0.39 [-0.32, +1.10]
+   PRISM vs Reactive, early_week/none: cost -1.17% [-14.99, +12.66], violating windows +0.36 [-0.07, +0.78]
+   PRISM vs Reactive, six_hourly/none: cost -4.95% [-10.38, +0.47], violating windows +0.21 [-0.50, +0.92]
+exit 0
+## rule (5): PRISM against QuantProv-q90 on the irregular-burst scenario and the 15- and 240-minute offsets, cost and violating windows at 14.5 s; Configuration A (R3-T19A) beside Configuration B (R3-T19); configuration_dependence.py as committed in f273add (repository at 9424dd9, clean: 0 changes)
+# configuration_dependence.py: A = 04_results/tables/R3-T19A_b_bursts_paired.csv; B = 04_results/tables/R3-T19b_bursts_paired.csv; rows comparison=PRISM vs QuantProv-q90; scenario=irregular|after_15|after_240; deadline_s=14.5; by workload, scenario, deadline_s; quantities cost, viol
+six_hourly, after_15, 14.5 | cost: A +4.58 [-7.58, +16.73] (includes 0); B +15.38 [+13.72, +17.05] (above 0): the reading depends on the configuration
+six_hourly, after_15, 14.5 | viol: A -0.06 [-0.54, +0.42] (includes 0); B -0.33 [-0.63, -0.02] (below 0): the reading depends on the configuration
+six_hourly, after_240, 14.5 | cost: A +5.76 [-7.06, +18.57] (includes 0); B +16.01 [+14.40, +17.61] (above 0): the reading depends on the configuration
+six_hourly, after_240, 14.5 | viol: A +0.09 [-0.39, +0.57] (includes 0); B -0.24 [-0.34, -0.14] (below 0): the reading depends on the configuration
+six_hourly, irregular, 14.5 | cost: A +8.04 [-12.48, +28.56] (includes 0); B +35.93 [+32.09, +39.77] (above 0): the reading depends on the configuration
+six_hourly, irregular, 14.5 | viol: A -0.18 [-1.92, +1.57] (includes 0); B -1.31 [-1.84, -0.78] (below 0): the reading depends on the configuration
+0 the same reading, 6 depending on the configuration, 0 rows in one table only
+exit 0

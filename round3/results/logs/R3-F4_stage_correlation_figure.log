@@ -1,0 +1,5 @@
+# 2026-12-10T14:12:30Z sweep_figures.py R3-T15_means.csv rho <x label> 04_results/figures/R3-F4_stage_correlation_sweep (audit of cycle 3, C3-04): the axis label drops the symbol rho, which the manuscript uses for the miss probability given a cold start; label 'Stage correlation (0.998: the workload's value)'; the same command as in cycle 2 otherwise (note unchanged); repository at 0a7ef68 (clean: 0 changes; sweep_figures.py unchanged since 92a8f8e). Cycle-2 files' SHA-256 (first 16 hex digits; png, pdf, csv): 1e57ac69083a8f5e 79a398850c14cef2 acbb2859ccdd53bd 
+written <V38>/04_results/figures/R3-F4_stage_correlation_sweep
+exit 0
+## the data file against the cycle-2 version
+byte-identical
