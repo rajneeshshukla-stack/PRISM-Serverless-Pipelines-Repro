@@ -51,3 +51,7 @@ Recorded on the local branch round3-cross-round-regression. PROTOCOL_v3, its fre
   file. Both weeks had started seconds before the host ended (08:09:25-29Z) and none of their runs had completed, so the resumed driver computed both
   weeks in full; it reused only the three completed test weeks of trace 104 (whole-week files, byte-unchanged). The statement above that the
   checkpoints "held the runs completed within the unfinished weeks" is therefore corrected: they held none.
+- **Second correction (independent audit, pass 3, XA-30).** The first correction says the resumed driver "reused only the three completed test
+  weeks of trace 104". It reused every completed stage: the five validation stages and the 15 completed test weeks (all four of traces 101-103 and
+  three of trace 104), each unchanged; of trace 104, only its three completed weeks were reused, and the two interrupted weeks (104 new_spike,
+  105 stationary) and 105's other three weeks were computed after the resumption.
