@@ -1,5 +1,5 @@
 utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
-2026-12-10T05:24:28Z,8.21,7.55,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_crossing.py <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/t11_selftest
+2026-12-10T05:24:28Z,8.21,7.55,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_crossing.py <scratch>/t11_selftest
 2026-12-10T05:24:43Z,8.10,7.44,4,0.16,0.18,
 2026-12-10T05:24:58Z,8.09,7.45,4,0.16,0.18,
 2026-12-10T05:25:13Z,8.11,7.45,4,0.14,0.16,

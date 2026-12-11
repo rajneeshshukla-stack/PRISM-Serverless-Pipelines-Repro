@@ -5,13 +5,13 @@ utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
 2026-12-10T11:30:17Z,7.11,6.60,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/recalibration_operating_points.py 03_runs/sweeps/dev_A_recalibration 04_results/tables R3-T18A_
 2026-12-10T11:30:32Z,6.29,5.77,10,0.71,1.74,
 2026-12-10T11:30:32Z,,,,,,command exited with code 0
-2026-12-10T11:30:44Z,6.15,5.56,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_recalibration.py 03_runs/sweeps/dev_A_recalibration <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/selftest_t18a R3-T18A_
+2026-12-10T11:30:44Z,6.15,5.56,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_recalibration.py 03_runs/sweeps/dev_A_recalibration <scratch>/selftest_t18a R3-T18A_
 2026-12-10T11:30:59Z,6.19,5.69,10,0.76,1.83,
 2026-12-10T11:30:59Z,,,,,,command exited with code 1
 2026-12-10T11:30:59Z,6.18,5.69,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_recalibration.py 03_runs/sweeps/dev_A_recalibration 04_results/tables R3-T18A_
 2026-12-10T11:31:14Z,6.22,5.68,10,0.75,1.79,
 2026-12-10T11:31:14Z,,,,,,command exited with code 0
-2026-12-10T11:31:57Z,6.16,5.61,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_recalibration.py 03_runs/sweeps/dev_A_recalibration <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/selftest_t18a R3-T18A_
+2026-12-10T11:31:57Z,6.16,5.61,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_recalibration.py 03_runs/sweeps/dev_A_recalibration <scratch>/selftest_t18a R3-T18A_
 2026-12-10T11:32:12Z,6.06,5.52,10,0.77,1.81,
 2026-12-10T11:32:12Z,,,,,,command exited with code 1
 2026-12-10T11:32:12Z,6.06,5.52,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_recalibration.py 03_runs/sweeps/dev_A_recalibration 04_results/tables R3-T18A_

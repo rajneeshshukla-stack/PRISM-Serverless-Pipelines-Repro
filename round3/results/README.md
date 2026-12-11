@@ -15,7 +15,8 @@ called `04_results/`, so the paths in `provenance_manifest.csv` start with `04_r
 
 - **Byte identity.** Every table and figure here has the SHA-256 that the manifest records.
 - **Logs.** 42 logs contained local paths. In the copies here, those path prefixes are replaced by `<V38>` (the working folder), `<repository>`
-  (this repository), `<env>` (the Python environments) and `<home>` (the user's home folder); nothing else is changed. `logs/SANITIZED.csv` gives
+  (this repository), `<env>` (the Python environments), `<scratch>` (the scratch folder of the session that ran the self-tests) and `<home>` (the
+  user's home folder); nothing else is changed. The planting scripts of the self-tests are in `round3/selftests`. `logs/SANITIZED.csv` gives
   each such file's original and published SHA-256.
 - **Not here.** The raw run outputs (about 0.9 GB of per-week JSON and NPZ files) are not in the repository. The commands in `round3/PROVENANCE.md`
   regenerate them from the frozen code, plans and seeds, and `run_checksums/` lets them be checked. The sanitized AWS records are in

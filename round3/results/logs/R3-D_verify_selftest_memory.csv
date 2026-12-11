@@ -1,5 +1,5 @@
 utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
-2026-12-10T05:55:59Z,7.25,6.69,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_diagnostics.py <V38>/03_runs/confirmatory_B <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/rd_selftest --prefix=R3-D
+2026-12-10T05:55:59Z,7.25,6.69,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_diagnostics.py <V38>/03_runs/confirmatory_B <scratch>/rd_selftest --prefix=R3-D
 2026-12-10T05:56:14Z,7.94,7.37,4,0.18,0.21,
 2026-12-10T05:56:29Z,7.87,7.29,4,0.23,0.25,
 2026-12-10T05:56:45Z,7.82,7.24,4,0.28,0.30,

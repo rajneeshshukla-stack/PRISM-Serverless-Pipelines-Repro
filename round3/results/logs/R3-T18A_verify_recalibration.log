@@ -4,12 +4,12 @@ planted R3-T18A_a_recalibration_frontiers.csv {'variant': 'PRISM', 'deadline': '
 planted R3-T18A_b_recalibration_matched.csv {'deadline_s': '14.5', 'target_viol_pct': '0.25', 'traces': '5'} both_reach changed by 1
 planted R3-T18A_c_recalibration_selected.csv {'comparison': 'R', 'comparator': 'PRISM, no recalibration', 'deadline_s': '14.5'} prism_weeks_met changed by 1
 Traceback (most recent call last):
-  File "<home>\AppData\Local\Temp\claude\a88f0bc1e5a0ca6c\84c35f49-938c-4eb4-b587-cc9033273995\scratchpad\plant_t18a.py", line 34, in <module>
+  File "<scratch>\plant_t18a.py", line 34, in <module>
     edit(f"{lab}d_recalibration_operating_points.csv",
-  File "<home>\AppData\Local\Temp\claude\a88f0bc1e5a0ca6c\84c35f49-938c-4eb4-b587-cc9033273995\scratchpad\plant_t18a.py", line 19, in edit
+  File "<scratch>\plant_t18a.py", line 19, in edit
     hit = pick(rows)
           ^^^^^^^^^^
-  File "<home>\AppData\Local\Temp\claude\a88f0bc1e5a0ca6c\84c35f49-938c-4eb4-b587-cc9033273995\scratchpad\plant_t18a.py", line 35, in <lambda>
+  File "<scratch>\plant_t18a.py", line 35, in <lambda>
     lambda R: min((r for r in R if r["trace"] != "all" and r["viol_points"] not in ("", "nan") and 0.1 <= abs(float(r["viol_points"])) < 1),
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: min() iterable argument is empty

@@ -1,8 +1,8 @@
 utc,free_gb,commit_free_gb,python_processes,largest_gb,sum_gb,event
-2026-12-10T06:57:32Z,8.01,7.57,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_crossing.py <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/t11_selftest2
+2026-12-10T06:57:32Z,8.01,7.57,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_crossing.py <scratch>/t11_selftest2
 2026-12-10T06:57:47Z,8.04,7.56,2,0.01,0.02,
 2026-12-10T06:57:47Z,,,,,,command exited with code 1
-2026-12-10T06:59:17Z,8.03,7.59,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_crossing.py <home>/AppData/Local/Temp/claude/a88f0bc1e5a0ca6c/84c35f49-938c-4eb4-b587-cc9033273995/scratchpad/t11_selftest2
+2026-12-10T06:59:17Z,8.03,7.59,,,,before start: <env>/sci/Scripts/python.exe <repository>/round3/analysis/verify_crossing.py <scratch>/t11_selftest2
 2026-12-10T06:59:33Z,7.88,7.41,4,0.16,0.18,
 2026-12-10T06:59:48Z,7.89,7.43,4,0.16,0.18,
 2026-12-10T07:00:03Z,7.88,7.41,4,0.16,0.18,
