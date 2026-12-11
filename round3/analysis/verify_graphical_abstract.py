@@ -31,7 +31,8 @@ from scipy import stats
 T, FIG, RUN, TR1, CAP = sys.argv[1:6]
 opt = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[6:] if a.startswith("--"))
 NAME = opt.get("label", "R3-F6") + "_graphical_abstract_proposed"
-REL = 2e-6                                                   # the drawn CSV holds 6 significant digits
+REL = 1e-5        # relative, floor 1e-5 absolute: the per-trace tables re-derived from and the drawn CSV carry 6 significant digits (as verify_primary.py)
+WORST = [0.0]
 
 
 def tint(x):
@@ -42,7 +43,9 @@ def tint(x):
 
 
 def close(a, b):
-    return abs(float(a) - float(b)) <= REL * max(abs(float(b)), 1e-3)
+    d = abs(float(a) - float(b)) / max(abs(float(b)), 1.0)
+    WORST[0] = max(WORST[0], d)
+    return d <= REL
 
 
 def sg(x, nd):
@@ -207,7 +210,7 @@ print(f"{NAME}: {len(drawn)} drawn values, {len(texts)} texts, caption {len(capt
 print(f"image {Image.open(png).size}, dpi {Image.open(png).info.get('dpi')}, {size} bytes" + ("" if size <= 45000 else " (WARNING: over 45 KB)"))
 for b in bad:
     print("DIFFERENCE:", b)
-print(f"differences: {len(bad)}")
+print(f"differences: {len(bad)}; largest relative difference of a drawn value {WORST[0]:.2e} (tolerance {REL:g}, floor 1e-5 absolute)")
 rc = 1 if bad else 0
 if "selftest" in opt:
     def plant(i):
