@@ -101,17 +101,6 @@ REAL = {**FAMILIES, "Reactive": UTIL10, "Static": PCT, "Scheduled": SCHED}
 for c in "AB":
     PLANS[f"huawei_{c}"] = dict(dev(c, REAL), seeds=[201, 202, 203, 204, 205], scenarios=["real"], source=dict(kind="huawei2023"), detail=["PRISM"])
 
-# ---- cross-round regression phase (after cycle 4; development traces 101-105, exploratory). Reading rules:
-# round3/protocol/reading_rules_cross_round.md, committed before any of these plans ran. Each plan changes one ingredient of dev_B. ----
-# Activation lag (Round-1 review R1.3, R3.1, R4.3, R5.M2, R7.5; Round-2 R3-Min-02, R2-Min-14): the Round-2 lag sweep (Supplementary
-# Table S30) ran only in the fast simulator under Configuration A; 2 min is dev_B. PredHead+S is kept because Table S30 compares with it.
-LAGFAM = {**CORE, "PredHead+S": HEAD}
-for _lag in (5, 10):
-    PLANS[f"dev_B_lag_{_lag:02d}"] = dev(families=LAGFAM, overrides=dict(lag_min=_lag))
-# Start-up truncation (Round-1 review R4.8; deferred in the Round-2 response "to the held-out evaluation", not run since): the declared
-# 6 s start-up without the 10 s truncation of Configuration B (dev_B truncates).
-PLANS["dev_B_untruncated"] = dev(families=LAGFAM, overrides=dict(init_max_s=None))
-
 
 # ---- confirmatory evaluation (round3/protocol/PROTOCOL_v3.md): seeds from the declared master seed, reserved for it ----
 SEEDS = os.path.join(HERE, "..", "protocol", "seeds_v3.json")
