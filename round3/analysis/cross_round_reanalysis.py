@@ -82,9 +82,10 @@ def ra1_ra5(root, out):
                     r = selected(J, "PRISM", D)
                     if r is None:
                         continue
-                    k = Z[r["run"] + "|kappa"].astype(float)
+                    k32 = Z[r["run"] + "|kappa"]                  # stored as float32: the floor is float32(0.1), not 0.1
+                    k = k32.astype(float)
                     km.append(k.mean())
-                    kf.append(float(np.mean(k <= FLOOR + 1e-12)))
+                    kf.append(float(np.mean(k32 <= np.float32(FLOOR))))
                     if r["run"] + "|free" in Z.files:
                         fr.append(float(np.mean(Z[r["run"] + "|free"])))
                         P, Popt = Z[r["run"] + "|P"], Z[r["run"] + "|P_opt"]
