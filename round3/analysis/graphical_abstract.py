@@ -3,15 +3,18 @@
 
 Specification (IEEE Author Center, "Developing a Graphical Abstract", as recorded for the Round-2 image in V26/_tools/ga_v26.py):
 PNG, 660 x 295 px, at least 300 dpi, under 45 KB recommended, uploaded under the file name "gagraphic". Drawn in pixels (1 pt = 100/72 px),
-saved at exactly 660 x 295 px, tagged 300 dpi and reduced to a 64-colour palette; a vector PDF of the same layout is written for restyling.
+saved at exactly 660 x 295 px as a PNG tagged 300 dpi with a 128-colour palette that reserves the exact family, ink and surface colours
+(under 45 KB); a vector PDF of the same layout is written for restyling.
 
 Drawn only from prespecified closed-loop event-level results, every value read from its table and asserted before drawing:
   left    PRISM against QuantProv-q90 (C1') and reactive provisioning (C2') at 14.5 s and 12 s: means of per-trace differences in cost (%) and
           violating windows (points) with 95% t intervals; held-out evaluation, Configuration B, 40 traces (R3-A1_paired_primary.csv)
   right   cost-compliance frontiers at 14.5 s of PRISM, QuantProv-q90 and reactive provisioning, validation-selected settings marked
           (R3-A1_test_frontier_means.csv, R3-A1_family_means.csv; the frontiers of Fig. R3-F1, left panel, without PredHead+S)
-  bottom  the Round-2 comparison C1 under Configuration A, 25 traces, at the Round-2 cost model (R3-T10a_C1_C3_extended_billing.csv, base level),
-          and why it was not rerun as it stands (R3-A1_per_trace.csv: its 1024 MB comparator violates every window under Configuration B)
+  bottom  Configuration A at 14.5 s: the Round-2 comparison C1, 25 traces, billed as in Round 2 (R3-T10a_C1_C3_extended_billing.csv, base
+          level), why it was not rerun as it stands (R3-A1_per_trace.csv: its 1024 MB comparator violates every window under Configuration B), and
+          the prespecified configuration contrast, C1' on 25 new traces with memory tuned (R3-A0_paired_A_and_B.csv)
+  note    PRISM's budgets beyond the frontier panel's axis (R3-A1_test_frontier_means.csv)
 Colours: the categorical slots of figures.py (PRISM blue, QuantProv-q90 orange, reactive grey); every series also has its own marker and a
 direct label, so identity never rests on colour. The drawn values are written to <label>_graphical_abstract_proposed.csv.
 
@@ -23,6 +26,7 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 from PIL import Image, ImageFont  # noqa: E402
@@ -90,17 +94,28 @@ PT = pd.read_csv(os.path.join(T, "R3-A1_per_trace.csv"))
 ref = PT[(PT.kind == "reference") & (PT.name == "QuantProv-q90, 1024 MB, a = 1")]
 assert len(ref) == 80 and (ref.viol == 100).all(), "the 1024 MB comparator does not violate every window"
 keep("C1 strip", "QuantProv-q90, 1024 MB, a = 1", "12 and 14.5", "viol_pct, every trace (Configuration B)", 100.0, ref.viol.min(), ref.viol.max(), "R3-A1_per_trace.csv")
+A0 = pd.read_csv(os.path.join(T, "R3-A0_paired_A_and_B.csv"))            # prespecified configuration contrast: C1' under Configuration A
+c1p = A0[(A0.comparison == "C1'") & (A0.deadline_s == 14.5)]
+assert len(c1p) == 1 and int(c1p.iloc[0].traces) == 25 and c1p.iloc[0].comparator == "QuantProv-q90"
+c1p = c1p.iloc[0]
+keep("C1 strip", "QuantProv-q90, contrast", 14.5, "cost_pct (C1' under Configuration A, 25 new traces)", c1p.cost_pct_A, c1p.cost_lo_A, c1p.cost_hi_A, "R3-A0_paired_A_and_B.csv")
+keep("C1 strip", "QuantProv-q90, contrast", 14.5, "viol_points (C1' under Configuration A, 25 new traces)", c1p.viol_points_A, c1p.viol_lo_A, c1p.viol_hi_A, "R3-A0_paired_A_and_B.csv")
+OFF = M[(M.family == "PRISM") & (M.deadline == 14.5) & (M.viol > XMAX)].sort_values("param")
+assert list(OFF.param) == [0.05, 0.08], OFF                                 # PRISM's two largest budgets lie beyond the axis
 
 
 def sgn(x, nd):
     return f"{x:+.{nd}f}".replace("-", "−")
 
 
-STRIP_TXT = (f"Round 2, Configuration A (assumed constants, independent stage times; 25 traces): PRISM vs QuantProv-q90 (C1), cost "
-             f"{sgn(c1.mean_of_trace_percentages, 2)}% [{sgn(c1.lo, 2)}, {sgn(c1.hi, 2)}], violating windows {sgn(c1.viol_points, 2)} points "
-             f"[{sgn(c1.viol_lo, 2)}, {sgn(c1.viol_hi, 2)}]. Not rerun as it stands: its 1024 MB comparator violates every window under "
-             f"Configuration B.")
-assert "+0.30% [−1.42, +2.01]" in STRIP_TXT and "−0.11 points [−0.27, +0.06]" in STRIP_TXT, STRIP_TXT
+STRIP_TXT = (f"Configuration A (assumed constants, independent stage times), PRISM vs QuantProv-q90 at 14.5 s. Round 2 (C1, 25 traces): cost "
+             f"{sgn(c1.mean_of_trace_percentages, 2)}% [{sgn(c1.lo, 2)}, {sgn(c1.hi, 2)}], violating windows {sgn(c1.viol_points, 2)} points; "
+             f"not rerun as it stands, since its 1024 MB comparator violates every window under Configuration B. Prespecified contrast on "
+             f"{int(c1p.traces)} new traces, memory tuned: cost {sgn(c1p.cost_pct_A, 2)}% [{sgn(c1p.cost_lo_A, 2)}, {sgn(c1p.cost_hi_A, 2)}], "
+             f"violating windows {sgn(c1p.viol_points_A, 2)} points.")
+assert all(x in STRIP_TXT for x in ("+0.30% [−1.42, +2.01]", "−0.11 points", "+6.29% [+4.00, +8.58]", "−0.71 points")), STRIP_TXT
+OFF_TXT = f"PRISM ε {' and '.join(f'{p:g}' for p in OFF.param)}: {OFF.viol.min():.0f}–{OFF.viol.max():.0f}% of windows violated (off axis)"
+assert OFF_TXT == "PRISM ε 0.05 and 0.08: 98–100% of windows violated (off axis)", OFF_TXT
 
 
 # ------------------------------------------------------------------ layout helpers (pixel coordinates, y from the top)
@@ -160,12 +175,12 @@ assert len(sl) == 1, sl
 text(L, y, SCOPE, 11, color=INK2)
 y_panel = y + 19
 
-st, _ = wrap(STRIP_TXT, REG, 11, R - L - 14)
-strip_h = 7 + 14 * len(st)
+st, _ = wrap(STRIP_TXT, REG, 10.5, R - L - 14)
+strip_h = 7 + 13 * len(st)
 y_strip = H - 4 - strip_h
 bg.add_patch(FancyBboxPatch((L, y_strip), R - L, strip_h, boxstyle="round,pad=0,rounding_size=4", fc=STRIP, ec="none"))
 for i, ln in enumerate(st):
-    text(L + 7, y_strip + 4 + 14 * i, ln, 11, color="#ffffff")
+    text(L + 7, y_strip + 4 + 13 * i, ln, 10.5, color="#ffffff")
 bottom = y_strip - 5
 
 # ------------------------------------------------------------------ left: paired differences, one row per comparator and deadline
@@ -216,7 +231,7 @@ text(L, bottom, "below 0: PRISM cheaper, or fewer violating windows", 9.5, color
 XF0, XF1 = 362, R
 text(XF0, y_panel, "Cost against compliance, 14.5 s", 12, bold=True)
 text(XF0, y_col, "weekly cost (USD) against violating windows (%)", 10.5, color=INK2)
-fx0, fx1, fy0, fy1 = XF0 + 30, R - 4, y_col + 18, bottom - 12
+fx0, fx1, fy0, fy1 = XF0 + 30, R - 4, y_col + 18, bottom - 23
 ax = axes_px(fx0, fy0, fx1, fy1)
 ax.set_xlim(0, XMAX)
 ax.set_ylim(950, 2800)
@@ -245,6 +260,7 @@ for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 for s in ("left", "bottom"):
     ax.spines[s].set_color(AXIS)
+text(R, bottom, OFF_TXT, 9.5, color=INK2, ha="right", va="bottom")
 
 # ------------------------------------------------------------------ write
 os.makedirs(OUT, exist_ok=True)
@@ -255,9 +271,25 @@ plt.close(fig)
 im = Image.open(raw).convert("RGB")
 assert im.size == (W, H), im.size
 os.remove(raw)
-q = im.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+# palette: the exact colours of the families, inks and surfaces reserved, the rest adaptive (a plain 64-colour median cut had moved PRISM's blue
+# and QuantProv-q90's orange; audit of cycle 4, C4-07). A truecolour PNG would exceed the recommended 45 KB.
+KEYS = ["#ffffff", INK, INK2, AXIS, GRID, BAND, STRIP] + [c for c, _ in FAM.values()]
+rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+keys = list(dict.fromkeys(rgb(h) for h in KEYS))
+NCOL = 128
+adaptive = im.quantize(colors=NCOL - len(keys), method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).getpalette()[:3 * (NCOL - len(keys))]
+PAL = np.array(keys + [tuple(adaptive[i:i + 3]) for i in range(0, len(adaptive), 3)], dtype=np.int32)
+px = np.asarray(im, dtype=np.int32).reshape(-1, 3)
+idx = np.empty(len(px), dtype=np.uint8)
+for a in range(0, len(px), 32768):                         # exact nearest colour (Pillow's own mapping works at reduced precision); ties go to the
+    idx[a:a + 32768] = ((px[a:a + 32768, None, :] - PAL[None, :, :]) ** 2).sum(-1).argmin(1)   # reserved colours, which come first
+q = Image.fromarray(idx.reshape(H, W), mode="P")
+q.putpalette([v for c in PAL.tolist() for v in c] + [0] * (768 - 3 * len(PAL)))
 png = os.path.join(OUT, NAME + ".png")
 q.save(png, dpi=(300, 300), optimize=True)
+assert os.path.getsize(png) <= 45000, os.path.getsize(png)                    # the journal's recommended size
+got = {tuple(c) for c in np.asarray(Image.open(png).convert("RGB")).reshape(-1, 3).tolist()}
+assert all(k in got for k in keys), [k for k in keys if k not in got]       # every reserved colour is in the image
 with open(os.path.join(OUT, NAME + ".csv"), "w", encoding="utf-8", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(drawn[0]), lineterminator="\n")
     w.writeheader()

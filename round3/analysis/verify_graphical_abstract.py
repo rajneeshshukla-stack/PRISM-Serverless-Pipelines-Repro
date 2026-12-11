@@ -1,38 +1,49 @@
 #!/usr/bin/env python3
 """Independent check of the proposed graphical abstract (R3-F6; edit register ER-002) and of its caption (ER-003).
 
-Every drawn value is re-derived from per-trace tables, the Round-2 table or the raw test outputs, never from the summary tables that
-graphical_abstract.py read:
-  paired differences  R3-A1_per_trace.csv, selected rows: per-trace cost (%) and violating-window (points) differences of PRISM against
-                      QuantProv-q90 and Reactive, means and 95% t intervals over the 40 traces
-  frontiers (14.5 s)  R3-A1_test_frontier_per_trace.csv: mean cost and violating windows per family and setting over the 40 traces
-  selected settings   R3-A1_per_trace.csv: means and 95% t intervals of PRISM's, QuantProv-q90's and Reactive's selections at 14.5 s
-  C1 (Round 2)        prism-repro/docs/reproducibility/tables/TR1_confirmatory_C1_C3.md, the Round-2 table (not R3-T10a)
-  1024 MB comparator  R3-A1_per_trace.csv, reference rows "QuantProv-q90, 1024 MB, a = 1": every window violated, every trace, both deadlines
-  memory              the test outputs of the held-out run (read only): the memory of every PRISM epoch; R3-A1_selections.csv for MemAdapt-q90
-The texts drawn (<name>_texts.txt) must contain each value as formatted from the re-derived numbers; the image must meet the specification
-(660 x 295 px, tagged >= 299.5 dpi, PNG; over 45 KB is reported as a warning). Each number of the caption is checked against these values,
-the start-up sweep (R3-T16_paired.csv), the matched-rate table (R3-A1_matched_at_prism_rate.csv) and the run's environment record.
---selftest plants six errors (a small relative change, a small change of a small value, swapped labels, a missing frontier setting, a wrong
-caption number, a wrong caption build) and requires each to be caught.
-  python verify_graphical_abstract.py <tables dir> <figures dir> <held-out run dir> <TR1.md> <caption.txt> [--label=R3-F6] [--selftest]"""
+What it checks, and from what (never from the summary tables that graphical_abstract.py read):
+  drawn values   every value in the drawn-values file (<name>.csv), re-derived:
+                   paired differences  R3-A1_per_trace.csv, selected rows: per-trace cost (%) and violating-window (points) differences of PRISM
+                                       against QuantProv-q90 and Reactive, means and 95% t intervals over the 40 traces
+                   frontiers (14.5 s)  R3-A1_test_frontier_per_trace.csv: mean cost and violating windows per family and setting
+                   selected settings   R3-A1_per_trace.csv: means and 95% t intervals at 14.5 s
+                   C1 (Round 2)        prism-repro/docs/reproducibility/tables/TR1_confirmatory_C1_C3.md, the Round-2 table (not R3-T10a)
+                   contrast (C1')      the raw test outputs of the Configuration A run (confirmatory_A): per-trace means over the test weeks of
+                                       cost_ext central and 100 x violating_window_rate of the selected runs, paired, 95% t intervals
+                   1024 MB comparator  R3-A1_per_trace.csv, reference rows "QuantProv-q90, 1024 MB, a = 1": every window violated, every trace
+  drawn texts    the text record (<name>_texts.txt): every value label formatted from the re-derived numbers and in row order (QuantProv-q90 at
+                 14.5 s and 12 s, then Reactive), the deadline labels in that order, the strip's numbers, the off-axis note, the panel titles
+                 (the frontier panel at 14.5 s), units, the sign note, the scope line and the article title (prism-repro/CITATION.cff)
+  image          the PNG: 660 x 295 px, tagged >= 299.5 dpi, at most 45,000 bytes, and each family colour present exactly
+  caption        every number and clause of ER-003 against these values, the start-up sweep (R3-T16_paired.csv: cost and violating windows), the
+                 matched-rate table (R3-A1_matched_at_prism_rate.csv), the held-out run's test outputs (PRISM's memory in every test epoch; the
+                 memory shares of PRISM's off-axis budgets), R3-A1_selections.csv (MemAdapt-q90), the run's environment record and the repository
+                 (the Round-2 build's commit must exist; README maps it to TR1's original identifier)
+It does not read the rendered marks' positions; the independent audit of cycle 4 checked them in the PDF's vector geometry.
+--selftest plants sixteen errors in copies and requires each to be caught.
+  python verify_graphical_abstract.py <tables dir> <figures dir> <held-out run dir> <Configuration A run dir> <TR1.md> <caption.txt>
+         [--label=R3-F6] [--selftest]"""
 import copy
 import glob
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 
 import numpy as np
 import pandas as pd
 from PIL import Image
 from scipy import stats
 
-T, FIG, RUN, TR1, CAP = sys.argv[1:6]
-opt = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[6:] if a.startswith("--"))
+T, FIG, RUN, RUN_A, TR1, CAP = sys.argv[1:7]
+opt = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[7:] if a.startswith("--"))
 NAME = opt.get("label", "R3-F6") + "_graphical_abstract_proposed"
+REPO = os.path.abspath(os.path.join(os.path.dirname(TR1), "..", "..", "..", ".."))
 REL = 1e-5        # relative, floor 1e-5 absolute: the per-trace tables re-derived from and the drawn CSV carry 6 significant digits (as verify_primary.py)
 WORST = [0.0]
+FAMCOL = {"PRISM": (0x25, 0x7d, 0xe0), "QuantProv-q90": (0xf4, 0x72, 0x30), "Reactive": (0x66, 0x66, 0x66)}
 
 
 def tint(x):
@@ -55,7 +66,7 @@ def sg(x, nd):
 # ------------------------------------------------------------------ independent values
 PT = pd.read_csv(os.path.join(T, "R3-A1_per_trace.csv"))
 S = PT[PT.kind == "selected"]
-want = {}                                                    # (element, series, deadline, quantity) -> (value, lo, hi)
+want = {}
 for comp in ("QuantProv-q90", "Reactive"):
     for d in (14.5, 12.0):
         p = S[(S.name == "PRISM") & (S.deadline == d)].set_index("seed")
@@ -68,10 +79,10 @@ FT = pd.read_csv(os.path.join(T, "R3-A1_test_frontier_per_trace.csv"))
 FT = FT[FT.deadline == 14.5]
 frontier = {}
 for (f, prm), g in FT.groupby(["family", "param"]):
-    if f in ("PRISM", "QuantProv-q90", "Reactive"):
+    if f in FAMCOL:
         assert len(g) == 40, (f, prm)
         frontier[(f, float(prm))] = (g.cost.mean(), g.viol.mean())
-for f in ("PRISM", "QuantProv-q90", "Reactive"):
+for f in FAMCOL:
     g = S[(S.name == f) & (S.deadline == 14.5)]
     assert len(g) == 40, f
     want[("selected", f, 14.5, "cost_usd")] = tint(g.central)
@@ -81,25 +92,58 @@ m = re.search(r"\| C1 \| PRISM vs QuantProv_q90 \| 25 \| ([+-][\d.]+) \| \[([+-]
               r"\[([+-][\d.]+), ([+-][\d.]+)\] \|", tr1)
 assert m, "C1 row of TR1 not found"
 C1 = dict(cost=tuple(float(x) for x in m.group(1, 2, 3)), viol=tuple(float(x) for x in m.group(4, 5, 6)))
+build_tr1 = re.search(r"commit ([0-9a-f]{7})", tr1).group(1)
+# contrast: C1' under Configuration A from the raw test outputs of confirmatory_A (selected runs, 14.5 s)
+per = {}
+for f in sorted(glob.glob(os.path.join(RUN_A, "*", "test_*.json"))):
+    j = json.load(open(f, encoding="utf-8"))
+    seed = os.path.basename(os.path.dirname(f))
+    for r in j["runs"]:
+        for fam in ("PRISM", "QuantProv-q90"):
+            if f"selected|{fam}|14.5" in (r.get("roles") or []):
+                per.setdefault((seed, fam), []).append((r["cost_ext"]["central"], 100 * r["outcome"]["14.5"]["violating_window_rate"]))
+seeds = sorted({s for s, _ in per})
+assert len(seeds) == 25 and all(len(per[(s, f)]) == 4 for s in seeds for f in ("PRISM", "QuantProv-q90")), (len(seeds), {k: len(v) for k, v in per.items()})
+pa = np.array([np.mean([c for c, _ in per[(s, "PRISM")]]) for s in seeds])
+qa = np.array([np.mean([c for c, _ in per[(s, "QuantProv-q90")]]) for s in seeds])
+pv = np.array([np.mean([v for _, v in per[(s, "PRISM")]]) for s in seeds])
+qv = np.array([np.mean([v for _, v in per[(s, "QuantProv-q90")]]) for s in seeds])
+CON = dict(cost=tint(100 * (pa - qa) / qa), viol=tint(pv - qv))
 ref = PT[(PT.kind == "reference") & (PT.name == "QuantProv-q90, 1024 MB, a = 1")]
-mem_prism = {}
+# memory in the held-out test outputs: every PRISM epoch of the selected runs (npz), and the shares of PRISM's off-axis budgets (json)
+mem_prism, share1024 = {}, {}
 for f in sorted(glob.glob(os.path.join(RUN, "*", "test_*.npz"))):
     z = np.load(f, allow_pickle=False)
     for k in z.keys():
         if k.startswith("PRISM|") and k.endswith("|mem"):
             for v, n in zip(*np.unique(z[k], return_counts=True)):
                 mem_prism[float(v)] = mem_prism.get(float(v), 0) + int(n)
+nweeks = 0
+for f in sorted(glob.glob(os.path.join(RUN, "*", "test_*.json"))):
+    nweeks += 1
+    for r in json.load(open(f, encoding="utf-8"))["runs"]:
+        if r["run"] in ("PRISM|auto|0.05|D14.5", "PRISM|auto|0.08|D14.5"):
+            share1024.setdefault(r["run"], []).append(float(r["mem_share"].get("1024", 0.0)))
+OFFAX = sorted(k[1] for k, (c, v) in frontier.items() if k[0] == "PRISM" and v > 4.0)
 SEL = pd.read_csv(os.path.join(T, "R3-A1_selections.csv"))
 ma = SEL[SEL.family == "MemAdapt-q90"].set_index(["seed", "deadline_s"]).sort_index()
 qp = SEL[SEL.family == "QuantProv-q90"].set_index(["seed", "deadline_s"]).sort_index()
 T16 = pd.read_csv(os.path.join(T, "R3-T16_paired.csv"))
 MR = pd.read_csv(os.path.join(T, "R3-A1_matched_at_prism_rate.csv"))
 env = [json.load(open(e, encoding="utf-8")) for e in sorted(glob.glob(os.path.join(RUN, "environment_*.json")))]
+cff = open(os.path.join(REPO, "prism-repro", "CITATION.cff"), encoding="utf-8").read()
+TITLE = re.search(r"preferred-citation:\s*\n\s*type: article\s*\n\s*title: \"([^\"]+)\"", cff).group(1)
+readme = open(os.path.join(REPO, "README.md"), encoding="utf-8").read()
+
+
+def is_commit(h):
+    r = subprocess.run(["git", "-C", REPO, "cat-file", "-t", h], capture_output=True, text=True)
+    return r.stdout.strip() == "commit"
 
 
 def check(drawn, texts, caption, png):
     bad = []
-    # 1. completeness and values of the drawn CSV
+    # 1. drawn values
     got = {}
     for r in drawn:
         got.setdefault((r["element"], r["series"], r["deadline_s"]), []).append(r)
@@ -125,78 +169,105 @@ def check(drawn, texts, caption, png):
             bad.append(f"frontier {key}: drawn {r['value']}, {r['lo']}; re-derived {c:.6g}, {v:.6g}")
         if ("not drawn" in r["quantity"]) != (v > 4.0):
             bad.append(f"frontier {key}: drawn flag disagrees with the 4% axis limit")
-    c1 = [r for r in drawn if r["element"] == "C1 strip" and r["series"] == "QuantProv-q90"]
-    cc = [r for r in c1 if r["quantity"].startswith("cost_pct")]
-    cv = [r for r in c1 if r["quantity"].startswith("viol_points")]
-    if len(cc) != 1 or len(cv) != 1:
+    strip = {(r["series"], r["quantity"].split(" ")[0]): r for r in drawn if r["element"] == "C1 strip"}
+    c1c, c1v = strip.get(("QuantProv-q90", "cost_pct")), strip.get(("QuantProv-q90", "viol_points"))
+    if not (c1c and c1v):
         bad.append("C1 strip rows missing")
     else:
-        if tuple(round(float(cc[0][k]), 2) for k in ("value", "lo", "hi")) != C1["cost"]:
-            bad.append(f"C1 cost {cc[0]['value']} [{cc[0]['lo']}, {cc[0]['hi']}] against Round 2 {C1['cost']}")
-        if tuple(round(float(cv[0][k]), 3) for k in ("value", "lo", "hi")) != C1["viol"]:
-            bad.append(f"C1 violating windows {cv[0]['value']} against Round 2 {C1['viol']}")
+        if tuple(round(float(c1c[k]), 2) for k in ("value", "lo", "hi")) != C1["cost"]:
+            bad.append(f"C1 cost {c1c['value']} against Round 2 {C1['cost']}")
+        if tuple(round(float(c1v[k]), 3) for k in ("value", "lo", "hi")) != C1["viol"]:
+            bad.append(f"C1 violating windows {c1v['value']} against Round 2 {C1['viol']}")
+    for q, key in (("cost_pct", "cost"), ("viol_points", "viol")):
+        r = strip.get(("QuantProv-q90, contrast", q))
+        if not r or not all(close(r[k], CON[key][i]) for i, k in enumerate(("value", "lo", "hi"))):
+            bad.append(f"contrast {q}: drawn {r and r['value']}, re-derived from the Configuration A test outputs {CON[key][0]:.6g}")
     if not (len(ref) == 80 and (ref.viol == 100).all()):
         bad.append("the 1024 MB comparator does not violate every window on every trace")
-    # 2. texts drawn
-    T_ = set(texts)
-    alltext = " ".join(texts)                                    # wrapped lines joined: phrases may span a line break
-    for comp in ("QuantProv-q90", "Reactive"):
-        for d in (14.5, 12.0):
-            for q, fmt in (("cost_pct", lambda x: sg(x, 1) + "%"), ("viol_points", lambda x: sg(x, 2))):
-                if fmt(want[("paired", comp, d, q)][0]) not in T_:
-                    bad.append(f"text for {comp} {d:g} {q} ({fmt(want[('paired', comp, d, q)][0])}) not drawn")
-    for s in (f"{sg(C1['cost'][0], 2)}% [{sg(C1['cost'][1], 2)}, {sg(C1['cost'][2], 2)}]",
-              f"{sg(C1['viol'][0], 2)} points [{sg(C1['viol'][1], 2)}, {sg(C1['viol'][2], 2)}]",
-              "Configuration A", "25 traces", "1024 MB comparator violates every window under Configuration B"):
+    # 2. drawn texts
+    alltext = " ".join(texts)
+    vals = [sg(want[("paired", c, d, "cost_pct")][0], 1) + "%" for c in ("QuantProv-q90", "Reactive") for d in (14.5, 12.0)]
+    pts = [sg(want[("paired", c, d, "viol_points")][0], 2) for c in ("QuantProv-q90", "Reactive") for d in (14.5, 12.0)]
+    seq = [t for t in texts if t in set(vals) | set(pts)]
+    if seq != vals + pts:
+        bad.append(f"value labels {seq}, expected in row order {vals + pts}")
+    heads = [t for t in texts if t in ("vs QuantProv-q90 (quantile rule)", "vs reactive provisioning", "14.5 s", "12 s")]
+    if heads != ["vs QuantProv-q90 (quantile rule)", "14.5 s", "12 s", "vs reactive provisioning", "14.5 s", "12 s"]:
+        bad.append(f"row labels {heads}")
+    for s in (f"{sg(C1['cost'][0], 2)}% [{sg(C1['cost'][1], 2)}, {sg(C1['cost'][2], 2)}]", f"violating windows {sg(round(C1['viol'][0], 2), 2)} points",
+              f"{sg(CON['cost'][0], 2)}% [{sg(CON['cost'][1], 2)}, {sg(CON['cost'][2], 2)}]", f"violating windows {sg(CON['viol'][0], 2)} points",
+              "Configuration A (assumed constants, independent stage times)", "25 traces", "25 new traces",
+              "1024 MB comparator violates every window under Configuration B",
+              f"PRISM ε {' and '.join(f'{p:g}' for p in OFFAX)}: {min(frontier[('PRISM', p)][1] for p in OFFAX):.0f}–"
+              f"{max(frontier[('PRISM', p)][1] for p in OFFAX):.0f}% of windows violated (off axis)",
+              "Cost against compliance, 14.5 s", "weekly cost (USD) against violating windows (%)", "Cost (%)", "Violating windows (points)",
+              "below 0: PRISM cheaper, or fewer violating windows", "PRISM against each comparator", "2% target",
+              "Prespecified held-out evaluation · Configuration B · 40 new traces · event-level simulator · 95% intervals"):
         if s not in alltext:
             bad.append(f"drawn texts lack '{s}'")
-    for s in ("Configuration B", "40 new traces", "Prespecified held-out evaluation", "PRISM", "QuantProv-q90", "Reactive", "2% target"):
-        if s not in alltext:
-            bad.append(f"no drawn text contains '{s}'")
-    # 3. image specification
+    if TITLE.replace("-", "–") not in alltext.replace("-", "–"):
+        bad.append("the drawn title is not the article title of CITATION.cff")
+    # 3. image
     im = Image.open(png)
     dpi = im.info.get("dpi", (0, 0))
-    if im.size != (660, 295) or min(dpi) < 299.5 or im.format != "PNG":
-        bad.append(f"image {im.size}, dpi {dpi}, format {im.format}")
-    # 4. caption numbers
+    if im.size != (660, 295) or min(dpi) < 299.5 or im.format != "PNG" or os.path.getsize(png) > 45000:
+        bad.append(f"image {im.size}, dpi {dpi}, format {im.format}, {os.path.getsize(png)} bytes")
+    cols = {tuple(c) for c in np.asarray(im.convert("RGB")).reshape(-1, 3).tolist()}
+    miss = [f for f, c in FAMCOL.items() if c not in cols]
+    if miss:
+        bad.append(f"family colours missing from the PNG: {miss}")
+    # 4. caption
     cap = caption
     P = {k: v[0] for k, v in want.items()}
     for s in (f"{P[('paired', 'QuantProv-q90', 14.5, 'cost_pct')]:.1f}% more than", f"({P[('paired', 'QuantProv-q90', 12.0, 'cost_pct')]:.1f}% at 12 s)",
               f"{-P[('paired', 'QuantProv-q90', 14.5, 'viol_points')]:.2f} ({-P[('paired', 'QuantProv-q90', 12.0, 'viol_points')]:.2f}) points fewer",
               f"{-P[('paired', 'Reactive', 14.5, 'cost_pct')]:.1f}% ({-P[('paired', 'Reactive', 12.0, 'cost_pct')]:.1f}%) less than reactive",
               f"{-P[('paired', 'Reactive', 14.5, 'viol_points')]:.2f} points fewer violating windows",
-              f"{sg(C1['cost'][0], 2)}%, {sg(C1['cost'][1], 2)}% to {sg(C1['cost'][2], 2)}%".replace("−", "−"),
+              f"{sg(C1['cost'][0], 2)}%, {sg(C1['cost'][1], 2)}% to {sg(C1['cost'][2], 2)}%",
               f"{sg(C1['viol'][0], 2)} points, {sg(C1['viol'][1], 2)} to {sg(C1['viol'][2], 2)}",
-              "40 new synthetic traces", "25 traces", "commit 460e662", "commit fd8b01a"):
+              f"PRISM cost {CON['cost'][0]:.1f}% more ({CON['cost'][1]:.1f}% to {CON['cost'][2]:.1f}%) with {-CON['viol'][0]:.2f} points fewer violating windows",
+              "40 new synthetic traces", "25 traces", "25 new traces", "commit 460e662", "billed as in Round 2",
+              "every comparator's memory size selected on validation or, for MemAdapt-q90, by its rule",
+              "selects a larger memory size at a small enough risk budget"):
         if s not in cap:
             bad.append(f"caption lacks '{s}'")
-    # similar compliance at 12 s against reactive provisioning: the interval lies within the +/-0.5-point margin
     v, lo, hi = want[("paired", "Reactive", 12.0, "viol_points")]
-    if "similar compliance at 12 s" in cap and not (-0.5 < lo and hi < 0.5):
-        bad.append("caption: similar compliance at 12 s not supported")
-    # start-up: PRISM cheaper than Reactive from 4.5 s (12 s) and 6 s (14.5 s), costlier below
-    r = T16[(T16.comparator == "Reactive")]
+    if "(similar compliance at 12 s)" not in cap or not (-0.5 < lo and hi < 0.5):
+        bad.append("caption: similar compliance at 12 s against reactive provisioning not stated or not supported")
+    # start-up: cheaper than Reactive from 4.5 s (12 s) and 6 s (14.5 s), costlier below; at 12 s from 6 s more violating windows, at 14.5 s never
+    r = T16[T16.comparator == "Reactive"]
     first = {d: min(r[(r.deadline_s == d) & (r.cost_hi < 0)].startup_s) for d in (12, 14.5)}
     costlier_below = all((r[(r.deadline_s == d) & (r.startup_s < first[d])].cost_lo > 0).all() for d in (12, 14.5))
-    if not (first == {12: 4.5, 14.5: 6.0} and costlier_below and "start-ups of 4.5–6 s" in cap):
-        bad.append(f"caption start-up clause against R3-T16: cheaper from {first}, costlier below: {costlier_below}")
-    # memory: PRISM 2048 MB in every test epoch; MemAdapt-q90 2048 MB with QuantProv-q90's parameters on all 80 trace-deadline pairs
+    more12 = sorted(r[(r.deadline_s == 12) & (r.viol_lo > 0) & (r.startup_s >= first[12])].startup_s)
+    later12 = sorted(r[(r.deadline_s == 12) & (r.startup_s >= 6)].startup_s)
+    more145 = r[(r.deadline_s == 14.5) & (r.viol_lo > 0) & (r.startup_s >= first[14.5])]
+    fewer_at_first12 = bool((r[(r.deadline_s == 12) & (r.startup_s == first[12])].viol_hi < 0).all())
+    if not (first == {12: 4.5, 14.5: 6.0} and costlier_below and "showed this cost advantage only from start-ups of 4.5–6 s" in cap):
+        bad.append(f"caption start-up clause (cost) against R3-T16: cheaper from {first}, costlier below: {costlier_below}")
+    if not (more12 == later12 and more12 and min(more12) == 6 and fewer_at_first12 and more145.empty
+            and "and at 12 s from 6 s with more violating windows" in cap):
+        bad.append(f"caption start-up clause (violating windows) against R3-T16: more at 12 s at {more12}; at 14.5 s at {list(more145.startup_s)}")
     ok_mem = (set(mem_prism) == {2048.0} and len(ma) == 80 and (ma.memory_mb == 2048).all()
               and (ma.parameter.values == qp.loc[ma.index].parameter.values).all() and (qp.memory_mb == 2048).all())
-    if not (ok_mem and "chose 2048 MB like PRISM and QuantProv-q90's settings" in cap):
+    if not (ok_mem and "which, like PRISM, chose 2048 MB, and chose QuantProv-q90's settings" in cap):
         bad.append(f"caption memory clause: PRISM memories {mem_prism}; MemAdapt-q90 rows {len(ma)}")
-    # matched rate at 14.5 s: QuantProv-q90's frontier within 2% of PRISM at PRISM's rate
+    off_ok = (OFFAX == [0.05, 0.08] and all(len(share1024[k]) == nweeks == 160 for k in share1024) and len(share1024) == 2
+              and all(np.mean(v) >= 0.95 for v in share1024.values()))
+    lo_v, hi_v = (min(frontier[("PRISM", p)][1] for p in OFFAX), max(frontier[("PRISM", p)][1] for p in OFFAX)) if OFFAX else (0, 0)
+    if not (off_ok and f"its two largest risk budgets (ε 0.05 and 0.08) stayed mostly at 1024 MB and violated {lo_v:.0f}–{hi_v:.0f}% of windows" in cap):
+        bad.append(f"caption off-axis clause: budgets {OFFAX}, 1024 MB shares {({k: round(float(np.mean(v)), 4) for k, v in share1024.items()})}")
     mr = MR[(MR.deadline_s == 14.5) & (MR.comparator == "QuantProv-q90") & (MR.cost_level == "central")]
     if not (len(mr) == 1 and -2 < mr.iloc[0].lo and mr.iloc[0].hi < 2 and "within 2% of PRISM's" in cap):
         bad.append("caption: 'within 2%' not supported by R3-A1_matched_at_prism_rate.csv")
-    # no cheaper, less compliant PRISM setting at 14.5 s
     sp = want[("selected", "PRISM", 14.5, "cost_usd")][0], want[("selected", "PRISM", 14.5, "viol_pct")][0]
     cheaper_less = [k for k, (c, v) in frontier.items() if k[0] == "PRISM" and v > sp[1] + 1e-9 and c < sp[0] - 0.005]
     if cheaper_less or "no cheaper, less compliant setting" not in cap:
         bad.append(f"caption: PRISM settings cheaper and less compliant: {cheaper_less}")
-    # build: the held-out run's environment records commit 460e662 and Windows
     if not (env and all("460e662" in json.dumps(e) and "Windows" in json.dumps(e) for e in env)):
         bad.append("run environment does not record commit 460e662 on Windows")
+    builds = re.findall(r"C1 from the Round-2 build \(commit ([0-9a-f]{7,40})\)", cap)
+    if not (builds and is_commit(builds[0]) and re.search(rf"\| {builds[0][:7]} \({build_tr1}\) \|", readme)):
+        bad.append(f"caption's Round-2 build {builds} is not a commit of the repository mapped by README.md to TR1's {build_tr1}")
     return bad
 
 
@@ -205,16 +276,27 @@ texts = open(os.path.join(FIG, NAME + "_texts.txt"), encoding="utf-8").read().sp
 caption = open(CAP, encoding="utf-8").read()
 png = os.path.join(FIG, NAME + ".png")
 bad = check(drawn, texts, caption, png)
-size = os.path.getsize(png)
-print(f"{NAME}: {len(drawn)} drawn values, {len(texts)} texts, caption {len(caption.split())} words; PRISM test-epoch memories {mem_prism}")
-print(f"image {Image.open(png).size}, dpi {Image.open(png).info.get('dpi')}, {size} bytes" + ("" if size <= 45000 else " (WARNING: over 45 KB)"))
+print(f"{NAME}: {len(drawn)} drawn values, {len(texts)} texts, caption {len(caption.split())} words; PRISM test-epoch memories {mem_prism}; "
+      f"1024 MB share of PRISM's off-axis budgets over {nweeks} test weeks: {({k: round(float(np.mean(v)), 4) for k, v in share1024.items()})}")
+print(f"contrast (Configuration A, 25 traces, 14.5 s) from the raw test outputs: cost {CON['cost'][0]:.4f}% [{CON['cost'][1]:.4f}, {CON['cost'][2]:.4f}], "
+      f"violating windows {CON['viol'][0]:.4f} [{CON['viol'][1]:.4f}, {CON['viol'][2]:.4f}] points")
+print(f"image {Image.open(png).size}, dpi {Image.open(png).info.get('dpi')}, {os.path.getsize(png)} bytes")
 for b in bad:
     print("DIFFERENCE:", b)
 print(f"differences: {len(bad)}; largest relative difference of a drawn value {WORST[0]:.2e} (tolerance {REL:g}, floor 1e-5 absolute)")
 rc = 1 if bad else 0
 if "selftest" in opt:
+    tmp = tempfile.mkdtemp(prefix="verify_ga_")
+    im0 = Image.open(png)
+    small = os.path.join(tmp, "small.png")
+    im0.resize((659, 295)).save(small, dpi=(300, 300))
+    nocol = os.path.join(tmp, "nocol.png")
+    a = np.asarray(im0.convert("RGB")).copy()
+    a[(a == FAMCOL["PRISM"]).all(-1)] = (0x24, 0x7d, 0xe0)
+    Image.fromarray(a).save(nocol, dpi=(300, 300))
+
     def plant(i):
-        d, t, c = copy.deepcopy(drawn), list(texts), caption
+        d, t, c, g = copy.deepcopy(drawn), list(texts), caption, png
         if i == 0:
             r = next(r for r in d if r["element"] == "paired" and r["quantity"] == "cost_pct")
             r["value"] = f"{float(r['value']) * (1 + 1e-4):.6g}"
@@ -230,9 +312,30 @@ if "selftest" in opt:
         elif i == 4:
             c = c.replace("27.1% more than", "27.2% more than")
         elif i == 5:
-            c = c.replace("commit fd8b01a", "commit 460e662")
-        return check(d, t, c, png)
-    caught = [bool(plant(i)) for i in range(6)]
-    print(f"self-test: {sum(caught)} of 6 planted errors caught {caught}")
+            c = c.replace("C1 from the Round-2 build (commit e00bc4e)", "C1 from the Round-2 build (commit fd8b01a)")
+        elif i == 6:
+            c = c.replace("start-ups of 4.5–6 s", "start-ups of 4.5–8 s")
+        elif i == 7:
+            c = c.replace("and at 12 s from 6 s with more violating windows", "and at 12 s from 6 s with fewer violating windows")
+        elif i == 8:
+            c = c.replace(" at a small enough risk budget", "")
+        elif i == 9:
+            c = c.replace("violated 98–100% of windows", "violated 90–100% of windows")
+        elif i == 10:
+            c = c.replace("PRISM cost 6.3% more", "PRISM cost 6.2% more")
+        elif i == 11:
+            i1, i2 = t.index(sg(want[("paired", "QuantProv-q90", 14.5, "cost_pct")][0], 1) + "%"), t.index(sg(want[("paired", "QuantProv-q90", 12.0, "cost_pct")][0], 1) + "%")
+            t[i1], t[i2] = t[i2], t[i1]
+        elif i == 12:
+            t = [x.replace("Cost against compliance, 14.5 s", "Cost against compliance, 12 s") for x in t]
+        elif i == 13:
+            t = [x.replace("+6.29% [+4.00, +8.58]", "+6.29% [+4.00, +8.68]") for x in t]
+        elif i == 14:
+            g = small
+        elif i == 15:
+            g = nocol
+        return check(d, t, c, g)
+    caught = [bool(plant(i)) for i in range(16)]
+    print(f"self-test: {sum(caught)} of 16 planted errors caught {caught}")
     rc = rc or (0 if all(caught) else 1)
 sys.exit(rc)
