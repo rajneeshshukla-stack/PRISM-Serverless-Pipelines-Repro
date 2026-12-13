@@ -1,0 +1,16 @@
+PRISM: code and results for the article "Joint Cost-SLA Provisioning of Concurrency and Memory for Serverless Data Pipelines:
+A Chance-Constrained Formulation and a Simulation Study under Workload Shift"
+Copyright 2026 The PRISM authors (Rajneesh Shukla, Elavarasu Ramasamy, Vivek Shukla, Punit Gupta)
+
+The software in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+The authors' data and results are licensed under the Creative Commons Attribution 4.0 International
+licence, CC BY 4.0 (see LICENSE-DATA.md, which also defines which files are software and which are data).
+
+This repository includes data derived from the Huawei Cloud serverless traces (Huawei Private 2023 and
+Huawei Public Cloud Trace 2025) of Huawei's Systems Infrastructure Research lab,
+https://github.com/sir-lab/data-release, used under CC BY 4.0. The derived files, their sources and the
+changes made are described in prism-repro/data/real/README.md and
+prism-repro/data/real/huawei2025_region2_r29/README.md.
+
+Third-party material that is not licensed by the authors, and third-party datasets from which published
+aggregates were computed, are listed in THIRD_PARTY_NOTICES.md.

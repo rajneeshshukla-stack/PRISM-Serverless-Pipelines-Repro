@@ -5,10 +5,16 @@ of Concurrency and Memory for Serverless Data Pipelines: A Chance-Constrained Fo
 Workload Shift* (R. Shukla, E. Ramasamy, V. Shukla, P. Gupta; under review at IEEE Access).
 
 ## Access and license
-This repository is publicly readable. **No license has been chosen yet: public access does not grant reuse or
-redistribution rights; until a license is added, default copyright applies.** The derived Huawei trace series are
-redistributed under their upstream Creative Commons Attribution 4.0 International license, with attribution (see the
-data READMEs).
+This repository is public. **The software is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)),
+and the authors' data and results under the Creative Commons Attribution 4.0 International license, CC BY 4.0
+([`LICENSE-DATA.md`](LICENSE-DATA.md), which defines which files are software and which are data, and lists the exceptions).**
+The derived Huawei trace series are redistributed under their upstream CC BY 4.0 license, with attribution (see the data
+READMEs). Third-party dependencies, datasets and the time-stamp authority's files keep their own terms
+([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Records written before the licences were chosen say that no license had
+been chosen (`CODE_PACKAGE_README.txt`, row G2 of `prism-repro/ASSUMPTIONS_AND_DECISIONS.md` and a dated note in
+`prism-repro/PROVENANCE.md`); these files supersede them, and `prism-repro/LICENSE_PENDING.md` is kept only as a pointer.
+Dated notes under `prism-repro/docs/revision` that call the licence of the Huawei 2025 data unresolved are superseded by
+`prism-repro/docs/reproducibility/DATA_SOURCES.md` (licence confirmed on 25 Nov 2026).
 
 ## Sanitized history
 The history of this repository was rewritten on 2026-11-29 to remove material that must not be public:
@@ -58,7 +64,7 @@ The folder `round3/` holds the work of the third round of review, on the branch 
   request identifiers and resource names; the raw logs and billing exports are withheld because they contain these identifiers.
 - **Not in the repository:** the raw outputs of the Round-3 runs (about 0.9 GB), which the commands in `round3/PROVENANCE.md` regenerate; their
   checksums are in `round3/results/run_checksums`.
-- **Licence:** none has been chosen yet (see "Access and license").
+- **Licence:** Apache License 2.0 for the software, CC BY 4.0 for the data and results (see "Access and license").
 
 ## Builds named in the article
 | Role | Commit (original identifier) |

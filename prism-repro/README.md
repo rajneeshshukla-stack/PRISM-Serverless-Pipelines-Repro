@@ -5,7 +5,7 @@ R. Shukla, E. Ramasamy, V. Shukla, P. Gupta (manuscript V2.8, submission candida
 
 > **Status: RELEASE CANDIDATE 2.2.0rc1 (30 Oct 2026). Not released.** The authors have agreed to release this
 > code with the paper. Repository: https://github.com/rajneeshshukla-stack/PRISM-Serverless-Pipelines
-> (private during review). The licence and the archive (DOI) are still to be chosen (`LICENSE_PENDING.md`). Until a licence is added, default copyright applies.
+> (private during review). [Historical status of 30 Oct 2026. Licence since chosen: Apache License 2.0 for the software and CC BY 4.0 for the data and results; see `../LICENSE`, `../LICENSE-DATA.md` and the repository's README.]
 
 ## What this is
 
@@ -87,5 +87,5 @@ changed cost by at most USD 0.21 per week.
 
 ## Licence and citation
 
-Licence: **to be chosen by the authors** (`LICENSE_PENDING.md`). Third-party dependencies:
+Licence: **Apache License 2.0** for the software, **CC BY 4.0** for the data and results (`../LICENSE`, `../LICENSE-DATA.md`). Third-party dependencies:
 `THIRD_PARTY_NOTICES.md`. Citation: `CITATION.cff` (to be completed with the venue and DOI on publication).

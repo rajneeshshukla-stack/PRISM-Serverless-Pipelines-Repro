@@ -73,5 +73,5 @@ inputs, outputs and commands.
   application start-up were not measured live. Charges attributable to the runs are not final.
 - **Platform dependence:** forecast-driven results depend on the platform (TR6). Each set names the platform it was
   produced on.
-- **Licence:** the code and the project's own data have no licence yet ([LICENSE_PENDING.md](prism-repro/LICENSE_PENDING.md)).
-  Third-party data keep their CC BY 4.0 licences.
+- **Licence:** Apache License 2.0 for the software ([LICENSE](LICENSE)) and CC BY 4.0 for the project's own data and results
+  ([LICENSE-DATA.md](LICENSE-DATA.md)). Third-party data keep their CC BY 4.0 licences ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
