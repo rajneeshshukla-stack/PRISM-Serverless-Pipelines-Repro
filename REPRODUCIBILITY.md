@@ -7,7 +7,7 @@ inputs, outputs and commands.
 - **Table and figure numbers:** they follow the planned revision, with submitted numbers in brackets. Check them
   against the final manuscript.
 - **Citing:** cite this file at a fixed commit,
-  `https://github.com/rajneeshshukla-stack/PRISM-Serverless-Pipelines/blob/<commit>/REPRODUCIBILITY.md`.
+  `https://github.com/rajneeshshukla-stack/PRISM-Serverless-Pipelines-Repro/blob/<commit>/REPRODUCIBILITY.md`.
 - **Evidence update (28 Nov 2026):** adds sanitized summaries of two private sources of the R6.1 replay day, the
   25 Nov 2026 billing export and the CloudTrail export
   ([sanitized_summaries_20261128](prism-repro/docs/revision/r61_live_run_20261125/sanitized_summaries_20261128/README.md)).

@@ -9,7 +9,7 @@ The repository includes no third-party source code. None of its code files carri
 The software depends on the packages below. They are installed separately and are **not redistributed**; each package ships
 its own licence text. The tested versions are pinned in `round3/protocol/environment_lock_windows.txt` and, for the
 `prism-repro` core, in `prism-repro/requirements.txt`. The AWS measurement pipeline was run with boto3 and botocore 1.44.9
-(`prism-repro/aws_pipeline/README.md`). `prism-repro/THIRD_PARTY_NOTICES.md` covers the `prism-repro` package only.
+(`prism-repro/aws_pipeline/LIVE_TEST.md`, `prism-repro/docs/revision/r61_live_plan_20261123/PLAN.md`). `prism-repro/THIRD_PARTY_NOTICES.md` covers the `prism-repro` package only.
 
 | Package | Licence (from the package metadata) | Used by |
 |---|---|---|
@@ -22,7 +22,7 @@ its own licence text. The tested versions are pinned in `round3/protocol/environ
 | packaging | Apache-2.0 or BSD-2-Clause | dependency |
 | tzdata | Apache-2.0 | dependency |
 | boto3, botocore, s3transfer | Apache-2.0 | AWS measurement pipeline (`prism-repro/aws_pipeline`) |
-| jmespath, urllib3, six | MIT | dependencies of boto3 and botocore |
+| jmespath, urllib3, six | MIT | dependencies of boto3 and botocore (six via python-dateutil) |
 
 ## 2. Third-party data redistributed in this repository
 
@@ -51,6 +51,7 @@ versions and the SHA-256 of each file used. Credit them when you reuse those agg
 
 ## 4. Time-stamp authority material
 
-`round3/protocol/freeze_timestamp/PROTOCOL_FREEZE_MANIFEST.tsr`, its text rendering `PROTOCOL_FREEZE_MANIFEST.tsr.txt` and
-`tsa_chain.pem` were issued by the DigiCert time-stamping authority. They are included unchanged so that the RFC 3161 time stamp
+The RFC 3161 reply `round3/protocol/freeze_timestamp/PROTOCOL_FREEZE_MANIFEST.tsr` and the certificates in `tsa_chain.pem` were
+issued by the DigiCert time-stamping authority; `PROTOCOL_FREEZE_MANIFEST.tsr.txt` is the output of `openssl ts -reply -text` on
+the reply. They are included unchanged so that the RFC 3161 time stamp
 of the frozen protocol can be verified (`TIMESTAMP_VERIFICATION.md` in that folder). The authors do not license them.

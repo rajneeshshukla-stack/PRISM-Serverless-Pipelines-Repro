@@ -13,8 +13,10 @@ READMEs). Third-party dependencies, datasets and the time-stamp authority's file
 ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Records written before the licences were chosen say that no license had
 been chosen (`CODE_PACKAGE_README.txt`, row G2 of `prism-repro/ASSUMPTIONS_AND_DECISIONS.md` and a dated note in
 `prism-repro/PROVENANCE.md`); these files supersede them, and `prism-repro/LICENSE_PENDING.md` is kept only as a pointer.
-Dated notes under `prism-repro/docs/revision` that call the licence of the Huawei 2025 data unresolved are superseded by
-`prism-repro/docs/reproducibility/DATA_SOURCES.md` (licence confirmed on 25 Nov 2026).
+Dated notes under `prism-repro/docs/revision`, and comments in `prism-repro/scripts/revision/less_structured_region2.py`, that call
+the licence of the Huawei 2025 data unresolved or keep its derived traces local are superseded by
+`prism-repro/docs/reproducibility/DATA_SOURCES.md` (licence confirmed on 25 Nov 2026); the ten derived traces were then published
+in `prism-repro/data/real/huawei2025_region2_r29/`.
 
 ## Sanitized history
 The history of this repository was rewritten on 2026-11-29 to remove material that must not be public:
