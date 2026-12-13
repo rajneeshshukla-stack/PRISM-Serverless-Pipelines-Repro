@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the article below and this repository. The software is licensed under Apache-2.0; the data and results under CC BY 4.0 (LICENSE-DATA.md). Venue, year and DOI will be added on publication."
+title: "PRISM: code and results for 'Joint Cost-SLA Provisioning of Concurrency and Memory for Serverless Data Pipelines: A Chance-Constrained Formulation and a Simulation Study under Workload Shift'"
+type: software
+authors:
+  - family-names: Shukla
+    given-names: Rajneesh
+  - family-names: Ramasamy
+    given-names: Elavarasu
+  - family-names: Shukla
+    given-names: Vivek
+  - family-names: Gupta
+    given-names: Punit
+repository-code: "https://github.com/rajneeshshukla-stack/PRISM-Serverless-Pipelines-Repro"
+license: Apache-2.0
+keywords:
+  - chance-constrained optimization
+  - cold start
+  - conformal prediction
+  - cost optimization
+  - data pipelines
+  - provisioned concurrency
+  - quantile regression
+  - serverless computing
+  - service-level agreements
+  - workload forecasting
+preferred-citation:
+  type: article
+  title: "Joint Cost-SLA Provisioning of Concurrency and Memory for Serverless Data Pipelines: A Chance-Constrained Formulation and a Simulation Study under Workload Shift"
+  authors:
+    - family-names: Shukla
+      given-names: Rajneesh
+    - family-names: Ramasamy
+      given-names: Elavarasu
+    - family-names: Shukla
+      given-names: Vivek
+    - family-names: Gupta
+      given-names: Punit
+  status: submitted

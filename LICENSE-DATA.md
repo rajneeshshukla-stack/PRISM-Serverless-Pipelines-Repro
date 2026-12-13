@@ -51,5 +51,5 @@ article, its supplementary material or the response to the reviewers, whose term
 
 ## Attribution
 
-Cite the article ([`prism-repro/CITATION.cff`](prism-repro/CITATION.cff)) and this repository, give the licence, and state any
+Cite the article and this repository ([`CITATION.cff`](CITATION.cff)), give the licence, and state any
 changes you made. When you redistribute the software, keep `LICENSE` and `NOTICE` with it.
