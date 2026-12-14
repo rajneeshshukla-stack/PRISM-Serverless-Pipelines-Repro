@@ -24,3 +24,8 @@ self-test exit 1
 ## the tables as written
 165 numbers and settings compared with values derived again from the cited tables (20 rows; each must equal its derived value rounded to the decimals shown); largest difference 0.500 of the last decimal shown (rounding allows 0.500); 0 above tolerance or missing
 exit 0
+
+# 2026-12-14T00:17:10Z rerun on the regenerated R3-T27b (V42-D; repository at baf3671, clean: 0 changes); verify_regime_table.py unchanged since the cycle-3 self-test, which is therefore not repeated; only the reading of row 13 changed, and readings are not compared by this check
+## the tables as written
+165 numbers and settings compared with values derived again from the cited tables (20 rows; each must equal its derived value rounded to the decimals shown); largest difference 0.500 of the last decimal shown (rounding allows 0.500); 0 above tolerance or missing
+exit 0
