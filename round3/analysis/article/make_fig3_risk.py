@@ -3,7 +3,7 @@
 
 V41 article Fig. 3: predicted against simulated record-level deadline risk, and miss probability by the number of
 cold stages (held-out evaluation under Configuration B, PRISM's selected runs). Derived figure drawn from stored
-results only (round3/results/figures/R3-F3_risk_reliability.csv = data of Supplementary Fig. S7, and
+results only (round3/results/figures/R3-F3_risk_reliability.csv = data of the former Supplementary Fig. S7, removed in V42, and
 round3/results/tables/R3-D_cold_start_strata.csv = data of Supplementary Table S23). No new experiment.
 
 usage: python -I make_fig3_risk.py <out_pdf> <out_png> <out_data_csv> [height_in [legend_band_in]]

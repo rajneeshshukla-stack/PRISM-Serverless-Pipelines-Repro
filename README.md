@@ -67,6 +67,7 @@ The folder `round3/` holds the work of the third round of review, on the branch 
 - **Not in the repository:** the raw outputs of the Round-3 runs (about 0.9 GB), which the commands in `round3/PROVENANCE.md` regenerate; their
   checksums are in `round3/results/run_checksums`.
 - **Licence:** Apache License 2.0 for the software, CC BY 4.0 for the data and results (see "Access and license").
+- **Table and figure numbers:** records written during the revision use the numbers of earlier versions; `round3/results/article/final_numbering_crosswalk.csv` maps every table and figure of the final article and supplement to its sources.
 
 ## Builds named in the article
 | Role | Commit (original identifier) |

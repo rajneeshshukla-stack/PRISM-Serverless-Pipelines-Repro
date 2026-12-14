@@ -21,10 +21,10 @@ What this repository makes public, what it withholds and why, and how to obtain 
 
 | Material | Reason | How to obtain or check it |
 |---|---|---|
-| Raw outputs of the Round-3 simulation runs (about 0.9 GB of per-week JSON and NPZ files) | size | Regenerate them with the commands in `round3/PROVENANCE.md`. Check the result against the SHA-256 lists in `round3/results/run_checksums/` |
+| Raw outputs of the Round-3 simulation runs (about 0.9 GB of per-week JSON and NPZ files) | size | Regenerate them with the commands in `round3/PROVENANCE.md`. The SHA-256 lists in `round3/results/run_checksums/` identify the original files. Regenerated files carry their own time stamps and an engine binary of their own build, so compare their values, not their bytes (`round3/analysis/platform_check.py`, `round3/tests/full_week_equivalence.py`). The run folders `dev_B_linux`, `dev_B_pilot`, `historical_C1_C3`, `platform_diagnosis` and `concurrency_search` (about 116 MB) have no public SHA-256 list |
 | Raw AWS logs, CloudTrail records and billing exports | they contain account identifiers, request identifiers and resource names | The sanitized records above support the article's AWS values. `round3/analysis/aws_sanitized_verify.py` recomputes 18 of them; the others cannot be recomputed from public data. Repeating the measurements needs an AWS account, and charges apply |
 | Third-party datasets used for published aggregates (Huawei Public Cloud Trace 2025 cold starts and runtime table, SeBS artifact, Azure Functions 2019) | not redistributed here | Sources, versions and per-file SHA-256: `prism-repro/docs/reproducibility/DATA_SOURCES.md` and `third_party_inputs.tsv` |
 | Peer-review material and correspondence with the journal | confidential | - |
-| Renderings of three Round-2 supplementary figures (Figs. S2 to S4) | carried from the first resubmission | `round3/results/article/final_numbering_crosswalk.csv` |
+| Panel (a) of Supplementary Fig. S1 | carried from the first resubmission | `round3/results/article/final_numbering_crosswalk.csv`. Supplementary Figs. S2 to S4 are Round-2 figures that `prism-repro/docs/reproducibility/make_figures.py` regenerates |
 
 Synthetic traces are not stored: they are regenerated deterministically from the seeds in the protocol and in `round3/plans/`.
