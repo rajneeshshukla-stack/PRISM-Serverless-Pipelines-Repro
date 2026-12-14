@@ -1,0 +1,14 @@
+PASS protocol has no open placeholder 
+PASS seed list follows from the declared master seed 
+PASS at least 25 distinct new seeds (40 seeds)
+PASS protocol text names the number of traces 
+PASS the primary plan uses exactly these seeds, the contrast the first 25; both reserve all 
+PASS otherwise the two plans differ in configuration, frontier, references and detail only 
+PASS no output of any reserved seed exists (searched 2 run folders)
+PASS Configuration B constants are those of the text 
+PASS Configuration A is the published default 
+PASS split: fit 11 days, warm the offset on 3; portable clock features 
+PASS deadlines, target and cost level 
+PASS every primary comparator is tuned 
+PASS code files are committed (git status of code, plans, protocol, analysis)
+PASS deviation log is empty 
