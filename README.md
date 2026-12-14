@@ -48,14 +48,28 @@ and all other content are preserved. The Round-3 section of `PROVENANCE_MAP.md` 
 counterpart and gives the original and public SHA-256 of each changed file.
 
 ## Contents
-- **Public:** the code, configurations, experiment and analysis scripts, stored outputs of every reported simulation
-  (`prism-repro/results`, `prism-repro/docs/revision`), the derived Huawei 2025 traces, and sanitized summaries of
-  the AWS measurements, billing exports and CloudTrail records.
+- **Public:** the code, configurations, experiment and analysis scripts; stored outputs of Round-2 simulations
+  (`prism-repro/results`, `prism-repro/docs/revision`; not the Linux run listed below) and every Round-3 table, figure,
+  note and log (`round3/results`); the derived Huawei 2025 traces; and sanitized summaries of the AWS measurements, billing
+  exports and CloudTrail records. The raw outputs of the Round-3 simulation runs (about 0.9 GB) are not stored; the
+  commands in `round3/PROVENANCE.md` regenerate them, and `round3/results/run_checksums` identifies the original files,
+  except for the run folders that [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md) lists as having no public SHA-256 list.
 - **Not public:** raw AWS logs and billing exports and account-level records; the outputs of the Linux
   integer-search run behind the reported 1.92% (a Windows reconstruction, 1.88%, is public); the function
   identifiers of the Huawei selection.
-- **Partially available:** the cold-hit sensitivity (26 of 40 planned weeks); the final AWS charges are not yet
-  available. (Round 2 did not run held-out comparisons under the AWS-informed execution model; Round 3 did: see below.)
+- **Partially available:** the cold-hit sensitivity (26 of 40 planned weeks). (Round 2 did not run held-out comparisons
+  under the AWS-informed execution model; Round 3 did: see below.)
+- **AWS charges:** the final AWS charges attributable to the measurement runs were not determined: that would require the
+  final bill (Cost and Usage Report), which was not compared, by the authors' decision (Supplementary Table S33). No
+  compared cost depends on them; every compared cost is modeled at a fixed price list. The AWS cost figures in this
+  repository are usage-based estimates and provisional billing exports, not final charges.
+
+## Version cited in the article
+The article's Data and Code Availability statement cites commit `d08a7ed9e276bd0ad40569b688a584cdadb9287f` (tag
+`round3-resubmission`), the scientific snapshot of the submission. The later commits on `main` change documentation only (this
+README); code, data, configurations, results and checksums are those of `d08a7ed`. In the README of `d08a7ed`, two statements
+are superseded by the "Contents" section above: that stored outputs of every reported simulation are public (the raw Round-3 run
+outputs are not stored and are regenerated), and that the final AWS charges were "not yet available" (they were not determined).
 
 ## Round 3 (revision, December 2026)
 The folder `round3/` holds the work of the third round of review (tag `round3-resubmission`).
