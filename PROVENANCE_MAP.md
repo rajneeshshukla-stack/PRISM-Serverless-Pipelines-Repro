@@ -337,3 +337,149 @@ redacted file they match the original SHA-256 below, not the public copy.
 ## Checksum files that list a removed file (the file is absent from the public history)
 - `prism-repro/docs/revision/confirmatory_20261122/SHA256SUMS`
 - `prism-repro/docs/revision/confirmatory_20261122/SHA256SUMS.lf`
+
+## Round 3: original -> public commits (publication of the Round-3 history)
+
+Method as above (`git fast-export` / `git fast-import`), applied only to the commits after the frozen protocol commit 460e662 (tag
+`protocol-v3-frozen`), which is unchanged with every commit before it. Passages of review text were replaced by the markers above in the
+8 files listed below and in one commit message; `round3/results/SHA256SUMS` was updated in the same commits so that it matches the
+published files. Identities, dates, order and all other content are preserved. Records written during the revision (logs, provenance
+manifests, notes, commit messages) cite the original identifiers; this table translates them.
+
+| Original | Public | Date (author) | Subject |
+|---|---|---|---|
+| 93a1b52 | de1807c | 2026-12-09 | Round 3: regime table built from the verified tables [R2-Maj-25] |
+| 9cae005 | 923d207 | 2026-12-09 | Round 3: stage-memory verifier compares violating windows at the table's precision [R2-Maj-11] |
+| c80fcd9 | 0e85b2d | 2026-12-09 | Round 3: regime table states the stage-memory reading [R2-Maj-11, R2-Maj-25] |
+| 3a82864 | 985ce9a | 2026-12-09 | Round 3: evidence map rows for the stage-memory and switching studies as run [R2-Min-21, R2-Maj-11, R2-Maj-13] |
+| 0d77390 | 06cf76a | 2026-12-09 | Round 3: independent check of the figure data against the verified tables [R2-Maj-16, R2-Min-20] |
+| 86ea83e | e156a36 | 2026-12-09 | Round 3: test of the tail variants used by the forecast-tail study [R2-Min-07] |
+| 6bb4e05 | 1b3f753 | 2026-12-09 | Round 3: regime table adds the restricted-search row and the tail reading [R2-Maj-25, R2-Min-07] |
+| 127bff9 | eddd6aa | 2026-12-09 | Round 3: check of the regime table against the tables its rows cite [R2-Maj-25] |
+| b04342d | f1321ac | 2026-12-09 | Round 3: regime table computes the on-demand start-up limits and cost range from R3-T16q [R2-Maj-25] |
+| 3cc8d85 | aba486e | 2026-12-09 | Round 3: regime-table check derives every result number again, in order [R2-Maj-25] |
+| acf259f | 2c05560 | 2026-12-09 | Round 3: regime-table check reads the tail column by name [R2-Maj-25] |
+| d648861 | 5c1b6e8 | 2026-12-09 | Round 3: evidence map cites every Round-3 table on the row of the experiment it re-examines [R2-Min-21, R4-Q3] |
+| a145a91 | 9049dee | 2026-12-10 | Round 3: diagnostics and figure checks compare relative to the value itself [F-03, R2-Maj-06, R2-Maj-16] |
+| eff244a | 02b031c | 2026-12-10 | Round 3: crossing recount also recomputes the two sorting columns of R3-T11 [R2-Min-08; audit C2-04] |
+| 1ee96ed | fa1076f | 2026-12-10 | Round 3: crossing recount accepts a single stored offset as well [R2-Min-08] |
+| 900a497 | cb4c51f | 2026-12-10 | Round 3: means of the forecast-tail study as a table, with an independent check [R2-Min-07; audit C2-04] |
+| 68e385b | 45e2f7e | 2026-12-10 | Round 3: crossing recount no longer reuses the bundle's name for a level [R2-Min-08] |
+| 790c7bd | 5dfd757 | 2026-12-10 | Round 3: stage-memory and switching checks report every column's difference, relative to the value [R2-Maj-11, R2-Maj-13; audit C2-11] |
+| dd8ec18 | fbab7e1 | 2026-12-10 | Round 3: stage-memory and switching checks keep max(1, /value/) for their units [R2-Maj-11, R2-Maj-13; audit C2-11] |
+| 2e0f2b0 | f173afb | 2026-12-10 | Round 3: regime table names the two conditions where PRISM was costlier and less compliant; billing scope [R2-Maj-25; audit C2-02, C2-13, C2-11] |
+| a2f1816 | f331510 | 2026-12-10 | Round 3, cycle 3: reading rules of the Configuration A sweeps, fixed before any of their runs [D-029; R2-Maj-05, R2-Maj-09, R2-Maj-18, R2-Maj-19, R2-Maj-25] |
+| 27a7a20 | 67cec06 | 2026-12-10 | Round 3, cycle 3: start-up reading rules (1)-(4) applied mechanically, written before the Configuration A tables exist [R2-Maj-05, R2-Maj-25] |
+| f8bcc96 | c5d3f52 | 2026-12-10 | Round 3, cycle 3: rule (5a) of the recalibration reading as code, and its independent check, before the Configuration A run exists [R2-Maj-09] |
+| f273add | 7968622 | 2026-12-10 | Round 3, cycle 3: configuration dependence read by code, before the Configuration A tables exist [R2-Maj-18, R2-Maj-19] |
+| 3db1e16 | d107147 | 2026-12-10 | Round 3, cycle 3: check of tuned selections that end at the hard limit of their expansion [R2-Maj-05] |
+| 1e4e2f2 | ddfee4d | 2026-12-10 | Round 3, cycle 3: the edge check also gives the cheapest compliant setting at a smaller size [R2-Maj-05] |
+| 12ca2c6 | 58497ba | 2026-12-10 | Round 3, cycle 3: rule (1) of the start-up reading for tables with a named factor, before the Huawei Configuration A tables exist [R2-Maj-19] |
+| 92ee11d | 8794c0a | 2026-12-10 | Round 3, cycle 3: the recalibration readings as code, before the Configuration A tables exist [R2-Maj-09] |
+| cf02819 | eb674a8 | 2026-12-10 | Round 3, cycle 3: the unseen-burst readings as code, before the Configuration A burst runs exist [R2-Maj-18] |
+| 9424dd9 | d0365d2 | 2026-12-10 | Round 3, cycle 3: Configuration A rows of the regime table, before the Configuration A burst tables exist [R2-Maj-25] |
+| 2f9f912 | bfedb4e | 2026-12-10 | Round 3, cycle 3: the Configuration A burst row of the regime table, after the R3-T19A reading [R2-Maj-25 R2-Maj-18] |
+| 4dc9e97 | b06dc07 | 2026-12-10 | Round 3, cycle 3: regime table shows one number where a range's ends agree to the decimal shown [R2-Maj-25] |
+| b1fbcf8 | 058370b | 2026-12-10 | Round 3, cycle 3: evidence map cites the Configuration A versions of four development studies [R2-Min-21, R4-Q3, R2-Maj-20] |
+| e3aa03f | 09de801 | 2026-12-10 | Round 3, cycle 3: smoothed against unsmoothed headroom in the closed-loop retuning study, and its independent check [R2-Maj-18, R4-Maj-03] |
+| 0a7ef68 | 292d1cd | 2026-12-10 | Round 3, cycle 3: regime table states each configuration's burst result and names the stage correlation without a symbol [R2-Maj-25, R2-Min-24] |
+| f69d808 | c3efb72 | 2026-12-10 | Round 3, cycle 3: evidence map names the smoothing pairs of the closed-loop retuning study [R2-Min-21, R4-Q3] |
+| a64e008 | 79036f2 | 2026-12-10 | Round 3, cycle 4: proposed graphical abstract drawn from the verified held-out tables, and its independent check [R2-Maj-20, R2-Min-20, R3-Min-06, R2-Q3] |
+| d2cc8df | 9121549 | 2026-12-10 | Round 3, cycle 4: graphical-abstract check uses the six-digit tolerance of the other verifiers [R2-Maj-20, R2-Min-20, R3-Min-06] |
+| eb672f4 | 88d84a1 | 2026-12-10 | Round 3, cycle 4: freeze manifest and its RFC 3161 time stamp added to the repository beside the protocol [R2-Maj-23, R2-Q2, R2-Maj-26] |
+| 8173f0e | 3ea54ee | 2026-12-10 | Round 3, cycle 4: graphical abstract and its check after the audit of cycle 4 [R2-Maj-20, R2-Min-20, R3-Min-06, R2-Q3] |
+| 24a9e69 | 8dc5a5e | 2026-12-10 | Round 3, cycle 4: the Round-3 results in the repository; README, provenance map and freeze folder prepared for publication [R2-Maj-26, R4-Min-02, R2-Maj-23, R2-Q2] |
+| f52253f | 3f45932 | 2026-12-10 | Round 3, cycle 4: published logs without the session's scratch paths; the self-tests' planting scripts beside the results [R2-Maj-26] |
+| d907af0 | 3552921 | 2026-12-10 | Cross-round regression phase: plans of the lag and start-up truncation sweeps and the reading rules of all its studies, before any run [R1.3 R4.3 R4.8 R5.M2 R2.3 R2.4 R7.3 R3-Min-02 R2-Maj-07] |
+| c57caf5 | b60a4a6 | 2026-12-11 | Cross-round regression phase: reanalysis RA-1/2/3/5 of the stored held-out outputs, its independent verifier, and the engine check at the sweeps' code paths [R2.3 R2.4 R2.12 R5.M5 R4.1 R1.1 R2-Maj-07] |
+| ad88f00 | b7287fc | 2026-12-11 | Cross-round reanalysis RA-1: compare the float32-stored cold-hit estimate with float32(0.1), not 0.1 [R2.12 R5.M5] |
+| 0736ea7 | 24e7ec5 | 2026-12-11 | Cross-round reanalysis RA-3: count test weeks below and above the prediction interval (post hoc split of the prespecified coverage) [R2.3 R7.3 R2-Maj-07] |
+| bcec158 | 93bf13d | 2026-12-11 | Cross-round sweeps: each family against itself across the levels (reading rules L5, T1), with an independent verifier from the raw files [R1.3 R4.3 R4.8 R5.M2] |
+| 0abdf20 | 5fee8ff | 2026-12-11 | Cross-round sweeps: the prespecified reading rules L2-L6, L8 and T0-T3 applied mechanically to the verified tables [R1.3 R4.3 R4.8 R5.M2 R7.5 R3-Min-02] |
+| 33d6638 | 3c229bc | 2026-12-11 | Cross-round phase: the three sweep plans moved out of the frozen make_plans.py into make_plans_cross_round.py (deviation X-1) |
+| 3bd2d0c | b3280c7 | 2026-12-11 | Cross-round phase: reading-rule addendum 1 (L6 per deadline; L9 offset by lag; L10 memory by lag; L11) and its code, before any sweep table [R1.3 R5.M2 R4.3] |
+| 50452c4 | 4d39b39 | 2026-12-11 | RA-3: transfer at the selected budget from every trace's validation-selected run; prediction bound capped at 100% [R2.3 R7.3 R2-Maj-07] |
+| 32b51af | 6c829a2 | 2026-12-11 | Cross-round phase: deviation X-4 recorded before the interrupted untruncated sweep is resumed |
+| 73893e2 | 5125d17 | 2026-12-11 | Deviation X-4 corrected: the interrupted weeks' checkpoint folders were empty, so both weeks were computed in full (audit pass 2, XA-19) |
+| f47ee17 | 9a1a413 | 2026-12-11 | Deviation X-4: second correction of the wording on what the resumed driver reused (audit pass 3, XA-30) |
+| 5ca62e2 | 86c7fcd | 2026-12-13 | Licences: Apache-2.0 for the software, CC BY 4.0 for the authors' data and results [R2-Maj-26, R4-Min-02, R4-Min-03] |
+| b338f26 | b1f8e0f | 2026-12-13 | Citation metadata: root CITATION.cff and the repository address of this repository [R2-Maj-26] |
+| ad9bde3 | 965072f | 2026-12-13 | Licence notices: corrections after the re-verification of the licensing change [R2-Maj-26, R4-Min-02] |
+| baf3671 | 1cbaf0b | 2026-12-13 | Regime table: the unseen-burst reading as verified in V42 (V40-S38) [R2-Maj-25] |
+| c1b69b5 | b396bb5 | 2026-12-13 | R3-T27b regenerated at baf3671: the unseen-burst reading (V40-S38); numbers unchanged [R2-Maj-25] |
+| cf5fb5b | 9fb055a | 2026-12-13 | Cross-round regression results in round3/results/cross_round (development and post hoc) [R2-Maj-01, R2-Maj-23, R2-Maj-26] |
+| afc9e42 | a42e193 | 2026-12-13 | Graphical-abstract check adapted to author decision AD-3 [R2-Maj-20, R2-Min-20, R3-Min-06] |
+| 00da77a | 2efde3d | 2026-12-13 | Article generators and the crosswalk to the final V42 numbering [R2-Maj-26, R4-Min-02, PUB-04] |
+| 239dd5a | ee7d8c4 | 2026-12-13 | Data availability statement and byte-for-byte checkout of every file [R2-Maj-26, R4-Min-02, R4-Min-03] |
+| 183bf1b | 389b931 | 2026-12-13 | Freeze-gate output of the protocol freeze, as recorded at the freeze [R2-Maj-23] |
+| 03cc738 | 24e5118 | 2026-12-13 | Corrections after the independent verification of the release candidate [PUB-04, R2-Maj-26] |
+| 0e5ff2c | bf7c2f0 | 2026-12-13 | Data availability: the run folders without a public SHA-256 list, and the confidential material, stated exactly [R2-Maj-26] |
+
+The other 29 Round-3 commits, from the first after 460e662 up to the one before the first change, keep their identifiers.
+
+### Round 3: changed files (versions: original SHA-256 -> public SHA-256)
+
+- `round3/analysis/regime_table.py` (93a1b52 -> de1807c): c0c5c3cf7bffd762039ac60cf63a384095feaf9598bb5255b4b378be91c1d3a6 -> 08c77de16e0d3445f065622a8d39cca515f88917f4f65df0fef768a4797a05cd
+- `round3/analysis/regime_table.py` (c80fcd9 -> 0e85b2d): 5b6029590bc780d424dae8f76dca79502aab6cfea0770d642827af3fd83a93bd -> 15307b5b41f8b83671124149dae4a6a8dbc85a1744803491eaee404639e85aa5
+- `round3/analysis/regime_table.py` (6bb4e05 -> 1b3f753): e2abd257d8a7b111c83c895f6cd33b4f95939d9bb7160750cd255cc8049f294c -> 4bc6695e7c04d3a6c3e767872466414ff54070e1fcd324d19d5db93660e8c69b
+- `round3/analysis/verify_regime_table.py` (127bff9 -> eddd6aa): 4a329d45dcd839b399e71b63add92b2754b8e19209e2993b86258565742ce7c1 -> f9d7056f813506aaa2333acf8693348c9b565d68c5e014d3473edcfb173d35db
+- `round3/analysis/regime_table.py` (b04342d -> f1321ac): 2d39c19898c553039e63c0e68872aada1ae83d741b0d4aa6173ce640fec24f7c -> ee40cf2e7bb8080d5b7688192f36a0002c35ac95d370e21455f6f9287abb6fe0
+- `round3/analysis/verify_regime_table.py` (3cc8d85 -> aba486e): 7661fc8742145335b81def8a48060b6b5b1455957dea45a530fafdb1c2463748 -> 175de844df2c683fbd1a07fd7651949e185e93dabbaeecc8348c0dc1134b3744
+- `round3/analysis/verify_regime_table.py` (acf259f -> 2c05560): 55bf65f31ecf2add8ff3ed87aed3c2c8ca663ec86eaa9ab3ad89136e7170096f -> 61b4fe044c543b0cfd4496f3889b539b8c0a2075196fe3c953b22592b841b9bc
+- `round3/analysis/regime_table.py` (2e0f2b0 -> f173afb): 7df3c262856fd10f18746e5875c773c6017f31e7f1851770b6ce6b5ce62c8584 -> f966e140f5591eaf210f60ef410bfdb23a2b417247c584d605cb551676082d12
+- `round3/analysis/verify_regime_table.py` (2e0f2b0 -> f173afb): 28531ef7e49eb2aef702f2ac124527b063f6e1a1035995340ad18b63c3d38faf -> ae40ba93bf57023070cb449a574a09b4a01759850bef99d76f1d57a9e44650f8
+- `round3/analysis/regime_table.py` (9424dd9 -> d0365d2): 9b1ed2a9454aeffb196215a38b4e3a99e10f0057decf44408ef4d34f37e2dc53 -> d2ef13aad220d11e1b591b7ce97a05e18f294b2a9108115dd1b55accb5acef0c
+- `round3/analysis/verify_regime_table.py` (9424dd9 -> d0365d2): c2bf60c414e0928b336cc73cea70b3d519063f95d7ceefd981f3ce35df838d2b -> cf5d9642f6717ba165b2ec9acd158b9eb674a964a2d3823d450fb585be5b1865
+- `round3/analysis/regime_table.py` (2f9f912 -> bfedb4e): 27bb8c0b0f189a6478e4e493969f0f21e87e6f73b3e11ef6c538c41c1a93d9e0 -> 7c80f21d0a44e4f1cb2597304cc37da7705f14886013d2edd430c34c0a5dcd4b
+- `round3/analysis/regime_table.py` (4dc9e97 -> b06dc07): 5d4ed14cc5433904cfbded91c6bec85e19250866ec05cdb691b74cae4ced810a -> 9ed3c73df2cce8d586b03d92314ae3a8f8177bf61ff1c4e3af7ac8618b9ad071
+- `round3/analysis/verify_regime_table.py` (4dc9e97 -> b06dc07): a3e3139777859de58dd2ae3734dcd597840153881fcc3b3a4e14686231036bf4 -> 8903b4283fbc39d4f66f6d2c690d63a4e2e372fb739996ee37bfc99425c200cb
+- `round3/analysis/regime_table.py` (0a7ef68 -> 292d1cd): 62d1c13bd4ba72709743122db723d000e189d1f90ac46bf11c0879e10c794f80 -> c0260cc05814aecf486062f1bdfc30957995001859dea606600a59873df24b60
+- `round3/results/notes/R2-Maj-06_heldout_diagnostics.md` (24a9e69 -> 8dc5a5e): 0f09b36601ea7a6f70b4dbcad5e0982462b14c848e1dfa728425d5bee1cc050d -> bed63c336284a6ce670d6eb655e3f5f1205292b1c1d584e0afefad888d525fa4
+- `round3/results/logs/R3-Ddev_dev_B.log` (24a9e69 -> 8dc5a5e): 21639ddca0b7dd1193e1c77f0c87979c08396450706229672682513c5e4ee37e -> bb8e3ec4c3511bbbcc348473aa7f624c27db85292812e6145c441caf8160bd12
+- `round3/results/notes/R2-Min-24_final_checks.md` (24a9e69 -> 8dc5a5e): eb3b78c5edd8ab7ae80d68f6a199bd0d9a2ed696f82cf8e7c9967e624c0ea655 -> d625bd616b53d97d0303e2e4ed134cde1587db49f135ae9da7ec62856acc1d7f
+- `round3/results/SHA256SUMS` (24a9e69 -> 8dc5a5e): bb67104db2b12ff4672e1afb99309ac56f2a63a45d71b0d482f1a8b46e8cd15f -> 306edab937ed77b9a5fe4687270e30fa6dbfbfa7e954fb8816efd78afabe0b92
+- `round3/results/SHA256SUMS` (f52253f -> 3f45932): e5da99adb4119af15287c736f4672583ea5d618abe7a472a0183efc1547c54ac -> 3de0be6249c5a2ea374166e699ca767b0ced4c79b4c90964429d549776f0df97
+- `round3/protocol/reading_rules_cross_round.md` (d907af0 -> 3552921): 781ebb38742e22931ce5932ef83789d5d62a3804c226a8c7a15b49e979a4f05e -> f3bf41d994c375df7749d8f39a63c8550b529f83264a1172b395efe91c534a41
+- `round3/protocol/reading_rules_cross_round_addendum_1.md` (3bd2d0c -> b3280c7): 5b5c838b0d063a22a0bf6bdca7991fd275a6e664826ae7ac3acf9d4a1a6ba12b -> f4686a083e1476d3fb72344cc85586386f91dd0d37b338923f1356b0ddead31c
+- `round3/protocol/DEVIATIONS_cross_round.md` (3bd2d0c -> b3280c7): ce946325e54d573e4572f9884608b9cbb49ba84cbcd55b35b8b785b9b7cc3cc3 -> f53a65020b7e49457e4e5ab208ee3507bb4da180e6994074881fba6631eae646
+- `round3/protocol/DEVIATIONS_cross_round.md` (32b51af -> 6c829a2): 14946b8e7fc01a72dc382af4288a4564e4611671fba0749c987ccd9c20d5a975 -> d684811d9d71278965c981210271e989dba36eafcfb968e60e2c24768fd039a7
+- `round3/protocol/DEVIATIONS_cross_round.md` (73893e2 -> 5125d17): f28450ee5a0a8f26a3d58d23a8d7aa3abfaeae72e8289848ae4d31ab95c8e6f7 -> 6d5519cd98c0abc8d85f88eaf45bb2abf279022830dba5ddb474f6f338bac416
+- `round3/protocol/DEVIATIONS_cross_round.md` (f47ee17 -> 9a1a413): 568e634ed5079144ed71dcce1b3c9b6a7620a53caa7b096374e7c1937cd63ad2 -> 862b6c1e3f68ee3752fd5ac2cccd1a24d26e2224e02130df26ef7f932275b1cc
+- `round3/analysis/regime_table.py` (baf3671 -> 1cbaf0b): 8dab84efe83dab715f11f24073599a6f07f4c85e0592460123c8ce72c91d55c0 -> 31c5287ed37afcb2bf6f5eb95cb6d01e93c1f7675147e15202e69229cb503f5a
+- `round3/results/SHA256SUMS` (c1b69b5 -> b396bb5): d34535a439b1ada711b70ec05392a36efe7fbffb8a22426f213bf104fa71119f -> 7341845808136556c276b170f1ee6e98fab2413b6f4aaff01e90267450c1b063
+- `round3/results/SHA256SUMS` (cf5fb5b -> 9fb055a): 1c8ba8e6ce77398de943ecb1bf8c5e0cb53c659ce9bb6e3713112931eef81e0a -> 307711cba9f21401f7beec5917b4ef8d759ecd2ef3c738d94930cd5b4eb70b57
+- `round3/results/SHA256SUMS` (00da77a -> 2efde3d): e2d4f09e6808a8357b797b7dda7251f7a130eeb6a920021625d145481ca66276 -> 24a1a7a18b008dda27e7890707b3911bcb073dc646b63f86070d38d32f3d0cea
+- `round3/results/SHA256SUMS` (03cc738 -> 24e5118): 18263a500344dacc75bf68258dc779aa4ae12fee5a70366a443863dabcd3c596 -> 8339b08ab2da374cdebbcbaa8185e862c42879cfc11313c075e2acf0f98a68e6
+- `round3/results/SHA256SUMS` (0e5ff2c -> bf7c2f0): fc39f34212bddf834028bc98be3cf7a37ccfec730edbc74ac1b3225511a8d6ab -> 1def01454daaec38fbb1faf09a220ee229ca4be9e523000eea7ab03e2b725d9d
+
+### Lines of `prism-repro/CHECKSUMS.sha256` that do not match the published file (expected)
+
+`prism-repro/CHECKSUMS.sha256` is the package manifest generated on 31 Oct 2026 for the second submission (tag `v1-submitted`); it is kept
+unchanged. At the published head `python scripts/build_manifest.py --verify` reports 25 mismatches: the 23 below that were present already at
+2eca5f1, and the two files whose licence metadata the Round-3 release changed. Each file's cause:
+
+- `prism-repro/.gitignore`: changed after the manifest was generated by public commit(s) 67ed52b
+- `prism-repro/CITATION.cff`: licence and repository metadata added by public commit(s) 86c7fcd, b1f8e0f
+- `prism-repro/KNOWN_ISSUES.md`: redacted in the first rewrite (docstrings or comments); changed after the manifest was generated by public commit(s) 0e77f78, b9c6ec1, 630b589, fb8f341, a660e82, cefd5e1, a45a8f2, d2c0eaf, 9bf9d64, f3edf55, 7b4af38, 07dd42e, 790835f, bbce594, 25defbc, 46a4749, 1ccf6ed, b867a59, f0e1b45, 7c8896d, ec07c1b
+- `prism-repro/LICENSE_PENDING.md`: redacted in the first rewrite (docstrings or comments)
+- `prism-repro/README.md`: changed after the manifest was generated by public commit(s) a044c01
+- `prism-repro/THIRD_PARTY_NOTICES.md`: licence notice corrected by public commit(s) 86c7fcd
+- `prism-repro/docs/TEST_REPORT.md`: changed after the manifest was generated by public commit(s) 513fcb1, b835724, 32eeb4b, a044c01, 07dd42e, 34555c4
+- `prism-repro/experiments/run_experiments.py`: changed after the manifest was generated by public commit(s) 1c07deb, ec07c1b
+- `prism-repro/patches/README.md`: changed after the manifest was generated by public commit(s) 513fcb1
+- `prism-repro/scripts/analyze.py`: changed after the manifest was generated by public commit(s) ec07c1b
+- `prism-repro/scripts/build_manifest.py`: changed after the manifest was generated by public commit(s) 7b4af38
+- `prism-repro/scripts/revision/pc_billing_bounds.py`: changed after the manifest was generated by public commit(s) 9628456
+- `prism-repro/src/prism_repro/config.py`: changed after the manifest was generated by public commit(s) 0e86a78, 6c65c92, b9c6ec1, 630b589, a660e82, cefd5e1, ed2a499, 1c07deb, 19bb415; also changed in Round 3 (10d3c74, a33e8a8)
+- `prism-repro/src/prism_repro/des.py`: changed after the manifest was generated by public commit(s) 9192899, 9628456, 32eeb4b, b9c6ec1, 07dd42e, 1c07deb, b25aba9, f0e1b45; also changed in Round 3 (10d3c74)
+- `prism-repro/src/prism_repro/experiment.py`: changed after the manifest was generated by public commit(s) fb8f341, a660e82, cefd5e1, a45a8f2, ed2a499, abbc4d6, 19bb415; also changed in Round 3 (a33e8a8)
+- `prism-repro/src/prism_repro/features.py`: changed after the manifest was generated by public commit(s) fb8f341; also changed in Round 3 (a33e8a8)
+- `prism-repro/src/prism_repro/forecast.py`: changed after the manifest was generated by public commit(s) fb8f341, cefd5e1
+- `prism-repro/src/prism_repro/latency.py`: changed after the manifest was generated by public commit(s) 6c65c92, b9c6ec1, 630b589, 1c07deb; also changed in Round 3 (10d3c74)
+- `prism-repro/src/prism_repro/optimizer.py`: changed after the manifest was generated by public commit(s) de314fb, 1c07deb
+- `prism-repro/src/prism_repro/policies.py`: changed after the manifest was generated by public commit(s) 9628456, 1c07deb, abbc4d6
+- `prism-repro/src/prism_repro/simulator.py`: changed after the manifest was generated by public commit(s) 9628456, 6c65c92, b9c6ec1, 1c07deb; also changed in Round 3 (10d3c74)
+- `prism-repro/tests/test_analytic.py`: redacted in the first rewrite (docstrings or comments); changed after the manifest was generated by public commit(s) b9c6ec1, 630b589
+- `prism-repro/tests/test_controller.py`: changed after the manifest was generated by public commit(s) 0e86a78, de314fb, d448445, 513fcb1, be16e61, b835724, fb8f341, a660e82, cefd5e1, ed2a499, 19bb415
+- `prism-repro/tests/test_des_online.py`: redacted in the first rewrite (docstrings or comments); changed after the manifest was generated by public commit(s) db0f5df, 32eeb4b, 07dd42e
+- `prism-repro/tests/test_simulation.py`: changed after the manifest was generated by public commit(s) a45a8f2, d2c0eaf, 7661416, 9bf9d64

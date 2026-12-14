@@ -41,6 +41,12 @@ independent proof of chronology. The original history is kept by the authors as 
 (checksum lists and `PLAN.sha256` files) were computed on the original files; for the redacted files,
 `PROVENANCE_MAP.md` lists the original and public SHA-256, so each recorded hash can be matched to the original.
 
+The Round-3 commits were published with the same method. In the commits after the frozen protocol (tag `protocol-v3-frozen`, 460e662),
+passages of review text in 8 files and one commit message were replaced by the markers above, and `round3/results/SHA256SUMS`
+was updated to match. The frozen protocol commit and every commit before it are unchanged; author and committer identities, dates, order
+and all other content are preserved. The Round-3 section of `PROVENANCE_MAP.md` maps each original Round-3 commit to its public
+counterpart and gives the original and public SHA-256 of each changed file.
+
 ## Contents
 - **Public:** the code, configurations, experiment and analysis scripts, stored outputs of every reported simulation
   (`prism-repro/results`, `prism-repro/docs/revision`), the derived Huawei 2025 traces, and sanitized summaries of
@@ -52,7 +58,7 @@ independent proof of chronology. The original history is kept by the authors as 
   available. (Round 2 did not run held-out comparisons under the AWS-informed execution model; Round 3 did: see below.)
 
 ## Round 3 (revision, December 2026)
-The folder `round3/` holds the work of the third round of review, on the branch `round3-reviewer-fixes`.
+The folder `round3/` holds the work of the third round of review (tag `round3-resubmission`).
 - **Protocol:** `round3/protocol/PROTOCOL_v3.md`, fixed before any held-out trace of Round 3 existed, at the commit tagged `protocol-v3-frozen`
   (460e662). The freeze manifest, its RFC 3161 time stamp and the steps to verify them are in `round3/protocol/freeze_timestamp`; deviations are
   in `round3/protocol/DEVIATIONS_v3.md`, and the reading rules of the development studies in `round3/protocol/reading_rules_cycle3.md`.
