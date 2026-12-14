@@ -1,0 +1,5 @@
+configuration,deadline_s,traces,weeks,kappa_mean,kappa_mean_lo,kappa_mean_hi,floor_share_pct,floor_share_lo,floor_share_hi,floor_share_min_trace_pct,floor_share_max_trace_pct
+B,14.5,40,160,0.134721,0.121728,0.147714,0,0,0,0,0
+B,12,40,160,0.134799,0.121872,0.147727,0,0,0,0,0
+A,14.5,25,100,0.408398,0.391286,0.425509,0,0,0,0,0
+A,12,25,100,0.349082,0.316989,0.381174,0,0,0,0,0

@@ -1,0 +1,22 @@
+verifier commit c57caf51cfbef8f944031f313724c6b1a228f59d
+19 differences
+  R3X-T03 ('B', '14.5') floor_share_pct: table 0 recomputed 63.92144097222222
+  R3X-T03 ('B', '14.5') floor_share_lo: table 0 recomputed 60.28880579872569
+  R3X-T03 ('B', '14.5') floor_share_hi: table 0 recomputed 67.55407614571875
+  R3X-T03 ('B', '14.5') floor_share_min_trace_pct: table 0 recomputed 22.569444444444446
+  R3X-T03 ('B', '14.5') floor_share_max_trace_pct: table 0 recomputed 78.05059523809523
+  R3X-T03 ('B', '12') floor_share_pct: table 0 recomputed 63.91338045634921
+  R3X-T03 ('B', '12') floor_share_lo: table 0 recomputed 60.27789602668384
+  R3X-T03 ('B', '12') floor_share_hi: table 0 recomputed 67.54886488601458
+  R3X-T03 ('B', '12') floor_share_min_trace_pct: table 0 recomputed 22.569444444444446
+  R3X-T03 ('B', '12') floor_share_max_trace_pct: table 0 recomputed 78.05059523809523
+  R3X-T03 ('A', '14.5') floor_share_pct: table 0 recomputed 1.8834325396825398
+  R3X-T03 ('A', '14.5') floor_share_lo: table 0 recomputed 0.8055356302681828
+  R3X-T03 ('A', '14.5') floor_share_hi: table 0 recomputed 2.9613294490968967
+  R3X-T03 ('A', '14.5') floor_share_max_trace_pct: table 0 recomputed 10.466269841269842
+  R3X-T03 ('A', '12') floor_share_pct: table 0 recomputed 9.079365079365079
+  R3X-T03 ('A', '12') floor_share_lo: table 0 recomputed 5.8522586008084225
+  R3X-T03 ('A', '12') floor_share_hi: table 0 recomputed 12.306471557921734
+  R3X-T03 ('A', '12') floor_share_min_trace_pct: table 0 recomputed 0.13640873015873015
+  R3X-T03 ('A', '12') floor_share_max_trace_pct: table 0 recomputed 25.11160714285714
+exit 1

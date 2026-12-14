@@ -1,0 +1,24 @@
+# 2026-12-11T07:41:34Z selftest_sweep_verifiers.py R3X-T01 at phase-branch commit 50452c4 (uncommitted changes in round3/analysis: 0)
+DIFFERENCE means ('2', 14.5, 'On demand, 1024 MB') cost 1005.09 1004.0860296765059
+DIFFERENCE means ('2', 14.5, 'On demand, 2048 MB') weeks_met 1 0
+DIFFERENCE paired ('2', 12.0, 'PredHead+S') cost_hi 32.0033 31.95330326287219
+DIFFERENCE paired ('2', 12.0, 'Reactive') viol_points 0.515952 0.505952380952381
+3 levels; 1198 numbers and settings compared with R3X-T01_means.csv and R3X-T01_paired.csv; largest relative difference 1.00e-02; 4 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+20 rows recomputed; 2 differences
+  ('5', '12', 'PRISM') weeks_met: table 17 recomputed 16
+  ('5', '12', 'MemAdapt-q90') cost_change_pct: table -0.002734 recomputed -0.10273447795074109
+3 levels recomputed; 2 differences
+  5 offset_mean: table 0.510964 recomputed 0.5009636780754255
+  10 diff_hi: table 0.130649 recomputed 0.1206488600399847
+
+FOUND  ('R3X-T01_means.csv', 1, 'cost', '1004.09', '1005.09')
+FOUND  ('R3X-T01_means.csv', 3, 'weeks_met', '0', '1')
+FOUND  ('R3X-T01_paired.csv', 2, 'cost_hi', '31.9533', '32.0033')
+FOUND  ('R3X-T01_paired.csv', 4, 'viol_points', '0.505952', '0.515952')
+FOUND  ('R3X-T01_cross_level.csv', 0, 'cost_change_pct', '-0.102734', '-0.002734')
+FOUND  ('R3X-T01_cross_level.csv', 2, 'weeks_met', '16', '17')
+FOUND  ('R3X-T01o_offset_by_lag.csv', 1, 'offset_mean', '0.500964', '0.510964')
+FOUND  ('R3X-T01o_offset_by_lag.csv', 2, 'diff_hi', '0.120649', '0.130649')
+planted 8, reported 8; verify_sweep exit 1, verify_cross_level exit 1
+SELF-TEST PASSED
+exit 0

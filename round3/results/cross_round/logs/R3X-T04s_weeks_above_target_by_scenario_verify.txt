@@ -1,0 +1,12 @@
+14.5 PRISM {'stationary': '0/40', 'growth': '0/40', 'bursty': '0/40', 'new_spike': '0/40'} total above target: 0
+14.5 QuantProv-q90 {'stationary': '0/40', 'growth': '1/40', 'bursty': '7/40', 'new_spike': '26/40'} total above target: 34
+14.5 MemAdapt-q90 {'stationary': '0/40', 'growth': '1/40', 'bursty': '7/40', 'new_spike': '26/40'} total above target: 34
+14.5 Reactive {'stationary': '14/40', 'growth': '25/40', 'bursty': '11/40', 'new_spike': '19/40'} total above target: 69
+14.5 PredHead+S {'stationary': '0/40', 'growth': '1/40', 'bursty': '5/40', 'new_spike': '26/40'} total above target: 32
+14.5 PRISM+screen {'stationary': '0/40', 'growth': '0/40', 'bursty': '0/40', 'new_spike': '0/40'} total above target: 0
+12 PRISM {'stationary': '0/40', 'growth': '3/40', 'bursty': '16/40', 'new_spike': '31/40'} total above target: 50
+12 QuantProv-q90 {'stationary': '9/40', 'growth': '18/40', 'bursty': '29/40', 'new_spike': '34/40'} total above target: 90
+12 MemAdapt-q90 {'stationary': '9/40', 'growth': '18/40', 'bursty': '29/40', 'new_spike': '34/40'} total above target: 90
+12 Reactive {'stationary': '11/40', 'growth': '23/40', 'bursty': '12/40', 'new_spike': '17/40'} total above target: 63
+12 PredHead+S {'stationary': '11/40', 'growth': '16/40', 'bursty': '35/40', 'new_spike': '39/40'} total above target: 101
+12 PRISM+screen {'stationary': '0/40', 'growth': '3/40', 'bursty': '16/40', 'new_spike': '31/40'} total above target: 50

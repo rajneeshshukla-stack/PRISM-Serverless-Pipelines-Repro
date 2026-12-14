@@ -1,0 +1,17 @@
+item,printed,r3t02,independent,agrees_with_r3t02,agrees_with_printed
+PRISM records meeting 14.5 s,313,313,313,True,True
+on-demand records meeting 14.5 s,314,314,314,True,True
+paired: both / only PRISM missed / both missed,313 / 1 / 9,313 / 1 / 9,313 / 1 / 9,True,True
+"fully warm misses, PRISM",2.88% (1.32-5.39),2.88% (1.32-5.39),2.88% (1.32-5.39),True,True
+"fully warm misses, on-demand",2.55% (1.11-4.96),2.55% (1.11-4.96),2.55% (1.11-4.96),True,True
+document size of fully warm misses (words),"4,976-7,120","4,976-7,120","4,976-7,120",True,True
+"PRISM executions on provisioned environments, per stage",291 / 288 / 259 / 274,291 / 288 / 259 / 274,291 / 288 / 259 / 274,True,True
+billed GB-s of the replay,"5,560.3","5,560.3","5,560.3",True,True
+"warm duration medians, ingest (ms)","1,624.3 / 800.9 / 463.0 / 462.9","1,624.3 / 800.9 / 463.0 / 462.9","1,624.3 / 800.9 / 463.0 / 462.9",True,True
+"warm duration medians, transform (ms)","8,038.9 / 3,993.6 / 2,291.6 / 2,286.8","8,038.9 / 3,993.6 / 2,291.6 / 2,286.8","8,038.9 / 3,993.6 / 2,291.6 / 2,286.8",True,True
+"warm duration medians, aggregate (ms)","5,092.5 / 2,529.5 / 1,451.3 / 1,451.1","5,092.5 / 2,529.5 / 1,451.3 / 1,451.1","5,092.5 / 2,529.5 / 1,451.3 / 1,451.1",True,True
+"warm duration medians, load (ms)","2,453.3 / 1,205.4 / 689.0 / 688.4","2,453.3 / 1,205.4 / 689.0 / 688.4","2,453.3 / 1,205.4 / 689.0 / 688.4",True,True
+Init Duration medians over stages and sizes (ms),113.7-116.0,113.7-116.0,113.7-116.0,True,True
+forced cold starts,"4,992","4,992","4,992",True,True
+calibration invocations,"20,992","20,992","20,992",True,True
+billed GB-s of the calibration,"55,234.5","55,234.5","55,234.5",True,True

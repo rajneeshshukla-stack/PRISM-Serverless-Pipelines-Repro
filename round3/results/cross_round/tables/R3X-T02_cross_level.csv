@@ -1,0 +1,11 @@
+truncation,base,deadline_s,family,traces,cost_change_pct,cost_lo,cost_hi,viol_change_points,viol_lo,viol_hi,weeks_met,weeks_met_base,weeks
+untruncated,truncated,12,MemAdapt-q90,5,0.265789,-5.20666,5.73824,0.431548,-0.59649,1.45959,1,2,20
+untruncated,truncated,14.5,MemAdapt-q90,5,0.0394895,0.0369197,0.0420592,0.171131,0.0265244,0.315737,14,17,20
+untruncated,truncated,12,PRISM,5,0.907797,0.505479,1.31011,0.111607,-0.023067,0.246281,12,12,20
+untruncated,truncated,14.5,PRISM,5,0.94819,0.554429,1.34195,0.0892857,0.0119903,0.166581,20,20,20
+untruncated,truncated,12,PredHead+S,5,1.68204,0.333647,3.03044,0.0446429,-0.322583,0.411869,2,1,20
+untruncated,truncated,14.5,PredHead+S,5,0.0394022,0.036928,0.0418765,0.178571,0.0959391,0.261204,16,16,20
+untruncated,truncated,12,QuantProv-q90,5,0.265789,-5.20666,5.73824,0.431548,-0.59649,1.45959,1,2,20
+untruncated,truncated,14.5,QuantProv-q90,5,0.0394895,0.0369197,0.0420592,0.171131,0.0265244,0.315737,14,17,20
+untruncated,truncated,12,Reactive,5,1.02099,-2.18021,4.2222,0.0818452,-0.296824,0.460514,15,18,20
+untruncated,truncated,14.5,Reactive,5,2.99213,0.513501,5.47075,-0.014881,-0.707466,0.677704,12,9,20

@@ -1,0 +1,204 @@
+{
+ "platform": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.9",
+ "numpy": "2.4.4",
+ "all_identical": true,
+ "cases": [
+  {
+   "case": "A",
+   "seed": 106,
+   "week": "val",
+   "scenario": "stationary",
+   "policy": {
+    "family": "PRISM",
+    "param": 0.01
+   },
+   "records": 6025814,
+   "identical": {
+    "summary": true,
+    "P": true,
+    "memory": true,
+    "windows": true,
+    "arrivals": true,
+    "n_od": true,
+    "cold": true,
+    "K": true
+   },
+   "cost": 1192.9736131287552,
+   "violating": 0.005952380952380952,
+   "seconds_reference": 106.8,
+   "seconds_engine": 12.6,
+   "seconds_engine_decisions": 8.4,
+   "stored_round2": {
+    "cost": {
+     "stored": 1192.9736131287552,
+     "now": 1192.9736131287552,
+     "equal": true
+    },
+    "violating_window_rate": {
+     "stored": 0.005952380952380952,
+     "now": 0.005952380952380952,
+     "equal": true
+    },
+    "record_attainment": {
+     "stored": 0.9975588360344345,
+     "now": 0.9975588360344345,
+     "equal": true
+    },
+    "cold_start_ratio": {
+     "stored": 0.00031916849740134694,
+     "now": 0.00031916849740134694,
+     "equal": true
+    },
+    "overflow_share": {
+     "stored": 0.005958945961491657,
+     "now": 0.005958945961491657,
+     "equal": true
+    },
+    "p99_latency": {
+     "stored": 13.085,
+     "now": 13.085,
+     "equal": true
+    }
+   }
+  },
+  {
+   "case": "A",
+   "seed": 106,
+   "week": "test",
+   "scenario": "new_spike",
+   "policy": {
+    "family": "QuantProv",
+    "tau_idx": 2,
+    "param": 1.1
+   },
+   "records": 7671816,
+   "identical": {
+    "summary": true,
+    "P": true,
+    "memory": true,
+    "windows": true,
+    "arrivals": true,
+    "n_od": true,
+    "cold": true,
+    "K": true
+   },
+   "cost": 1617.3458414959532,
+   "violating": 0.020833333333333332,
+   "seconds_reference": 98.1,
+   "seconds_engine": 8.1,
+   "seconds_engine_decisions": 0.1,
+   "stored_round2": {
+    "cost": {
+     "stored": 1617.3458414959532,
+     "now": 1617.3458414959532,
+     "equal": true
+    },
+    "violating_window_rate": {
+     "stored": 0.020833333333333332,
+     "now": 0.020833333333333332,
+     "equal": true
+    },
+    "record_attainment": {
+     "stored": 0.997137444380835,
+     "now": 0.997137444380835,
+     "equal": true
+    },
+    "cold_start_ratio": {
+     "stored": 0.000328051402692661,
+     "now": 0.000328051402692661,
+     "equal": true
+    },
+    "overflow_share": {
+     "stored": 0.003403203361498741,
+     "now": 0.003403203361498741,
+     "equal": true
+    },
+    "p99_latency": {
+     "stored": 13.225,
+     "now": 13.225,
+     "equal": true
+    }
+   }
+  },
+  {
+   "case": "B",
+   "seed": 101,
+   "week": "test",
+   "scenario": "stationary",
+   "policy": {
+    "family": "PRISM",
+    "param": 0.02
+   },
+   "records": 6038313,
+   "identical": {
+    "summary": true,
+    "P": true,
+    "memory": true,
+    "windows": true,
+    "arrivals": true,
+    "n_od": true,
+    "cold": true,
+    "K": true
+   },
+   "cost": 1119.502108347735,
+   "violating": 0.004464285714285714,
+   "seconds_reference": 98.6,
+   "seconds_engine": 14.9,
+   "seconds_engine_decisions": 7.9
+  },
+  {
+   "case": "B warm offset",
+   "seed": 101,
+   "week": "test",
+   "scenario": "growth",
+   "policy": {
+    "family": "MemAdapt",
+    "tau_idx": 2,
+    "param": 0.4
+   },
+   "records": 7882695,
+   "identical": {
+    "summary": true,
+    "P": true,
+    "memory": true,
+    "windows": true,
+    "arrivals": true,
+    "n_od": true,
+    "cold": true,
+    "K": true
+   },
+   "cost": 1232.7490385871,
+   "violating": 0.010416666666666666,
+   "seconds_reference": 114.1,
+   "seconds_engine": 9.4,
+   "seconds_engine_decisions": 0.1
+  },
+  {
+   "case": "B warm offset, 12 s",
+   "seed": 101,
+   "week": "val",
+   "scenario": "stationary",
+   "policy": {
+    "family": "PRISM",
+    "param": 0.03
+   },
+   "records": 6122799,
+   "identical": {
+    "summary": true,
+    "P": true,
+    "memory": true,
+    "windows": true,
+    "arrivals": true,
+    "n_od": true,
+    "cold": true,
+    "K": true
+   },
+   "cost": 1201.7706808560322,
+   "violating": 0.013392857142857142,
+   "seconds_reference": 112.5,
+   "seconds_engine": 20.5,
+   "seconds_engine_decisions": 11.1
+  }
+ ]
+}

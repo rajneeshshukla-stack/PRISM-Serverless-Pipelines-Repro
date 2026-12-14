@@ -1,0 +1,16 @@
+6 differences
+  R3X-T03 ('B', '14.5') kappa_mean: table 0.144721 recomputed 0.13472114949615174
+  R3X-T06 ('B', '14.5') smoothing_raised_pct: table 57.8484 recomputed 57.34840029761905
+  R3X-T04 ('14.5', 'QuantProv-q90') isolated_share_pct: table 99.5057 recomputed 98.52051109616679
+  R3X-T04 ('12', 'PRISM') weeks_met: table 111 recomputed 110
+  R3X-T05 ('12', '0.02') pi_hi_pct: table 1.52756 recomputed 1.4275576955346463
+  R3X-T05s ('12',) test_weeks_above_target: table 50 recomputed 49
+
+planted 6, reported 6, verifier exit 1
+FOUND  ('R3X-T03', ('B', '14.5'), 'kappa_mean', '0.134721', '0.144721')
+FOUND  ('R3X-T04', ('12', 'PRISM'), 'weeks_met', '110', '111')
+FOUND  ('R3X-T04', ('14.5', 'QuantProv-q90'), 'isolated_share_pct', '98.5205', '99.5057')
+FOUND  ('R3X-T05', ('12', '0.02'), 'pi_hi_pct', '1.42756', '1.52756')
+FOUND  ('R3X-T05s', ('12',), 'test_weeks_above_target', '49', '50')
+FOUND  ('R3X-T06', ('B', '14.5'), 'smoothing_raised_pct', '57.3484', '57.8484')
+SELF-TEST PASSED

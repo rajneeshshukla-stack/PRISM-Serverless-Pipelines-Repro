@@ -44,3 +44,14 @@ Environment: `round3/protocol/environment_lock_windows.txt` (Windows 11, CPython
 The tables, figures, notes and logs are in `round3/results`. Its `provenance_manifest.csv` gives, for each table and figure, the SHA-256, the producing
 script and its commit, the code the producing log records, the configuration, inputs and command. The raw run outputs (about 0.9 GB) are not in the
 repository: the commands above regenerate them, and their SHA-256 lists are in `round3/results/run_checksums`.
+
+## Cross-round regression phase (development and post hoc)
+
+| Result | Code | Plans and rules | Raw outputs |
+|---|---|---|---|
+| R3X-T01, R3X-T01o, R3X-T01r: activation lag 2, 5 and 10 minutes, Configuration B (development) | `round3/analysis/summarise_sweep.py`, `cross_level_pairs.py`, `offset_by_lag.py`; verified by `verify_sweep.py`, `verify_cross_level.py`, `verify_offset_by_lag.py` | `round3/plans/dev_B_lag_05.json`, `dev_B_lag_10.json` (frozen runner 460e662); `round3/protocol/reading_rules_cross_round.md` and addendum 1 | SHA-256 lists in `round3/results/cross_round/run_checksums` |
+| R3X-T02: declared 6 s start-up without the 10 s truncation, Configuration B (development) | as above | `round3/plans/dev_B_untruncated.json` | as above |
+| R3X-T03 … R3X-T06: cold-hit estimate, severity of violating windows, risk budget against violating windows, what sets PRISM's capacity (post hoc, stored held-out outputs) | `round3/analysis/cross_round_reanalysis.py`; verified by `verify_cross_round_reanalysis.py` | — (stored outputs of the held-out runs) | the held-out runs' lists in `round3/results/run_checksums` |
+
+Tables, readings and logs: `round3/results/cross_round`, with `provenance_manifest_cross_round.csv` (each file's SHA-256, script, commit,
+configuration, inputs and evidence class). Deviations of the phase: `round3/protocol/DEVIATIONS_cross_round.md`.

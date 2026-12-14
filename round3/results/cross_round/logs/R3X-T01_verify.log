@@ -1,0 +1,3 @@
+# 2026-12-11T07:41:17Z verify_sweep.py R3X-T01 at phase-branch commit 50452c4 (uncommitted changes in round3/analysis: 0)
+3 levels; 1198 numbers and settings compared with R3X-T01_means.csv and R3X-T01_paired.csv; largest relative difference 4.71e-06; 0 above tolerance or missing; weeks where the target rule and the simulator's flag disagree: 0
+exit 0

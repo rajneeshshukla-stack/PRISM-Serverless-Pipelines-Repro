@@ -11,7 +11,8 @@ called `04_results/`, so the paths in `provenance_manifest.csv` start with `04_r
 | `logs/` | the 113 logs of the runs, analyses and independent checks |
 | `provenance_manifest.csv` | for each of the 180 tables and figures: SHA-256, producing script, the script's commit, the code the producing log records, configuration, inputs, command and evidence class |
 | `run_checksums/` | SHA-256 lists of the raw run outputs of 36 run folders (both held-out runs, the Linux check, the development anchor and every sweep) |
-| `SHA256SUMS` | SHA-256 of every file in this folder |
+| `SHA256SUMS` | SHA-256 of every file in this folder outside `cross_round/` |
+| `cross_round/` | the results of the cross-round regression phase (sweeps under Configuration B, post hoc descriptions of the held-out outputs, reproduction records), with their own `README.md`, provenance manifest and `SHA256SUMS` |
 
 - **Byte identity.** Every table and figure here has the SHA-256 that the manifest records.
 - **Logs.** 42 logs contained local paths. In the copies here, those path prefixes are replaced by `<V38>` (the working folder), `<repository>`

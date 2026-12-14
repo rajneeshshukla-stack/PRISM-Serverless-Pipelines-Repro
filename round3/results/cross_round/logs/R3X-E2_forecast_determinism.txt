@@ -1,0 +1,4 @@
+dev_B_untruncated: 5 of 5 forecast files byte-identical to dev_B's; manifests equal: True
+dev_B_lag_05: 0 of 5 forecast files byte-identical to dev_B's; manifests equal: False (expected to differ: the lag changes the feature window)
+dev_B_lag_10: 0 of 5 forecast files byte-identical to dev_B's; manifests equal: False (expected to differ: the lag changes the feature window)
+identical: yes (dev_B_untruncated against dev_B)
