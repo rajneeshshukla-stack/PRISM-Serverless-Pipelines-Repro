@@ -2,7 +2,7 @@
 
 | File | Content |
 |---|---|
-| `final_numbering_crosswalk.csv` | One row per label of a table, figure or algorithm in the final article (11) and supplement (121 labels; a few supplementary floats carry two labels). Each row gives its final number, LaTeX label and page; the repository files it is built from; its generator and command; and its evidence class or limitation. It was built from the final builds' `.aux` files. For a generated supplementary table, the sources are the CSV files named in that table's own "generated from" header. |
+| `final_numbering_crosswalk.csv` | One row per label of a table, figure or algorithm in the final article (11) and supplement (121 labels; some supplementary floats carry more than one label). Each row gives its final number, LaTeX label and page; the repository files it is built from; its generator and command; and its evidence class or limitation. It was built from the final builds' `.aux` files. For a generated supplementary table, the sources are the CSV files named in that table's own "generated from" header. |
 | `aws_table_cells.csv` | The cells of Supplementary Tables S31 and S92 that article Table V reports, kept as LaTeX strings, unchanged. They were extracted with the parsing rules of the V42 article generator from the verified supplement source, which is not in the repository. The measurements behind them are in `round3/data/aws_sanitized` and `prism-repro/docs/reproducibility/tables/TR4_aws_measurements.md`. The repository's AWS verification script recomputes 18 of these values, not every cell. |
 
 The generators are in `round3/analysis/article/`. From the repository root, each reproduces the final V42 file:
