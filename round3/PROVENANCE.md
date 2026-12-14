@@ -55,3 +55,10 @@ repository: the commands above regenerate them, and their SHA-256 lists are in `
 
 Tables, readings and logs: `round3/results/cross_round`, with `provenance_manifest_cross_round.csv` (each file's SHA-256, script, commit,
 configuration, inputs and evidence class). Deviations of the phase: `round3/protocol/DEVIATIONS_cross_round.md`.
+
+## Final article and supplement numbering (V42)
+
+The crosswalk `round3/results/article/final_numbering_crosswalk.csv` maps every table and figure of the final article and
+supplement to the repository files it is built from. The generators of the article's data-driven tables and figures are in
+`round3/analysis/article/`; `round3/results/article/README.md` gives their commands and how each output was checked against the
+final file. The results keep their original producing commits in `round3/results/provenance_manifest.csv`.

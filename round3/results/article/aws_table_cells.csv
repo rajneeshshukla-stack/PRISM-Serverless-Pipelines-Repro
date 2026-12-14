@@ -1,0 +1,35 @@
+supplementary_table,row,cell,value_latex
+S31,ingest,column 1,"1,624.3"
+S31,ingest,column 2,800.9
+S31,ingest,column 3,463.0
+S31,ingest,column 4,462.9
+S31,transform,column 1,"8,038.9"
+S31,transform,column 2,"3,993.6"
+S31,transform,column 3,"2,291.6"
+S31,transform,column 4,"2,286.8"
+S31,aggregate,column 1,"5,092.5"
+S31,aggregate,column 2,"2,529.5"
+S31,aggregate,column 3,"1,451.3"
+S31,aggregate,column 4,"1,451.1"
+S31,load,column 1,"2,453.3"
+S31,load,column 2,"1,205.4"
+S31,load,column 3,689.0
+S31,load,column 4,688.4
+S92,"Lambda Init Duration, median",value,113.7--116.0 ms (5th--95th percentiles 94.7--136.6 ms)
+S92,"Lambda Init Duration, median",data source,"4,992 forced cold starts"
+S92,Cross-stage correlation,value,"0.996 [0.993, 0.998]; 0.996 [0.995, 0.996] in the replay (fitted shared-spread correlation 0.998)"
+S92,Cross-stage correlation,data source,"34 and 314 documents (length log-s.d. 0.30, declared)"
+S92,Shared memory change,value,3.27--3.33 s
+S92,Shared memory change,data source,three changes
+S92,Stage transition,value,23--27 ms
+S92,Stage transition,data source,integration run
+S92,Provisioned concurrency first observed READY,value,"82.8 s after the initial allocation (model: 60 s after the last observed minute, {\itshape L\/} = 2 min); 20.1 s after the later decrease"
+S92,Provisioned concurrency first observed READY,data source,"two events, one replay"
+S92,"Live replay, 14.5 s per-record deadline met",value,"313 (96.90\%; exact 95\% interval 94.38--98.51\%) / 314 (97.21\%; 94.78--98.72\%); both arms met it for 313 documents, neither for 9, only on demand for 1"
+S92,"Live replay, 14.5 s per-record deadline met",data source,"323 records per arm, same documents, arms in sequence"
+S92,Fully warm 1024 MB records,value,2.88\% (95\% interval 1.32--5.39) / 2.55\% (1.11--4.96)
+S92,Fully warm 1024 MB records,data source,313 / 314 records
+S92,Memory applied by PRISM,value,1024 MB in 8 of 8 decisions
+S92,Memory applied by PRISM,data source,five-minute epochs
+S92,Lambda REPORT records matched,value,"2,596 of 2,596"
+S92,Lambda REPORT records matched,data source,replay and smoke records
