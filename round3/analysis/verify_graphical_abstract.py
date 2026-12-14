@@ -20,9 +20,14 @@ What it checks, and from what (never from the summary tables that graphical_abst
                  memory shares of PRISM's off-axis budgets), R3-A1_selections.csv (MemAdapt-q90), the run's environment record and the repository
                  (the Round-2 build's commit must exist; README maps it to TR1's original identifier)
 It does not read the rendered marks' positions; the independent audit of cycle 4 checked them in the PDF's vector geometry.
---selftest plants sixteen errors in copies and requires each to be caught.
+Adapted for author decision AD-3 (commit identifiers dropped from the caption; pre-production phase, V38/11): the builds are verified against
+the records, not against identifiers in the caption: every environment record of the held-out run names one clean commit on Windows 11, that
+commit is 460e662 (pinned) and the commit of the tag protocol-v3-frozen, README.md names it for the frozen protocol, and README.md maps TR1's build to a commit of
+the repository; the caption carries the build statement once, and any commit identifier it names must equal the verified build. ER-X08's clause
+on smoothed headroom (PredHead+S) is re-derived from the per-trace table (required with --require-x08).
+--selftest plants twenty-three errors in copies and requires each to be caught.
   python verify_graphical_abstract.py <tables dir> <figures dir> <held-out run dir> <Configuration A run dir> <TR1.md> <caption.txt>
-         [--label=R3-F6] [--selftest]"""
+         [--label=R3-F6] [--selftest] [--require-x08]"""
 import copy
 import glob
 import json
@@ -75,6 +80,14 @@ for comp in ("QuantProv-q90", "Reactive"):
         c = c.loc[p.index]
         want[("paired", comp, d, "cost_pct")] = tint(100 * (p.central - c.central) / c.central)
         want[("paired", comp, d, "viol_points")] = tint(p.viol - c.viol)
+SEC = {}
+for d in (14.5, 12.0):
+    p = S[(S.name == "PRISM") & (S.deadline == d)].set_index("seed")
+    c = S[(S.name == "PredHead+S") & (S.deadline == d)].set_index("seed")
+    assert len(p) == 40 and set(p.index) == set(c.index), ("PredHead+S", d)
+    c = c.loc[p.index]
+    SEC[(d, "cost_pct")] = tint(100 * (p.central - c.central) / c.central)
+    SEC[(d, "viol_points")] = tint(p.viol - c.viol)
 FT = pd.read_csv(os.path.join(T, "R3-A1_test_frontier_per_trace.csv"))
 FT = FT[FT.deadline == 14.5]
 frontier = {}
@@ -134,6 +147,8 @@ env = [json.load(open(e, encoding="utf-8")) for e in sorted(glob.glob(os.path.jo
 cff = open(os.path.join(REPO, "prism-repro", "CITATION.cff"), encoding="utf-8").read()
 TITLE = re.search(r"preferred-citation:\s*\n\s*type: article\s*\n\s*title: \"([^\"]+)\"", cff).group(1)
 readme = open(os.path.join(REPO, "README.md"), encoding="utf-8").read()
+TAG = subprocess.run(["git", "-C", REPO, "rev-parse", "protocol-v3-frozen^{commit}"], capture_output=True, text=True).stdout.strip()
+FROZEN = "460e66228350191ab1cf8fb016f341f0bfde584c"   # the frozen protocol commit (RFC 3161 time-stamped manifest; README; Section V-E): pinned, not only resolved from the tag
 
 
 def is_commit(h):
@@ -141,7 +156,10 @@ def is_commit(h):
     return r.stdout.strip() == "commit"
 
 
-def check(drawn, texts, caption, png):
+def check(drawn, texts, caption, png, env_=None, readme_=None, tag_=None):
+    env_ = env if env_ is None else env_
+    readme_ = readme if readme_ is None else readme_
+    tag_ = TAG if tag_ is None else tag_
     bad = []
     # 1. drawn values
     got = {}
@@ -226,7 +244,7 @@ def check(drawn, texts, caption, png):
               f"{sg(C1['cost'][0], 2)}%, {sg(C1['cost'][1], 2)}% to {sg(C1['cost'][2], 2)}%",
               f"{sg(C1['viol'][0], 2)} points, {sg(C1['viol'][1], 2)} to {sg(C1['viol'][2], 2)}",
               f"PRISM cost {CON['cost'][0]:.1f}% more ({CON['cost'][1]:.1f}% to {CON['cost'][2]:.1f}%) with {-CON['viol'][0]:.2f} points fewer violating windows",
-              "40 new synthetic traces", "25 traces", "25 new traces", "commit 460e662", "billed as in Round 2",
+              "40 new synthetic traces", "25 traces", "25 new traces", "billed as in Round 2",
               "every comparator's memory size selected on validation or, for MemAdapt-q90, by its rule",
               "selects a larger memory size at a small enough risk budget"):
         if s not in cap:
@@ -263,11 +281,39 @@ def check(drawn, texts, caption, png):
     cheaper_less = [k for k, (c, v) in frontier.items() if k[0] == "PRISM" and v > sp[1] + 1e-9 and c < sp[0] - 0.005]
     if cheaper_less or "no cheaper, less compliant setting" not in cap:
         bad.append(f"caption: PRISM settings cheaper and less compliant: {cheaper_less}")
-    if not (env and all("460e662" in json.dumps(e) and "Windows" in json.dumps(e) for e in env)):
-        bad.append("run environment does not record commit 460e662 on Windows")
-    builds = re.findall(r"C1 from the Round-2 build \(commit ([0-9a-f]{7,40})\)", cap)
-    if not (builds and is_commit(builds[0]) and re.search(rf"\| {builds[0][:7]} \({build_tr1}\) \|", readme)):
-        bad.append(f"caption's Round-2 build {builds} is not a commit of the repository mapped by README.md to TR1's {build_tr1}")
+    # builds (AD-3): verified against the records; the caption's identifiers are optional and, if present, must match
+    commits = {str(e.get("commit", "")) for e in env_}
+    held = next(iter(commits)) if len(commits) == 1 else ""
+    if not (env_ and re.fullmatch(r"[0-9a-f]{40}", held) and held == tag_ and held == FROZEN
+            and all(e.get("dirty", "x") == "" and str(e.get("platform", "")).startswith("Windows-11") for e in env_)):
+        bad.append(f"run environment: commits {sorted(c[:7] for c in commits)}, protocol-v3-frozen {tag_[:7]}; one clean build of the frozen "
+                   f"protocol on Windows 11 required")
+    fr = re.search(r"\| Frozen protocol of Round 3[^|]*\| ([0-9a-f]{7}), tag `protocol-v3-frozen`", readme_)
+    if not (fr and held.startswith(fr.group(1))):
+        bad.append(f"README.md does not name the held-out build {held[:7]} for the frozen protocol ({fr and fr.group(1)})")
+    r2 = re.search(rf"\| ([0-9a-f]{{7}}) \({build_tr1}\) \|", readme_)
+    r2 = r2.group(1) if r2 else ""
+    if not (r2 and is_commit(r2)):
+        bad.append(f"README.md does not map TR1's build {build_tr1} to a commit of the repository ({r2 or 'no row'})")
+    st = re.findall(r"Held-out values from one build(?: \(commit ([0-9a-f]{7,40})\))? on Windows 11; C1 from the Round-2 build"
+                    r"(?: \(commit ([0-9a-f]{7,40})\))?, whose stored test weeks this revision regenerated identically\.", cap)
+    if len(st) != 1:
+        bad.append(f"caption: build statement found {len(st)} times (required once)")
+    else:
+        h1, h2 = st[0]
+        if h1 and not held.startswith(h1):
+            bad.append(f"caption names the held-out build {h1}; the run environment records {held[:7]}")
+        if h2 and not (r2 and (h2.startswith(r2) or r2.startswith(h2)) and is_commit(h2)):
+            bad.append(f"caption names the Round-2 build {h2}; README.md maps TR1's {build_tr1} to {r2}")
+    # ER-X08 (AD-3): smoothed headroom, re-derived from the per-trace table
+    if "smoothed headroom (PredHead+S)" in cap or "require-x08" in opt:
+        x08 = (f"smoothed headroom (PredHead+S), a prespecified secondary comparator, gave the same trade-off as the quantile rule (PRISM "
+               f"{SEC[(14.5, 'cost_pct')][0]:.1f}% and {SEC[(12.0, 'cost_pct')][0]:.1f}% costlier, with {-SEC[(14.5, 'viol_points')][0]:.2f} and "
+               f"{-SEC[(12.0, 'viol_points')][0]:.2f} points fewer violating windows)")
+        same = all(SEC[(d, "cost_pct")][1] > 0 and SEC[(d, "viol_points")][2] < 0 and want[("paired", "QuantProv-q90", d, "cost_pct")][1] > 0
+                   and want[("paired", "QuantProv-q90", d, "viol_points")][2] < 0 for d in (14.5, 12.0))
+        if x08 not in cap or not same:
+            bad.append(f"caption: ER-X08 clause not as re-derived ('{x08}'; same trade-off at both deadlines: {same})")
     return bad
 
 
@@ -281,6 +327,11 @@ print(f"{NAME}: {len(drawn)} drawn values, {len(texts)} texts, caption {len(capt
 print(f"contrast (Configuration A, 25 traces, 14.5 s) from the raw test outputs: cost {CON['cost'][0]:.4f}% [{CON['cost'][1]:.4f}, {CON['cost'][2]:.4f}], "
       f"violating windows {CON['viol'][0]:.4f} [{CON['viol'][1]:.4f}, {CON['viol'][2]:.4f}] points")
 print(f"image {Image.open(png).size}, dpi {Image.open(png).info.get('dpi')}, {os.path.getsize(png)} bytes")
+NAMES_IDS = bool(re.search(r"build \(commit [0-9a-f]{7}", caption))
+HELD = sorted({str(e.get("commit"))[:7] for e in env})
+print(f"builds: held-out {HELD} ({len(env)} environment records), protocol-v3-frozen {TAG[:7]}; "
+      f"PRISM vs PredHead+S: cost {SEC[(14.5, 'cost_pct')][0]:.4f}% / {SEC[(12.0, 'cost_pct')][0]:.4f}%, violating windows "
+      f"{SEC[(14.5, 'viol_points')][0]:.4f} / {SEC[(12.0, 'viol_points')][0]:.4f} points (14.5 s / 12 s); caption names commit identifiers: {NAMES_IDS}")
 for b in bad:
     print("DIFFERENCE:", b)
 print(f"differences: {len(bad)}; largest relative difference of a drawn value {WORST[0]:.2e} (tolerance {REL:g}, floor 1e-5 absolute)")
@@ -297,6 +348,8 @@ if "selftest" in opt:
 
     def plant(i):
         d, t, c, g = copy.deepcopy(drawn), list(texts), caption, png
+        e_, r_, tg_ = None, None, None
+        ids = "C1 from the Round-2 build (commit e00bc4e)" in c
         if i == 0:
             r = next(r for r in d if r["element"] == "paired" and r["quantity"] == "cost_pct")
             r["value"] = f"{float(r['value']) * (1 + 1e-4):.6g}"
@@ -312,7 +365,8 @@ if "selftest" in opt:
         elif i == 4:
             c = c.replace("27.1% more than", "27.2% more than")
         elif i == 5:
-            c = c.replace("C1 from the Round-2 build (commit e00bc4e)", "C1 from the Round-2 build (commit fd8b01a)")
+            c = (c.replace("C1 from the Round-2 build (commit e00bc4e)", "C1 from the Round-2 build (commit fd8b01a)") if ids
+                 else c.replace("C1 from the Round-2 build,", "C1 from the Round-3 build,"))
         elif i == 6:
             c = c.replace("start-ups of 4.5–6 s", "start-ups of 4.5–8 s")
         elif i == 7:
@@ -334,8 +388,33 @@ if "selftest" in opt:
             g = small
         elif i == 15:
             g = nocol
-        return check(d, t, c, g)
-    caught = [bool(plant(i)) for i in range(16)]
-    print(f"self-test: {sum(caught)} of 16 planted errors caught {caught}")
+        elif i == 16:                                   # one environment record from another commit
+            e_ = copy.deepcopy(env)
+            e_[0]["commit"] = "a33e8a8" + e_[0]["commit"][7:]
+        elif i == 17:                                   # a dirty build
+            e_ = copy.deepcopy(env)
+            e_[-1]["dirty"] = " M round3/prism_r3/driver.py"
+        elif i == 18:                                   # not on Windows 11
+            e_ = copy.deepcopy(env)
+            e_[1]["platform"] = "Windows-10-10.0.19045-SP0"
+        elif i == 19:                                   # README maps TR1's build to no commit of the repository
+            r_ = re.sub(rf"\| [0-9a-f]{{7}} \({build_tr1}\) \|", f"| 0000000 ({build_tr1}) |", readme)
+        elif i == 20:                                   # the tag points elsewhere
+            tg_ = "a33e8a8" + TAG[7:]
+        elif i == 21:                                   # a wrong identifier in the caption
+            c = (c.replace("(commit 460e662)", "(commit a33e8a8)") if "(commit 460e662)" in c
+                 else c.replace("Held-out values from one build on Windows 11", "Held-out values from one build (commit a33e8a8) on Windows 11"))
+        elif i == 22:                                   # ER-X08: a wrong number (inserting the clause where the caption lacks it)
+            if "smoothed headroom (PredHead+S)" in c:
+                c = c.replace(f"(PRISM {SEC[(14.5, 'cost_pct')][0]:.1f}% and", f"(PRISM {SEC[(14.5, 'cost_pct')][0] + 0.1:.1f}% and")
+            else:
+                c = c.replace("(similar compliance at 12 s);", "(similar compliance at 12 s); smoothed headroom (PredHead+S), a prespecified secondary "
+                              "comparator, gave the same trade-off as the quantile rule (PRISM 27.9% and 17.9% costlier, with 0.88 and 2.17 points "
+                              "fewer violating windows);")
+        return check(d, t, c, g, e_, r_, tg_)
+    caught = [bool(plant(i)) for i in range(23)]
+    print(f"self-test: {sum(caught)} of 23 planted errors caught {caught}")
+    import shutil
+    shutil.rmtree(tmp, ignore_errors=True)
     rc = rc or (0 if all(caught) else 1)
 sys.exit(rc)
