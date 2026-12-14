@@ -10,7 +10,7 @@ and the authors' data and results under the Creative Commons Attribution 4.0 Int
 ([`LICENSE-DATA.md`](LICENSE-DATA.md), which defines which files are software and which are data, and lists the exceptions).**
 The derived Huawei trace series are redistributed under their upstream CC BY 4.0 license, with attribution (see the data
 READMEs). Third-party dependencies, datasets and the time-stamp authority's files keep their own terms
-([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Records written before the licences were chosen say that no license had
+([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). What is public, what is withheld and why: [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md). Records written before the licences were chosen say that no license had
 been chosen (`CODE_PACKAGE_README.txt`, row G2 of `prism-repro/ASSUMPTIONS_AND_DECISIONS.md` and a dated note in
 `prism-repro/PROVENANCE.md`); these files supersede them, and `prism-repro/LICENSE_PENDING.md` is kept only as a pointer.
 Dated notes under `prism-repro/docs/revision`, and comments in `prism-repro/scripts/revision/less_structured_region2.py`, that call
