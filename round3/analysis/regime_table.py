@@ -185,7 +185,7 @@ def main(tables, out):
         f"14.5 s, offsets: {rng(off.cost_pct)}, {pts(off.viol_points.min())} to {pts(off.viol_points.max())}; irregular: {fmt(irr.cost_pct)}, {pts(irr.viol_points)}",
         f"14.5 s, irregular: {fmt(ur[ur.scenario == 'irregular'].cost_pct.iloc[0])}, {pts(ur[ur.scenario == 'irregular'].viol_points.iloc[0])}",
         "the lead does not depend on the distance from a known spike",
-        "PRISM's small compliance lead is not retained capacity; it is largest under irregular bursts, where it costs 24-41% more.")
+        "PRISM's small compliance lead, also present without a new burst (R3-T19), is largest under irregular bursts, where it costs 24-41% more.")
     # 9A. the same study under Configuration A (cycle 3; 14.5 s)
     UA = T("R3-T19A_b_bursts_paired.csv")
     if UA is None or BURSTS_A_READING == "pending":
